@@ -1,0 +1,15 @@
+.team {
+  z-index: 3;
+
+  &__decor {
+    bottom: auto;
+    top: -40px;
+  }
+
+  &__img {
+    margin-top: -13%;
+    max-width: 439px;
+    margin-left: auto;
+    margin-right: auto
+  }
+}

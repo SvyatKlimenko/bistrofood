@@ -1,0 +1,62 @@
+input.form-control, select.form-control,textarea.form-control {
+  border-radius: 25px;
+  border-color: rgba($content, 0.1);
+  font-size: 14px;
+  font-family: $play-fair;
+  color: $black;
+  will-change: border-color;
+  transition: border-color 0.4s ease-in;
+
+  &:active, &:focus, :focus-visible {
+    border-color: rgba($content, 0.4);
+    outline: none;
+    box-shadow: none;
+  }
+
+  @media (hover: hover) {
+    &:hover {
+      border-color: rgba($orange, 0.8);
+    }
+  }
+}
+
+form {
+  padding: 30px;
+  .alert{
+    font-size: 14px;
+    padding: 10px;
+  }
+}
+
+.form-group {
+  padding: 0 20px 20px;
+  label{
+    font-size: 16px;
+  }
+}
+
+.newsletter {
+  .form {
+    padding:55px 30px;
+  }
+
+  &__email {
+    padding: 15px 20px;
+  }
+}
+
+.login,.registration{
+  .form{
+    padding: 15px;
+  }
+  &__card{
+    background-color: rgba($beige , 0.5);
+  }
+}
+.admin-form {.card-body {
+  background-color: rgba($beige, 0.5);
+}
+  .card{
+    box-shadow: 0px 0px 36px -8px rgba(0,0,0,0.75);
+  }
+}
