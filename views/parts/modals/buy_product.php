@@ -6,7 +6,8 @@ $additions = dbSelect(Tables::Products, columns: 'id, name, quantity, price', co
 <div class="modal fade" id="buyProduct" tabindex="-1" aria-labelledby="exampleModalLabel" aria-hidden="true">
     <div class="modal-dialog">
         <div class="modal-content">
-            <form action="/" method="POST" id="buyForm">
+            <form action="<?= url('/') ?>" method="POST" id="buyForm">
+<?= csrfField() ?>
                 <input type="hidden" name="type" value="add_to_cart">
                 <input type="hidden" name="product_id" id="productIdField">
                 <div class="modal-header">
@@ -37,26 +38,26 @@ $additions = dbSelect(Tables::Products, columns: 'id, name, quantity, price', co
                                 <div class="additional-item col-md-4">
                                     <div class="form-check form-switch">
                                         <label class="form-check-label h6"
-                                               for="additional-<?= $product['id']; ?>">
-                                            <?= $product['name'] ?>
+                                               for="additional-<?= e($product['id']) ?>">
+                                            <?= e($product['name']) ?>
                                         </label>
                                         <input type="checkbox"
                                                class="form-check-input additional-toggle"
                                                role="switch"
                                                name="additions[]"
-                                               value="<?= $product['id']; ?>"
-                                               id="additional-<?= $product['id']; ?>"
+                                               value="<?= e($product['id']) ?>"
+                                               id="additional-<?= e($product['id']) ?>"
                                                >
                                     </div>
                                     <div class="input-group mb-3">
 
                                         <div class="input-group-text">
-                                            <span class="additional-price"><?= $product['price'] ?></span>$
+                                            <span class="additional-price"><?= e($product['price']) ?></span>$
                                         </div>
-                                        <input type="number" disabled class="form-control additional-qty additional-qty-id-<?= $product['id']; ?>"
+                                        <input type="number" disabled class="form-control additional-qty additional-qty-id-<?= e($product['id']) ?>"
                                                aria-label="Amount(to the nearest dollar)" name="additions_qty[]" min="1"
                                                value=""
-                                               max="<?= $product['quantity']; ?>">
+                                               max="<?= e($product['quantity']) ?>">
                                         <span class="input-group-text additional-total"></span>
                                     </div>
                                 </div>

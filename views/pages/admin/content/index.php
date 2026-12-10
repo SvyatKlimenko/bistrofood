@@ -20,11 +20,11 @@ extract($content);
                         <?php foreach ($content as $number => $item): ?>
                         <tr>
                             <td><?= $number + 1; ?></td>
-                            <td><?= $item['name'] ?></td>
+                            <td><?= e($item['name']) ?></td>
                             <td>
                                 <div class="btn-group">
-                                    <a class="btn admin-product-btn btn-info" href="/admin/content/edit/<?= $item['id'] ?>">
-                                        <?= file_get_contents(SVG_URI . '/edit.svg') ?>
+                                    <a class="btn admin-product-btn btn-info" href="<?= BASE_PATH ?>/admin/content/edit/<?= e($item['id']) ?>">
+                                        <?= svgIcon('edit.svg') ?>
                                     </a>
                                 </div>
                             </td>

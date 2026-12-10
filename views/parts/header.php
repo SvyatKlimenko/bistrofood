@@ -1,7 +1,7 @@
 <?php
 $nav = $mainFields['navigation'];
 $socials = $mainFields['social'];
-$cartIcon = file_get_contents(SVG_URI . 'cart.svg');
+$cartIcon = svgIcon('cart.svg');
 
 ?>
 <!doctype html>
@@ -28,13 +28,13 @@ $cartIcon = file_get_contents(SVG_URI . 'cart.svg');
             </div>
 
             <?php if (!empty($mainFields['navigation']['logo'])): ?>
-                <a class="navbar-brand custom-logo-link col-4" href="/">
-                    <img src="<?= IMAGES_URI . $mainFields['navigation']['logo']; ?>" alt="logo">
+                <a class="navbar-brand custom-logo-link col-4" href="<?= BASE_PATH ?>/">
+                    <img src="<?= e(logoUrl($mainFields['navigation']['logo'])) ?>" alt="logo">
                 </a>
             <?php endif; ?>
 
             <div class="navbar__inner d-none d-lg-flex">
-                <a href="<?= getHomeUrl() . '/cart'; ?>"
+                <a href="<?= url('/cart') ?>"
                    class="cart-link js-cart-icon d-flex align-items-center nav-link">
                     <span class="me-2">Cart</span> <?= $cartIcon; ?>
                 </a>
@@ -45,16 +45,16 @@ $cartIcon = file_get_contents(SVG_URI . 'cart.svg');
                 <?php endif;
                 if (!isAuth()): ?>
                     <div class="login d-flex align-items-center mb-0 me-2">
-                        <a class="nav-link h5 mb-0" href="/login">Sign In</a>
+                        <a class="nav-link h5 mb-0" href="<?= BASE_PATH ?>/login">Sign In</a>
                         <span class="text-white"> | </span>
-                        <a class="nav-link h5 mb-0" href="/registration">Sign Up</a>
+                        <a class="nav-link h5 mb-0" href="<?= BASE_PATH ?>/registration">Sign Up</a>
                     </div>
                 <?php else: ?>
                     <div class="d-flex align-items-center mb-0 me-2">
-                        <a class="nav-link " href="/account/orders">My Orders</a>
+                        <a class="nav-link " href="<?= BASE_PATH ?>/account/orders">My Orders</a>
                     </div>
                     <div class="logout d-flex align-items-center mb-0 me-2">
-                        <a class="nav-link h5 mb-0" href="/logout">Log Out</a>
+                        <a class="nav-link h5 mb-0" href="<?= BASE_PATH ?>/logout">Log Out</a>
                     </div>
 
                 <?php endif;
@@ -64,8 +64,8 @@ $cartIcon = file_get_contents(SVG_URI . 'cart.svg');
                             <?php if (!empty($socials['social_links'])) {
                                 foreach ($socials['social_links'] as $link) : ?>
                                     <li class="d-flex">
-                                        <a href="<?= $link['url']; ?>" class="social-network__icon" title="Twitter">
-                                            <?= file_get_contents(SVG_URI . $link['icon']) ?>
+                                        <a href="<?= e($link['url']) ?>" class="social-network__icon" title="Twitter">
+                                            <?= svgIcon($link['icon']) ?>
                                         </a>
                                     </li>
                                 <?php endforeach;
@@ -96,15 +96,15 @@ $cartIcon = file_get_contents(SVG_URI . 'cart.svg');
                 } else {
                     $template = '
                                 <li class="nav-item col">
-                                    <a class="nav-link active h3" href="/%s">%s</a>
+                                    <a class="nav-link active h3" href="' . BASE_PATH . '/%s">%s</a>
                                 </li>';
                 }
 
                 foreach ($mainFields['navigation']['links'] as $link) {
-                    echo sprintf($template, $link['hash'], $link['title']);
+                    echo sprintf($template, e($link['hash']), e($link['title']));
                 } ?>
                 <li class="nav-item col d-lg-none">
-                    <a href="<?= getHomeUrl() . '/cart'; ?>"
+                    <a href="<?= url('/cart') ?>"
                        class="cart-link cart-link-mobile js-cart-icon d-flex align-items-center nav-link">
                         <span class="me-2  black h3">Cart</span> <?= $cartIcon; ?></a>
                 </li>
@@ -115,16 +115,16 @@ $cartIcon = file_get_contents(SVG_URI . 'cart.svg');
                 <?php endif;
                 if (!isAuth()): ?>
                     <li class="login d-flex mb-0 me-2 d-lg-none">
-                        <a class="nav-link black h3 mb-0" href="/login">Sign In</a>
+                        <a class="nav-link black h3 mb-0" href="<?= BASE_PATH ?>/login">Sign In</a>
                         <span class=""> | </span>
-                        <a class="nav-link black h3 mb-0" href="/registration">Sign Up</a>
+                        <a class="nav-link black h3 mb-0" href="<?= BASE_PATH ?>/registration">Sign Up</a>
                     </li>
                 <?php else: ?>
                     <li class="d-flex align-items-center mb-0 me-2 d-lg-none">
-                        <a class="nav-link black h3 " href="/account/orders">My Orders</a>
+                        <a class="nav-link black h3 " href="<?= BASE_PATH ?>/account/orders">My Orders</a>
                     </li>
                     <li class="logout d-flex align-items-center mb-0 me-2 d-lg-none">
-                        <a class="nav-link black h3 mb-0" href="/logout">Log Out</a>
+                        <a class="nav-link black h3 mb-0" href="<?= BASE_PATH ?>/logout">Log Out</a>
                     </li>
 
                 <?php endif; ?>

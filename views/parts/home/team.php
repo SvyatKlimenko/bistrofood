@@ -11,27 +11,27 @@
     <div class="container pt-80 z-index-2">
         <div class="row">
             <div class="col-xxl-6">
-                <p class="text-orange text-uppercase fw-bold"> <?= $team['subtitle'] ?? ''; ?> </p>
-                <h2 class="title fst-italic"><?= $team['title'] ?? ''; ?> </h2>
+                <p class="text-orange text-uppercase fw-bold"> <?= e($team['subtitle'] ?? '') ?> </p>
+                <h2 class="title fst-italic"><?= e($team['title'] ?? '') ?> </h2>
                 <p class="mb-4 mt-2">
-                    <?= $team['description'] ?? ''; ?>
+                    <?= e($team['description'] ?? '') ?>
                 </p>
                 <h4 class="text-orange fw-bold mb-0"><?= $team['chief_name'] ?? 'Sara Peter'; ?></h4>
-                <h5><?= $team['position'] ?? ''; ?></h5>
+                <h5><?= e($team['position'] ?? '') ?></h5>
                 <?php if (!empty($team['signature'])): ?>
                     <div class="d-flex mt-4">
-                        <img class="w-auto" src="<?= IMAGES_URI . $team['signature']['url']; ?>"
-                             alt="<?= $team['signature']['alt'] ?? ''; ?>"
-                             type="<?= $team['signature']['image_type'] ?>">
+                        <img class="w-auto" src="<?= e(IMAGES_URI . $team['signature']['url']) ?>"
+                             alt="<?= e($team['signature']['alt'] ?? '') ?>"
+                             type="<?= e($team['signature']['image_type']) ?>">
                     </div>
                 <?php endif; ?>
             </div>
             <?php if (!empty($team['chef_image'])): ?>
                 <div class="col-xxl-5 team__img">
                     <picture>
-                        <img class="img-fluid" src="<?= IMAGES_URI . $team['chef_image']['url']; ?>"
-                             alt="<?= $team['chef_image']['alt'] ?? ''; ?>"
-                             type="<?= $team['chef_image']['image_type'] ?>">
+                        <img class="img-fluid" src="<?= e(IMAGES_URI . $team['chef_image']['url']) ?>"
+                             alt="<?= e($team['chef_image']['alt'] ?? '') ?>"
+                             type="<?= e($team['chef_image']['image_type']) ?>">
                     </picture>
                 </div>
             <?php endif; ?>

@@ -11,20 +11,20 @@
     <div class="container pt-60 pb-80 z-index-2">
         <div class="row">
             <div class="col-lg-6">
-                <p class="text-orange text-uppercase fw-bold"> <?= $about['subtitle'] ?? ''; ?></p>
-                <h2 class="title fst-italic"><?= $about['title'] ?? ''; ?></h2>
+                <p class="text-orange text-uppercase fw-bold"> <?= e($about['subtitle'] ?? '') ?></p>
+                <h2 class="title fst-italic"><?= e($about['title'] ?? '') ?></h2>
                 <p class="mb-5 mt-2">
-                    <?= $about['description'] ?? ''; ?>
+                    <?= e($about['description'] ?? '') ?>
                 </p>
                 <?php if (!empty($about['button'])): ?>
-                    <a href="<?= $about['button']['url']; ?>" class="btn"><?= $about['button']['text']; ?></a>
+                    <a href="<?= e($about['button']['url']) ?>" class="btn"><?= e($about['button']['text']) ?></a>
                 <?php endif; ?>
             </div>
             <?php if (!empty($about['image'])) : ?>
                 <div class="col-xxl-5 about__img">
                     <picture>
-                        <img class="img-fluid" src="<?= IMAGES_URI . $about['image']['url']; ?>"
-                             alt="<?= $about['image']['alt']; ?>">
+                        <img class="img-fluid" src="<?= e(IMAGES_URI . $about['image']['url']) ?>"
+                             alt="<?= e($about['image']['alt']) ?>">
                     </picture>
                 </div>
             <?php endif; ?>

@@ -26,9 +26,9 @@ $newsletter = $mainFields['footer']['newsletter'] ?? [];
                         <div class="row d-flex align-items-center ms-5 me-5 newsletter__item__wrapper">
                             <!--Grid column-->
                             <div class="col-auto me-auto newsletter__item">
-                                <h3 class="text-white"><?= $newsletter['title']; ?></h3>
+                                <h3 class="text-white"><?= e($newsletter['title']) ?></h3>
                                 <p class="pt-2 text-white-50">
-                                   <?= $newsletter['subtitle']; ?>
+                                   <?= e($newsletter['subtitle']) ?>
                                 </p>
                             </div>
                             <!--Grid column-->
@@ -38,7 +38,7 @@ $newsletter = $mainFields['footer']['newsletter'] ?? [];
                                 <!-- Email input -->
                                 <div class="form-outline ">
                                     <input type="email" id="email-field"
-                                           placeholder="<?= $newsletter['field_placeholder']; ?>"
+                                           placeholder="<?= e($newsletter['field_placeholder']) ?>"
                                            class="form-control newsletter__email"/>
                                 </div>
                             </div>
@@ -48,7 +48,7 @@ $newsletter = $mainFields['footer']['newsletter'] ?? [];
                             <div class="col-md-3 col-12 newsletter__item">
                                 <!-- Submit button -->
                                 <button type="submit" class="btn">
-                                    <?= $newsletter['button_text']; ?>
+                                    <?= e($newsletter['button_text']) ?>
                                 </button>
                             </div>
                             <!--Grid column-->
@@ -67,14 +67,14 @@ $newsletter = $mainFields['footer']['newsletter'] ?? [];
                 <!--Grid column-->
                 <?php if (!empty($footer['contacts'])) : ?>
                     <div class="col-lg-2 col-md-12 mb-4 mb-md-0 text-white">
-                        <h5 class="text-uppercase text-white mb-4"><?= $footer['contacts']['title']; ?></h5>
+                        <h5 class="text-uppercase text-white mb-4"><?= e($footer['contacts']['title']) ?></h5>
 
                         <p>
-                            <?= $footer['contacts']['address']; ?>
+                            <?= e($footer['contacts']['address']) ?>
                         </p>
 
                         <p>
-                            <?= $footer['contacts']['phone']; ?>
+                            <?= e($footer['contacts']['phone']) ?>
                         </p>
                     </div>
                     <!--Grid column-->
@@ -82,15 +82,15 @@ $newsletter = $mainFields['footer']['newsletter'] ?? [];
                 if (!empty($footer['working_hours'])) : ?>
                     <!--Grid column-->
                     <div class="col-lg-5 col-md-6 mb-4 mb-md-0">
-                        <h5 class="text-uppercase text-white mb-4"> <?= $footer['working_hours']['title']; ?></h5>
+                        <h5 class="text-uppercase text-white mb-4"> <?= e($footer['working_hours']['title']) ?></h5>
 
                         <table class="table text-center text-white">
                             <tbody class="fw-normal d-flex">
                             <?php foreach ($footer['working_hours'] as $row) {
                                 if (is_array($row)) { ?>
                                     <tr class="d-flex-column footer-working-hours">
-                                        <td class="p-0 mb-3 text-start fs-6"><?= $row['name']; ?></td>
-                                        <td class="p text-orange text-uppercase fw-bold p-0"><?= $row['hours']; ?></td>
+                                        <td class="p-0 mb-3 text-start fs-6"><?= e($row['name']) ?></td>
+                                        <td class="p text-orange text-uppercase fw-bold p-0"><?= e($row['hours']) ?></td>
                                     </tr>
                                 <?php }
                             } ?>
@@ -104,14 +104,14 @@ $newsletter = $mainFields['footer']['newsletter'] ?? [];
 
                 <?php if (!empty($socials)) : ?>
                     <div class="col-lg-3 col-md-6 mb-4 mb-md-0 header__socials">
-                        <h5 class="text-uppercase text-white mb-4"> <?= $socials['title']; ?></h5>
+                        <h5 class="text-uppercase text-white mb-4"> <?= e($socials['title']) ?></h5>
 
                         <ul class="social-network d-flex align-items-center gap-3">
                             <?php if (!empty($socials['social_links'])) {
                                 foreach ($socials['social_links'] as $link) : ?>
                                     <li class="d-flex">
-                                        <a href="<?= $link['url']; ?>" class="social-network__icon" title="Twitter">
-                                            <?= file_get_contents(SVG_URI . $link['icon']) ?>
+                                        <a href="<?= e($link['url']) ?>" class="social-network__icon" title="Twitter">
+                                            <?= svgIcon($link['icon']) ?>
                                         </a>
                                     </li>
                                 <?php endforeach;
@@ -125,7 +125,7 @@ $newsletter = $mainFields['footer']['newsletter'] ?? [];
         <?php if (!empty($footer['copyright'])) : ?>
             <!-- Copyright -->
             <div class="text-center text-white p-3 z-index-2 position-relative" style="background-color: rgba(0, 0, 0, 0.2);">
-                <?= $footer['copyright'] ?>
+                <?= e($footer['copyright']) ?>
             </div>
             <!-- Copyright -->
         <?php endif ?>

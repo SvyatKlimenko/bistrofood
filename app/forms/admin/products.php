@@ -1,55 +1,67 @@
 <?php
-function createProduct(array $fields)
+function createProduct(array $fields): void
 {
-    $fields['image_url'] = prepareImage();
-    createProductValidation($fields, 'create_product');
-    createImage();
-    $fields['is_main'] = (int)$fields['is_main'];
-    $query = "INSERT INTO " . Tables::Products->value . "(name,description,quantity,price,is_main,image_url) VALUE (:name,:description,:quantity,:price,:is_main,:image_url)";
-    $query = DB::connect()->prepare($query);
-    $query->execute($fields);
+    createProductValidation($fields, 'create_product', '/admin/products/create');
+    $fields['image_url'] = storeProductImage('create_product', '/admin/products/create');
+    if (!$fields['image_url']) {
+        $_SESSION['create_product']['errors']['image'] = 'Please upload a product image.';
+        redirect('/admin/products/create');
+    }
+    $fields['is_main'] = (int) $fields['is_main'];
+
+    $sql = 'INSERT INTO ' . Tables::Products->value . ' (name, description, quantity, price, is_main, image_url)
+            VALUES (:name, :description, :quantity, :price, :is_main, :image_url)';
+    DB::connect()->prepare($sql)->execute(productColumns($fields));
 
     unset($_SESSION['create_product']);
-
     notify("Product '{$fields['name']}' was created.");
     redirect('/admin/products');
 }
 
-function includeProductForEdit(int $id)
+function editProduct(array $fields): void
 {
-    return $getProduct = dbSelect(Tables::Products, "*", "id = {$id}");
-}
+    $id = (int) $fields['id'];
+    $product = getProductById($id);
+    conditionRedirect(!$product, '/admin/products');
 
-function editProduct(array $fields)
-{
-    $postId = $fields['id'];
-    unset($fields['id']);
-    $fields['image_url'] = prepareImage();
-    createProductValidation($fields, 'edit_product');
-    createImage();
-    $fields['is_main'] = (int)$fields['is_main'];
-    $query = "UPDATE " . Tables::Products->value . " SET name = :name , description = :description, quantity = :quantity,price = :price,is_main = :is_main,image_url = :image_url WHERE id = {$postId};";
-    $query = DB::connect()->prepare($query);
-//    $query->bindParam(':id', $postId);
-    $query->execute($fields);
+    $backUrl = "/admin/products/edit?id={$id}";
+    createProductValidation($fields, 'edit_product', $backUrl);
+    // Keep the current image when no new file was uploaded.
+    $fields['image_url'] = storeProductImage('edit_product', $backUrl) ?: $product['image_url'];
+    $fields['is_main'] = (int) $fields['is_main'];
+
+    $sql = 'UPDATE ' . Tables::Products->value . '
+            SET name = :name, description = :description, quantity = :quantity, price = :price,
+                is_main = :is_main, image_url = :image_url
+            WHERE id = :id';
+    DB::connect()->prepare($sql)->execute(productColumns($fields) + ['id' => $id]);
 
     unset($_SESSION['edit_product']);
-
     notify("Product '{$fields['name']}' was updated.");
     redirect('/admin/products');
 }
 
+function productColumns(array $fields): array
+{
+    return [
+        'name' => (string) $fields['name'],
+        'description' => (string) ($fields['description'] ?? ''),
+        'quantity' => (int) $fields['quantity'],
+        'price' => (float) $fields['price'],
+        'is_main' => (int) $fields['is_main'],
+        'image_url' => (string) $fields['image_url'],
+    ];
+}
 
-function createProductValidation(array $fields, string $key): void
+function createProductValidation(array $fields, string $key, string $backUrl): void
 {
     updateSessionFields($key, $fields);
 
-    unset($fields['description']);
-    unset($fields['is_main']);
+    unset($fields['id'], $fields['description'], $fields['is_main'], $fields['image_url']);
 
     $isEmptyFields = emptyFields($fields, $key);
-    $isNegativeValues = validateOnNegativeValues($fields['price'], $fields['quantity'], $key);
-    conditionRedirect(($isEmptyFields || $isNegativeValues), '/admin/products/create');
+    $isNegativeValues = validateOnNegativeValues((float) $fields['price'], (int) $fields['quantity'], $key);
+    conditionRedirect(($isEmptyFields || $isNegativeValues), $backUrl);
 }
 
 function validateOnNegativeValues(float $price, int $quantity, string $sessionKey): bool
@@ -88,7 +100,7 @@ function includeTable(array $products = [], int $count = 0)
     }
 }
 
-function getProducts(bool $isMain = true, int $page = null, bool $isCount = false)
+function getProducts(bool $isMain = true, ?int $page = null, bool $isCount = false)
 {
     $offset = null;
     $condition = "is_main = " . ((int)$isMain);
@@ -114,32 +126,29 @@ function removeProduct(int $id)
     redirect('/admin/products');
 }
 
-function prepareImage()
+/**
+ * Save an uploaded product image under a random name and return that name,
+ * or null when no file was sent. Only real PNG/JPEG files up to MAX_UPLOAD_BYTES are accepted.
+ */
+function storeProductImage(string $sessionKey, string $backUrl): ?string
 {
-
-    $file = $_FILES['image'];
-    $fileExtension = pathinfo($file['name'], PATHINFO_EXTENSION);;
-    $upload_location = IMAGES_URI . "uploads/";
-    $uploadFile = $upload_location . basename($file['name']);
-
-    $allowed_image_extension = array(
-        "png",
-        "jpg",
-        "jpeg"
-    );
-
-    if (!in_array($fileExtension, $allowed_image_extension)) {
-        $_SESSION['create_product']['errors']['image'] = "Image extension is not correct. Please upload another image.";
-        return false;
-    } else {
-        return $uploadFile;
+    $file = $_FILES['image'] ?? null;
+    if (!$file || $file['error'] === UPLOAD_ERR_NO_FILE) {
+        return null;
     }
-}
 
-function createImage()
-{
-    $upload_location = IMAGES_DIR . "uploads/";
-    $uploadFile = $upload_location . basename($_FILES['image']['name']);
-    move_uploaded_file($_FILES['image']['tmp_name'], $uploadFile);
-}
+    $allowed = ['image/png' => 'png', 'image/jpeg' => 'jpg'];
+    $mime = $file['error'] === UPLOAD_ERR_OK ? (new finfo(FILEINFO_MIME_TYPE))->file($file['tmp_name']) : null;
 
+    if (!isset($allowed[$mime]) || $file['size'] > MAX_UPLOAD_BYTES) {
+        $_SESSION[$sessionKey]['errors']['image'] = 'Please upload a PNG or JPEG image up to 2 MB.';
+        redirect($backUrl);
+    }
+
+    $name = bin2hex(random_bytes(12)) . '.' . $allowed[$mime];
+    if (!move_uploaded_file($file['tmp_name'], UPLOADS_DIR . $name)) {
+        throw new RuntimeException('Could not save the uploaded image.');
+    }
+
+    return $name;
+}

@@ -3,29 +3,28 @@
         <!--            https://codepen.io/simranthapa/pen/eYmjYYw-->
         <div class="swiper-wrapper">
             <?php foreach ($banner['banner_slider'] as $row) : ?>
-                <?php debug_dump($row) ?>
                 <div class="swiper-slide d-flex-column justify-content-center h-100">
                     <div class="container intro__slide__content d-flex-column-center text-center">
                         <?php if (!empty($row['subtitle'])): ?>
-                            <h3 class="intro__slide__subtitle fst-italic text-white"><?= $row['subtitle']; ?></h3>
+                            <h3 class="intro__slide__subtitle fst-italic text-white"><?= e($row['subtitle']) ?></h3>
                         <?php endif; ?>
                         <?php if (!empty($row['title']) && $row['description']): ?>
-                            <h2 class="h1 intro__slide__title text-white"><?= $row['title']; ?></h2>
+                            <h2 class="h1 intro__slide__title text-white"><?= e($row['title']) ?></h2>
                             <p class="text-white w-75 intro__slide__text mb-5">
-                                <?= $row['description']; ?>
+                                <?= e($row['description']) ?>
                             </p>
                         <?php endif; ?>
                         <!--   // Тут я не зрозумів чому саме ми створюємо banner-action , усе одно ми її виводимо тілки у цьому блоці за допомогою foreach-->
                         <?php if (!empty($row['button'])): ?>
-                            <a href="<?= $row['button']['url']; ?>" class="btn"><?= $row['button']['name']; ?></a>
+                            <a href="<?= e($row['button']['url']) ?>" class="btn"><?= e($row['button']['name']) ?></a>
                         <?php endif; ?>
                         <!--                    //-->
                     </div>
                     <?php if (!empty($row['image'] && $row['image']['source'])): ?>
                         <picture class="intro__slide__image">
                             <?php showImageSrc($row['image']['image_type'], $row['image']['source']); ?>
-                            <img src="<?= IMAGES_URI . $row['image']['source']['mobile'] ?>"
-                                 alt="<?= $row['image']['alt']; ?>">
+                            <img src="<?= e(IMAGES_URI . $row['image']['source']['mobile']) ?>"
+                                 alt="<?= e($row['image']['alt']) ?>">
                         </picture>
                     <?php endif; ?>
                 </div>

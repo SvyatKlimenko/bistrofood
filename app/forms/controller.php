@@ -1,19 +1,34 @@
 <?php
 
-if (requestToken()) {
-    match (getRequestType()) {
-        'create_product' => createProduct(createProductParams()),
-        'remove_product' => removeProduct(idProductParams()),
-        'edit_product' => editProduct(updateProductParams()),
-        'add_to_cart' => addToCart(addToCartParams()),
-        'remove_cart_item' => removeCartItem(removeCartItemParams()),
-        'create_order' => createOrder(),
-        'edit_content' => editContent(),
-    };
-} else {
-    match (getRequestType()) {
-        'registration' => createUserHandler(createUserParams()),
-        'login' => authUserHandler(loginUserParams()),
-        default => redirect()
-    };
+// Every POST must carry the session CSRF token (see csrfField()).
+if (!isValidCsrf()) {
+    notify('Your session has expired. Please try again.', 'danger');
+    redirect();
 }
+
+$type = getRequestType();
+
+$adminActions = ['create_product', 'remove_product', 'edit_product', 'edit_content'];
+if (in_array($type, $adminActions, true) && !isAdmin()) {
+    http_response_code(403);
+    notify('You are not allowed to do this.', 'danger');
+    redirect('/login');
+}
+
+if ($type === 'create_order' && !isAuth()) {
+    notify('Please sign in to place an order.', 'warning');
+    redirect('/login');
+}
+
+match ($type) {
+    'registration' => createUserHandler(createUserParams()),
+    'login' => authUserHandler(loginUserParams()),
+    'add_to_cart' => addToCart(addToCartParams()),
+    'remove_cart_item' => removeCartItem(removeCartItemParams()),
+    'create_order' => createOrder(),
+    'create_product' => createProduct(createProductParams()),
+    'edit_product' => editProduct(updateProductParams()),
+    'remove_product' => removeProduct((int) idProductParams()),
+    'edit_content' => editContent(),
+    default => redirect(),
+};

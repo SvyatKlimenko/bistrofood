@@ -5,8 +5,7 @@ function authUserHandler(array $fields): void
     $user = getUserByEmail($fields['email']);
     conditionRedirect(!$user, '/login');
     conditionRedirect(!password_verify($fields['password'], $user['password']), '/login');
-    authUser($user['id'], $user['is_admin']);
-    setToken($user);
+    authUser((int) $user['id'], (bool) $user['is_admin']);
     unset($_SESSION['login']);
 
     conditionRedirect(isAdmin(), '/admin/dashboard');
@@ -42,13 +41,4 @@ function authUserPasswordValidation(string $fieldsPassword, $userPassword): bool
     }
 
     return true;
-}
-function setToken(array $user) {
-    $query = DB::connect()->prepare("UPDATE users SET token = :token WHERE id= :id");
-    $hash = md5(time() . '_' . $user['id']);
-    $_SESSION['token']['expire_time'] = (time() + 1800);
-    $query->bindParam('token',$hash);
-    $query->bindParam('id',$user['id']);
-
-    $query->execute();
 }

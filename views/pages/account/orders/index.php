@@ -17,9 +17,9 @@
                     <?php foreach ($orders as $order) : ?>
                         <tr>
                             <td>
-                                <a href="/account/orders/<?= $order['id'] ?>"> Order #<?= $order['id'] ?></a>
+                                <a href="<?= BASE_PATH ?>/account/orders/<?= e($order['id']) ?>"> Order #<?= e($order['id']) ?></a>
                             </td>
-                            <td><?= $order['created_at'] ?></td>
+                            <td><?= e($order['created_at']) ?></td>
 
                         </tr>
                     <?php endforeach; ?>
@@ -31,14 +31,15 @@
 </section>
 <?php require_once ACCOUNT_PARTS_DIR . '/footer.php'; ?>
 
-<!--<form action="/" method="POST">-->
+<!--<form action="<?= url('/') ?>" method="POST">
+<?= csrfField() ?>-->
 <!--    <input type="hidden" name="type" value="remove_product">-->
 <!--    <input type="hidden" name="product_id" value="--><?//= $product['id'] ?><!--">-->
 <!--    <div class="btn-group">-->
-<!--        <a class="btn admin-product-btn btn-info" href="/admin/products/edit?id=--><?//= $product['id'] ?><!--">-->
+<!--        <a class="btn admin-product-btn btn-info" href="<?= BASE_PATH ?>/admin/products/edit?id=--><?//= $product['id'] ?><!--">-->
 <!--            --><?//= file_get_contents(SVG_URI . '/edit.svg') ?>
 <!--        </a>-->
 <!--        <button type="submit"-->
-<!--                class="btn admin-product-btn btn-danger">--><?//= file_get_contents(SVG_URI . '/delete.svg') ?><!--</button>-->
+<!--                class="btn admin-product-btn btn-danger">--><?//= svgIcon('delete.svg') ?><!--</button>-->
 <!--    </div>-->
 <!--</form>-->

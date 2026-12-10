@@ -1,101 +1,86 @@
 <?php
-// SELECT [columns] FROM [table] [conditions]
 
-function dbSelect(Tables $table, string $columns = '*', string $condition = null, string $order = null, array $offset = null, bool $isSingle = false)
-{
-    $query = "SELECT {$columns} FROM {$table->value}";
-    $query .= $condition ? " WHERE {$condition}" : "";
-    $query .= $order ? " ORDER BY {$order}" : "";
-    $query .= $offset ? " LIMIT {$offset[0]}, {$offset[1]}" : "";
+/**
+ * SELECT {columns} FROM {table} [WHERE {condition}] [ORDER BY {order}] [LIMIT offset, count]
+ *
+ * $condition and $order are trusted SQL fragments written in code. Any user value must be passed
+ * through $params and referenced in $condition as a placeholder (":name" or "?").
+ */
+function dbSelect(
+    Tables $table,
+    string $columns = '*',
+    ?string $condition = null,
+    ?string $order = null,
+    ?array $offset = null,
+    bool $isSingle = false,
+    array $params = []
+): array|false {
+    $sql = "SELECT {$columns} FROM {$table->value}";
+    $sql .= $condition ? " WHERE {$condition}" : '';
+    $sql .= $order ? " ORDER BY {$order}" : '';
+    $sql .= $offset ? ' LIMIT ' . (int) $offset[0] . ', ' . (int) $offset[1] : '';
 
-    $query = DB::connect()->prepare($query);
-    $query->execute();
+    $query = DB::connect()->prepare($sql);
+    $query->execute($params);
 
     return $isSingle ? $query->fetch() : $query->fetchAll();
 }
 
-function dbFind(Tables $table, int $id)
+function dbFind(Tables $table, int $id): array|false
 {
     $query = DB::connect()->prepare("SELECT * FROM {$table->value} WHERE id = :id");
-    $query->bindParam('id', $id, PDO::PARAM_INT);
+    $query->bindValue('id', $id, PDO::PARAM_INT);
     $query->execute();
 
     return $query->fetch();
 }
 
-function getUserByEmail(string $email): array|bool
+function getUserByEmail(string $email): array|false
 {
-    $user = dbSelect(Tables::Users, condition: "email = '{$email}'", isSingle: true);
-
-    if (!$user) {
-        return false;
-    }
-
-    return $user;
+    return dbSelect(Tables::Users, condition: 'email = :email', isSingle: true, params: ['email' => $email]);
 }
 
-function getUserById(int $id): array|bool
+function getUserById(int $id): array|false
 {
-    $user = dbSelect(Tables::Users, condition: "id = '{$id}'", isSingle: true);
-
-    if (!$user) {
-        return false;
-    }
-
-    return $user;
+    return dbFind(Tables::Users, $id);
 }
 
-function getProductById(int $id): array|bool
+function getProductById(int $id): array|false
 {
-    $user = dbSelect(Tables::Products, condition: "id = '{$id}'", isSingle: true);
-
-    if (!$user) {
-        return false;
-    }
-
-    return $user;
+    return dbFind(Tables::Products, $id);
 }
 
-function dbCount(Tables $table, string $condition = null)
+function dbCount(Tables $table, ?string $condition = null, array $params = []): array|false
 {
-    return dbSelect($table, 'Count(id) as count', condition: $condition, isSingle: true);
+    return dbSelect($table, 'COUNT(id) AS count', condition: $condition, isSingle: true, params: $params);
 }
 
-function productsByOrder(int $orderId): array|bool
+function productsByOrder(int $orderId): array
 {
-
-    $query = "SELECT p.id, p.name, p.description, op.quantity, op.single_price, op.additions FROM order_products op LEFT JOIN products p on op.product_id = p.id WHERE op.order_id = :order_id";
-    $query = DB::connect()->prepare($query);
-    $query->bindParam('order_id', $orderId, PDO::PARAM_INT);
+    $sql = 'SELECT p.id, p.name, p.description, op.quantity, op.single_price, op.additions
+            FROM order_products op
+            LEFT JOIN products p ON op.product_id = p.id
+            WHERE op.order_id = :order_id';
+    $query = DB::connect()->prepare($sql);
+    $query->bindValue('order_id', $orderId, PDO::PARAM_INT);
     $query->execute();
+
     return $query->fetchAll();
 }
 
+/**
+ * @throws Exception when the balance is too low
+ */
 function updateUserBalance(int $userId, float $total): void
 {
     $user = dbFind(Tables::Users, $userId);
 
-    if ($user['balance'] < $total) {
-        throw new Exception('Not enough money on you balance');
+    if (!$user || $user['balance'] < $total) {
+        throw new Exception('Not enough money on your balance');
     }
 
-    $query = "UPDATE " . Tables::Users->value . " SET balance = balance - :total WHERE id = :id";
-    $query = DB::connect()->prepare($query);
-
-    $query->bindParam('total', $total);
-    $query->bindParam('id', $userId);
-
+    $query = DB::connect()->prepare('UPDATE ' . Tables::Users->value . ' SET balance = balance - :total WHERE id = :id');
+    $query->bindValue('total', $total);
+    $query->bindValue('id', $userId, PDO::PARAM_INT);
     $query->execute();
-
-
-}
-
-function findUserByToken(string $token)
-{
-    $query = DB::connect()->prepare("SELECT * FROM users WHERE token = :token");
-    $query->bindParam('token', $token);
-    if (!$query->execute()) {
-        throw new Exception('oops', 422);
-    }
-    return $query->fetch();
 }

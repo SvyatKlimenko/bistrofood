@@ -26,13 +26,26 @@ const PARTS_DIR = VIEW_DIR . '/parts';
 const ADMIN_PARTS_DIR = ADMIN_PAGE_DIR . '/parts';
 const ACCOUNT_PARTS_DIR = ACCOUNT_PAGE_DIR . '/parts';
 
-define("DOMAIN", $_SERVER['REQUEST_SCHEME'] . '://' . $_SERVER['HTTP_HOST']);
+// Public address of the app, e.g. https://demo.sviatdev.com/bistrofood (no trailing slash).
+// The path part becomes BASE_PATH, so the app can run in a sub-folder behind a reverse proxy.
+$appUrl = rtrim((string) getenv('APP_URL'), '/');
+if ($appUrl === '') {
+    $isHttps = ($_SERVER['HTTPS'] ?? '') === 'on' || ($_SERVER['HTTP_X_FORWARDED_PROTO'] ?? '') === 'https';
+    $appUrl = ($isHttps ? 'https' : 'http') . '://' . ($_SERVER['HTTP_HOST'] ?? 'localhost');
+}
+define('DOMAIN', $appUrl);
+define('BASE_PATH', rtrim((string) parse_url($appUrl, PHP_URL_PATH), '/'));
+define('APP_DEBUG', getenv('APP_DEBUG') === '1');
 
-const ASSETS_URI = DOMAIN . '/assets'; // localhost/assets/...
-const ASSETS_DIR = ROOT_DIR . '/assets';  // /user/user/...
-const IMAGES_URI = ASSETS_URI . '/img/picture/'; // localhost/assets/...
-const IMAGES_DIR = ASSETS_DIR . '/img/picture/';  // /user/user/...
-const SVG_URI = ASSETS_URI . '/img/svg/'; // localhost/assets/...
+const ASSETS_URI = DOMAIN . '/assets';
+const ASSETS_DIR = ROOT_DIR . '/assets';
+const IMAGES_URI = ASSETS_URI . '/img/picture/';
+const IMAGES_DIR = ASSETS_DIR . '/img/picture/';
+const SVG_URI = ASSETS_URI . '/img/svg/';
+const SVG_DIR = ASSETS_DIR . '/img/svg/';
+const UPLOADS_DIR = IMAGES_DIR . 'uploads/';
+const UPLOADS_URI = IMAGES_URI . 'uploads/';
+const MAX_UPLOAD_BYTES = 2 * 1024 * 1024;
 
 const IMAGE_BREAKPOINTS = [
     "mobile" => "300px",

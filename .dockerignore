@@ -1,5 +1,8 @@
 .git
+.github
 .env
 node_modules
 vendor
 seed
+scripts
+*.md
