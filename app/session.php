@@ -1,17 +1,17 @@
 <?php
+
 function formSessionData(string $key)
 {
     $fields = $_SESSION[$key]['fields'] ?? [];
     $errors = $_SESSION[$key]['errors'] ?? [];
-    if (!empty($_SESSION[$key])) {
-        unset($_SESSION['registration']);
-    }
+    unset($_SESSION[$key]);
 
     return compact('fields', 'errors');
 }
 
-function userId():int {
-    return $_SESSION['user']['id'];
+function userId(): int
+{
+    return (int) $_SESSION['user']['id'];
 }
 
 function updateSessionFields(string $key, array $fields): void
@@ -22,17 +22,20 @@ function updateSessionFields(string $key, array $fields): void
 
 function authUser(int $id, bool $isAdmin = false): void
 {
+    // New session id on login prevents session fixation.
+    session_regenerate_id(true);
     $_SESSION['user'] = compact('id', 'isAdmin');
 }
 
 function removeUser(): void
 {
     unset($_SESSION['user']);
+    session_regenerate_id(true);
 }
 
 function isAdmin(): bool
 {
-    return isAuth() ? $_SESSION['user']['isAdmin'] : false;
+    return isAuth() && !empty($_SESSION['user']['isAdmin']);
 }
 
 function isAuth(): bool
@@ -40,7 +43,7 @@ function isAuth(): bool
     return !empty($_SESSION['user']);
 }
 
-function notify(string $text, string $class = "success"): void
+function notify(string $text, string $class = 'success'): void
 {
     $_SESSION['notify'] = compact('text', 'class');
 }

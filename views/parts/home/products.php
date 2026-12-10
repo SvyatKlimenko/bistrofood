@@ -36,9 +36,9 @@ $productsDB = array_chunk($productsDB, 2);
     <div class="container-fluid products__wrapper">
         <div class="container z-index-2 pt-60 d-flex-column-center">
             <div class="col-xxl-4">
-                <h2 class="title text-white fst-italic text-center"><?= $products['title'] ?? ''; ?></h2>
+                <h2 class="title text-white fst-italic text-center"><?= e($products['title'] ?? '') ?></h2>
                 <p class="text-white text-center mt-4">
-                    <?= $products['description'] ?? ''; ?>
+                    <?= e($products['description'] ?? '') ?>
                 </p>
                 <picture class="d-flex title-decor justify-content-center align-items-center">
                     <img src="<?= IMAGES_URI; ?>title-decor.png" alt="Decor">
@@ -54,30 +54,30 @@ $productsDB = array_chunk($productsDB, 2);
                             $isEvenOdd == 0 ? $resultEvenOdd = 'even' : $resultEvenOdd = "odd";
                             ?>
                             <div class="col p-0 m-0">
-                                <div class="product d-flex-column-center js-modal-btn <?= $resultEvenOdd; ?>"
+                                <div class="product d-flex-column-center js-modal-btn <?= e($resultEvenOdd) ?>"
                                      data-bs-toggle="modal"
                                      data-bs-target="#buyProduct"
-                                     data-id="<?= $product['id']; ?>"
-                                     data-qty="<?= $product['quantity']; ?>"
-                                     data-name="<?= $product['name']; ?>"
-                                     data-price="<?= $product['price']; ?>">
+                                     data-id="<?= e($product['id']) ?>"
+                                     data-qty="<?= e($product['quantity']) ?>"
+                                     data-name="<?= e($product['name']) ?>"
+                                     data-price="<?= e($product['price']) ?>">
 
                                     <div class="product__img ">
                                         <picture class="d-flex">
-                                            <img src="<?= $product['image_url']; ?>"
-                                                 alt="<?= $product['name'] ?? ''; ?>">
+                                            <img src="<?= e(productImageUrl($product['image_url'])) ?>"
+                                                 alt="<?= e($product['name'] ?? '') ?>">
                                         </picture>
                                     </div>
 
                                     <div class="product__content">
                                         <div class="d-flex-column-center mb-3 text-center">
                                             <h4 class="mb-2 text-truncate-line-2 ">
-                                                <?= $product['name'] ?? ''; ?>
+                                                <?= e($product['name'] ?? '') ?>
                                             </h4>
                                             <h2 class="text-orange ff-lato">
-                                                <?= $product['price'] ?? ''; ?>$
+                                                <?= e($product['price'] ?? '') ?>$
                                             </h2>
-                                            <p><?= $product['description'] ?? ''; ?> </p>
+                                            <p><?= e($product['description'] ?? '') ?> </p>
                                         </div>
                                     </div>
                                 </div>
@@ -88,7 +88,7 @@ $productsDB = array_chunk($productsDB, 2);
                     <?php if (!empty($products['button'])) :
                         ?>
                         <div class="col d-flex-column-center mt-5 w-100">
-                            <a href="<?= $products['button']['url'] ?? DOMAIN ?>"
+                            <a href="<?= e($products['button']['url'] ?? url('/')) ?>"
                                class="btn">
                                 <?= $products['button']['text'] ?? 'View Menu' ?></a>
                         </div>

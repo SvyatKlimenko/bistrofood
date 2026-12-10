@@ -9,14 +9,15 @@ extract(formSessionData('login'));
                 </div>
                 <div class="card-body login__card col-md-6">
                     <h2 class="title ps-3">Sign in</h2>
-                    <form class="form" action="/" method="POST">
+                    <form class="form" action="<?= url('/') ?>" method="POST">
+<?= csrfField() ?>
                         <input class="input" type="hidden" name="type" value="login">
                         <div class="row row-space">
                             <div class="col-12 p-0">
                                 <div class="form-group">
                                     <label class="label" for="email">Email</label>
                                     <input class="form-control" type="email" name="email" id="email"
-                                           value="<?= $fields['email'] ?? ''; ?>">
+                                           value="<?= e($fields['email'] ?? '') ?>">
                                 </div>
                                 <?= formError($errors['email'] ?? null) ?>
                             </div>

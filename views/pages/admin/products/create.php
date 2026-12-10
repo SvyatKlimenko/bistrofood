@@ -1,11 +1,12 @@
 <?php
 require_once ADMIN_PARTS_DIR . '/header.php';
 $editMode = false;
-if ($_SERVER['REDIRECT_URL'] === '/admin/products/edit') {
+if (getUrl() === 'admin/products/edit') {
     extract(formSessionData('edit_product'));
     $editMode = true;
-    $id = str_replace('id=', '', $_SERVER['QUERY_STRING']);
-    $fields = includeProductForEdit($id)[0];
+    $id = (int) filter_input(INPUT_GET, 'id', FILTER_VALIDATE_INT);
+    $fields = getProductById($id);
+    conditionRedirect(!$fields, '/admin/products');
 } else {
     extract(formSessionData('create_product'));
 }
@@ -18,9 +19,10 @@ if ($_SERVER['REDIRECT_URL'] === '/admin/products/edit') {
                     <div class="card-header text-center"><h3><?= $editMode ? 'Edit Product' : 'Create Product'; ?></h3>
                     </div>
                     <div class="card-body">
-                        <form action="/" method="POST" enctype="multipart/form-data">
+                        <form action="<?= url('/') ?>" method="POST" enctype="multipart/form-data">
+<?= csrfField() ?>
                             <input type="hidden" name="type"
-                                   value="><?= $editMode ? 'edit_product' : 'create_product'; ?>">
+                                   value="<?= $editMode ? 'edit_product' : 'create_product'; ?>">
                             <input name="MAX_FILE_SIZE" value="1048576" type="hidden"/>
                             <?php if ($editMode) : ?>
                                 <input name="id" value="<?= (int)$id ?>" type="hidden"/>
@@ -29,21 +31,21 @@ if ($_SERVER['REDIRECT_URL'] === '/admin/products/edit') {
                                 <label for="name" class="form-label">Name</label>
                                 <input type="text" name="name" class="form-control"
                                        id="name"
-                                       value="<?= $fields['name'] ?? '' ?>"
+                                       value="<?= e($fields['name'] ?? '') ?>"
                                 />
                             </div>
                             <?= formError($errors['name'] ?? null) ?>
 
                             <div class="form-check form-switch">
                                 <input class="form-check-input" type="checkbox" name="is_main" value="1" role="switch"
-                                       id="flexSwitchCheckChecked" checked>
+                                       id="flexSwitchCheckChecked" <?= ($fields['is_main'] ?? 1) ? 'checked' : '' ?>>
                                 <label class="form-check-label" for="flexSwitchCheckChecked">Is main product?</label>
                             </div>
 
                             <div class="mb-3">
                                 <label for="description" class="form-label">Description</label>
                                 <textarea name="description" id="description" class="form-control"
-                                          rows="5"><?= $fields['description'] ?? '' ?></textarea>
+                                          rows="5"><?= e($fields['description'] ?? '') ?></textarea>
                             </div>
 
                             <div class="mb-3">
@@ -64,8 +66,9 @@ if ($_SERVER['REDIRECT_URL'] === '/admin/products/edit') {
                             </div>
                             <?= formError($errors['price'] ?? null) ?>
 
+                            <?= formError($errors['image'] ?? null) ?>
                             <div class="mb-3">
-                                <input class="form-control" type="file" name="image" value="" required id="formFile"
+                                <input class="form-control" type="file" name="image" value="" <?= $editMode ? '' : 'required' ?> id="formFile"
                                        accept="image/jpeg, image/png, image/jpg">
                                 <output></output>
                             </div>

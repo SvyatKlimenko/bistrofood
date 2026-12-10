@@ -3,7 +3,7 @@
         <div class="container">
             <div class="row ">
                 <div class="offset-md-2 col-md-8">
-                    <h3>Order #<?= $order['id'] ?></h3>
+                    <h3>Order #<?= e($order['id']) ?></h3>
                     <table class="table table-string-columns admin-table">
                         <thead>
                         <tr>
@@ -14,11 +14,11 @@
                         <tbody>
                         <tr>
                             <td>Total</td>
-                            <td><?= $order['total'] ?></td>
+                            <td><?= e($order['total']) ?></td>
                         </tr>
                         <tr>
                             <td>Created At</td>
-                            <td><?= $order['created_at'] ?></td>
+                            <td><?= e($order['created_at']) ?></td>
                         </tr>
                         </tbody>
                     </table>
@@ -39,10 +39,10 @@
                             $parentNumber = $number + 1;
                             ?>
                             <tr>
-                                <td class="col-1"><?= $parentNumber ?></td>
-                                <td class="col-3"><?= $item['name'] ?></td>
-                                <td class="col-2"><?= $item['single_price'] ?>$</td>
-                                <td class="col-1"><?= $item['quantity'] ?></td>
+                                <td class="col-1"><?= e($parentNumber) ?></td>
+                                <td class="col-3"><?= e($item['name']) ?></td>
+                                <td class="col-2"><?= e($item['single_price']) ?>$</td>
+                                <td class="col-1"><?= e($item['quantity']) ?></td>
                                 <td class="col-2"><?= $item['single_price'] * $item['quantity'] ?>$</td>
                             </tr>
                             <?php
@@ -52,10 +52,10 @@
                                 ?>
                                 <tr class="">
                                     <td class="col-1 ps-4">-</td>
-                                    <td class="col-3"><?= $addition['name']; ?></td>
-                                    <td class="col-2"><?= $addition['price']; ?>$</td>
-                                    <td class="col-1"><?= $addition['quantity']; ?></td>
-                                    <td class="col-2"><?= $addition['total']; ?>$</td>
+                                    <td class="col-3"><?= e($addition['name']) ?></td>
+                                    <td class="col-2"><?= e($addition['price']) ?>$</td>
+                                    <td class="col-1"><?= e($addition['quantity']) ?></td>
+                                    <td class="col-2"><?= e($addition['total']) ?>$</td>
                                 </tr>
                             <?php endforeach; ?>
                         <?php endif; ?>

@@ -1,60 +1,117 @@
 <?php
-function debug_dump($data, $die = false, $dump = true)
+
+/**
+ * Escape a value for HTML output.
+ */
+function e(mixed $value): string
 {
-    echo "<pre>";
-    if ($dump) var_dump($data);
-    else print_r($data);
-    echo "</pre>";
-    if ($die) wp_die();
+    return htmlspecialchars((string) $value, ENT_QUOTES | ENT_SUBSTITUTE, 'UTF-8');
 }
 
-
-function showException(Exception $exception, string $type)
+/**
+ * Build a site URL that respects BASE_PATH, e.g. url('/cart') -> /bistrofood/cart.
+ */
+function url(string $path = '/'): string
 {
-    echo '<pre> [' . $type . ']' . print_r($exception->getMessage(), true) . '</pre>';
-    echo $exception->getFile() . ':' . $exception->getLine();
-    die();
+    return BASE_PATH . '/' . ltrim($path, '/');
 }
 
+/**
+ * Inline an SVG icon from assets/img/svg (read from disk, not over HTTP).
+ */
+function svgIcon(string $name): string
+{
+    $file = realpath(SVG_DIR . basename($name));
+
+    return $file && str_ends_with($file, '.svg') ? (string) file_get_contents($file) : '';
+}
+
+/**
+ * Public URL of a product image. Older rows stored a full URL, new rows store a file name.
+ */
+function productImageUrl(?string $value): string
+{
+    if (empty($value)) {
+        return '';
+    }
+
+    return UPLOADS_URI . rawurlencode(basename($value));
+}
+
+function logoUrl(?string $value): string
+{
+    $name = basename((string) $value);
+
+    return is_file(UPLOADS_DIR . $name) ? UPLOADS_URI . rawurlencode($name) : IMAGES_URI . rawurlencode($name);
+}
+
+function productImageExists(?string $value): bool
+{
+    return !empty($value) && is_file(UPLOADS_DIR . basename($value));
+}
+
+/**
+ * Log the exception and show a generic error page. Details are shown only with APP_DEBUG=1.
+ */
+function showException(Throwable $exception, string $type): never
+{
+    error_log("[{$type}] {$exception->getMessage()} in {$exception->getFile()}:{$exception->getLine()}");
+    http_response_code(500);
+
+    $details = APP_DEBUG ? e($exception->getMessage() . ' (' . $exception->getFile() . ':' . $exception->getLine() . ')') : '';
+    require VIEW_DIR . '/pages/500.php';
+    exit;
+}
+
+function notFound(): never
+{
+    http_response_code(404);
+    require PAGE_DIR . '/404.php';
+    exit;
+}
+
+/**
+ * Current route without BASE_PATH, query string and surrounding slashes, e.g. "admin/products".
+ */
 function getUrl(): string
 {
-    $url = trim($_SERVER['REQUEST_URI'], '/');
-    return explode('?', $url)[0];
+    $path = (string) parse_url($_SERVER['REQUEST_URI'] ?? '/', PHP_URL_PATH);
 
-}
+    if (BASE_PATH !== '' && str_starts_with($path, BASE_PATH)) {
+        $path = substr($path, strlen(BASE_PATH));
+    }
 
-function getHomeUrl()
-{
-    isset($_SERVER['HTTPS']) && $_SERVER['HTTPS'] === 'on' ? $link = "https" : $link = "http";
-    $link .= "://";
-    $link .= $_SERVER['HTTP_HOST'];
-    return $link;
+    return trim($path, '/');
 }
 
 function convertContentToAssoc(array $data = []): array
 {
     $assoc = [];
-    if (!empty($data)) {
-        foreach ($data as $row) {
-            $assoc[$row['name']] = json_decode($row['content'], true);
-        }
+    foreach ($data as $row) {
+        $assoc[$row['name']] = json_decode($row['content'], true);
     }
+
     return $assoc;
 }
 
-function getContent(string $condition = "", bool $isSingle = false)
+/**
+ * Load content blocks by name, e.g. getContentBlocks(['navigation', 'footer']).
+ */
+function getContentBlocks(array $names): array
 {
-    $fields = dbSelect(Tables::Content, condition: $condition, isSingle: $isSingle);
-    return $fields = convertContentToAssoc($fields);
+    $placeholders = implode(',', array_fill(0, count($names), '?'));
+    $rows = dbSelect(Tables::Content, condition: "name IN ({$placeholders})", params: array_values($names));
+
+    return convertContentToAssoc($rows);
 }
 
-function showImageSrc(string $imgType = '', array $srcArr = [])
+function showImageSrc(string $imgType = '', array $srcArr = []): void
 {
     foreach ($srcArr as $key => $source) {
-        $imgSrc = IMAGES_URI . $source;
+        $imgSrc = e(IMAGES_URI . $source);
         foreach (IMAGE_BREAKPOINTS as $point => $breakpoint) {
             if ($point === $key) {
-                echo "<source media='(min-width:{$breakpoint})' srcset='{$imgSrc}' type='{$imgType}'>";
+                echo "<source media='(min-width:{$breakpoint})' srcset='{$imgSrc}' type='" . e($imgType) . "'>";
             }
         }
     }
@@ -62,22 +119,15 @@ function showImageSrc(string $imgType = '', array $srcArr = [])
 
 function getRequestType(): string
 {
-    $type = str_replace('>', '', filter_input(INPUT_POST, 'type'));
+    $type = filter_input(INPUT_POST, 'type');
     unset($_POST['type']);
-    return htmlspecialchars($type);
+
+    return is_string($type) ? $type : '';
 }
 
-function redirect(string $path = '/')
+function redirect(string $path = '/'): never
 {
-    $url = DOMAIN . $path;
-    header("Location: {$url}");
-    exit;
-}
-
-function redirectBack()
-{
-    $url = $_SERVER['HTTP_REFERER'];
-    header("Location: {$url}");
+    header('Location: ' . DOMAIN . '/' . ltrim($path, '/'));
     exit;
 }
 
@@ -95,55 +145,42 @@ function emptyFields(array $fields, string $sessionKey): bool
     return $result;
 }
 
-function formError(string|null $message = null): string
+function formError(?string $message = null): string
 {
     $template = '<div class="ms-3 mb-3">
                     <span class="alert alert-danger">%s</span>
                  </div>';
 
-    return $message ? sprintf($template, $message) : '';
+    return $message ? sprintf($template, e($message)) : '';
 }
 
-function conditionRedirect(bool $condition = false, $path = '/')
+function conditionRedirect(bool $condition = false, string $path = '/'): void
 {
     if ($condition) {
         redirect($path);
     }
 }
 
-function calculatePagination(int $count, int $perPage): int
-{
-    return (int)round($count / $perPage);
-}
-
-function URL_exists(string $url): bool
-{
-// Open file
-    $handle = @fopen($url, 'r');
-
-// Check if file exists
-    if (!$handle) {
-        return false;
-    } else {
-        return true;
-    }
-}
-
 /**
- * @throws Exception
+ * CSRF protection: one random token per session, sent with every POST form.
  */
-function requestToken(): bool
+function csrfToken(): string
 {
-    $token = filter_input(INPUT_POST, 'token');
-    if($token) userExpireTime();
-    return $token && findUserByToken($token);
+    if (empty($_SESSION['csrf_token'])) {
+        $_SESSION['csrf_token'] = bin2hex(random_bytes(32));
+    }
+
+    return $_SESSION['csrf_token'];
 }
 
-function userExpireTime(): void
+function csrfField(): string
 {
-    if ($_SESSION['token']['expire_time'] <= time()) {
-        unset($_SESSION['token']['expire_time']);
-        redirect('/logout');
-        notify("Your session has timed out. ");
-    }
+    return '<input type="hidden" name="csrf_token" value="' . csrfToken() . '">';
+}
+
+function isValidCsrf(): bool
+{
+    $token = filter_input(INPUT_POST, 'csrf_token');
+
+    return is_string($token) && hash_equals(csrfToken(), $token);
 }

@@ -10,14 +10,15 @@ var_dump($errors);
                 </div>
                 <div class="card-body registration__card col-md-6">
                     <h2 class="title  ps-3">Registration Form</h2>
-                    <form class="form" action="/" method="POST">
+                    <form class="form" action="<?= url('/') ?>" method="POST">
+<?= csrfField() ?>
                         <input class="input" type="hidden" name="type" value="registration">
                         <div class="row row-space">
                             <div class="col-12">
                                 <div class="form-group">
                                     <label class="label" for="name">Name</label>
                                     <input class="form-control" type="text" name="name" id="name"
-                                           value="<?= $fields['name'] ?? ''; ?>">
+                                           value="<?= e($fields['name'] ?? '') ?>">
                                 </div>
                                 <?= formError($errors['name'] ?? null) ?>
                             </div>
@@ -25,7 +26,7 @@ var_dump($errors);
                                 <div class="form-group">
                                     <label class="label" for="surname">Last Name</label>
                                     <input class="form-control" type="text" name="surname" id="surname"
-                                           value="<?= $fields['surname'] ?? ''; ?>">
+                                           value="<?= e($fields['surname'] ?? '') ?>">
                                 </div>
                                 <?= formError($errors['surname'] ?? null) ?>
                             </div>
@@ -35,7 +36,7 @@ var_dump($errors);
                                 <div class="form-group">
                                     <label class="label" for="email">Email</label>
                                     <input class="form-control" type="email" name="email" id="email"
-                                           value="<?= $fields['email'] ?? ''; ?>">
+                                           value="<?= e($fields['email'] ?? '') ?>">
                                 </div>
                                 <?= formError($errors['email'] ?? null) ?>
                             </div>

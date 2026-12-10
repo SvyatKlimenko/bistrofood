@@ -1,7 +1,7 @@
 {
-  "name": "GulpForHTML",
+  "name": "bistrofood",
   "version": "1.0.0",
-  "description": "",
+  "description": "Front-end build (SCSS + JS) for the Bistro Food PHP app",
   "main": "scripts.js",
   "scripts": {
     "gulp": "node ./node_modules/gulp/bin/gulp.js",
@@ -9,7 +9,7 @@
     "build": "gulp prod"
   },
   "keywords": [],
-  "author": "",
+  "author": "Sviatoslav Klymenko",
   "license": "ISC",
   "devDependencies": {
     "@babel/core": "^7.18.9",
@@ -35,5 +35,6 @@
     "swiper": "^8.4.5",
     "webpack": "^5.73.0",
     "webpack-stream": "^7.0.0"
-  }
+  },
+  "private": true
 }

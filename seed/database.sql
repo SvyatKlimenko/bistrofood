@@ -126,14 +126,14 @@ CREATE TABLE `products` (
 --
 
 INSERT INTO `products` (`id`, `name`, `description`, `quantity`, `price`, `is_main`, `image_url`) VALUES
-(22, 'GGG Steak Ribeye', 'Wagyu Ribeye with truffle-asiago-roasted garlic mashed potatoes and Blue Lake green beans with bacon, red onion, and garlic chips', 100, 81, 1, 'http://bistrofood.loc/assets/img/picture/uploads/loija-nguyen-NYBnDWeOX2c-unsplash.jpg'),
-(25, 'Soy Sauce Kikkoman', 'Traditionally Brewed Soy Sauce, Organic Soy Sauce, All Purpose Seasoning', 91, 0.2, 0, 'http://bistrofood.loc/assets/img/picture/uploads/31SSKtad0-L.jpg'),
-(26, 'The Hot Sauce BBQ', 'Spicy barbecue sauce for lovers of all kinds of meat\r\nAn authentic recipe that highlights the natural hotness, with added natural smoky flavor\r\nOnly the best peppers from our own harvest are used, without seeds, skins and husks\r\n100% natural product, no preservatives, no GMOs, no artificial additives, natural color and aroma', 24, 1.5, 0, 'http://bistrofood.loc/assets/img/picture/uploads/BBQ Sauce.jpg'),
-(27, 'Capo Steak', 'Class aptent taciti ciosqu', 11, 9.4, 1, 'http://bistrofood.loc/assets/img/picture/uploads/steak-capo.jpg'),
-(28, 'King Burger ', 'Class aptent taciti ciosqu \r\nClass aptent taciti ciosqu', 15, 8.5, 1, 'http://bistrofood.loc/assets/img/picture/uploads/king-burger.jpg'),
-(29, 'Mexican Burger', 'Class aptent taciti ciosqu', 19, 9.9, 1, 'http://bistrofood.loc/assets/img/picture/uploads/mexican-burger.jpg'),
-(30, 'Chocolate Cake ', 'Class aptent taciti ciosqu\r\nClass aptent taciti ciosqu\r\nClass aptent taciti ciosqu', 100, 7.9, 1, 'http://bistrofood.loc/assets/img/picture/uploads/choco-cake.jpg'),
-(31, 'Panna Cotta', 'The best Pana Cotta in our city.', 20, 5, 1, 'http://bistrofood.loc/assets/img/picture/uploads/panna-cotta.png');
+(22, 'GGG Steak Ribeye', 'Wagyu Ribeye with truffle-asiago-roasted garlic mashed potatoes and Blue Lake green beans with bacon, red onion, and garlic chips', 100, 81, 1, 'loija-nguyen-NYBnDWeOX2c-unsplash.jpg'),
+(25, 'Soy Sauce Kikkoman', 'Traditionally Brewed Soy Sauce, Organic Soy Sauce, All Purpose Seasoning', 91, 0.2, 0, '31SSKtad0-L.jpg'),
+(26, 'The Hot Sauce BBQ', 'Spicy barbecue sauce for lovers of all kinds of meat\r\nAn authentic recipe that highlights the natural hotness, with added natural smoky flavor\r\nOnly the best peppers from our own harvest are used, without seeds, skins and husks\r\n100% natural product, no preservatives, no GMOs, no artificial additives, natural color and aroma', 24, 1.5, 0, 'BBQ Sauce.jpg'),
+(27, 'Capo Steak', 'Class aptent taciti ciosqu', 11, 9.4, 1, 'steak-capo.jpg'),
+(28, 'King Burger ', 'Class aptent taciti ciosqu \r\nClass aptent taciti ciosqu', 15, 8.5, 1, 'king-burger.jpg'),
+(29, 'Mexican Burger', 'Class aptent taciti ciosqu', 19, 9.9, 1, 'mexican-burger.jpg'),
+(30, 'Chocolate Cake ', 'Class aptent taciti ciosqu\r\nClass aptent taciti ciosqu\r\nClass aptent taciti ciosqu', 100, 7.9, 1, 'choco-cake.jpg'),
+(31, 'Panna Cotta', 'The best Pana Cotta in our city.', 20, 5, 1, 'panna-cotta.png');
 
 -- --------------------------------------------------------
 

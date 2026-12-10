@@ -12,9 +12,9 @@
     <?php if (!empty($booking)): ?>
         <div id="contact-us" class="container z-index-2 pt-60 d-flex-column-center pb-100">
             <div class="col-xxl-10">
-                <h2 class="title fst-italic text-center"><?= $booking['title'] ?? ''; ?></h2>
+                <h2 class="title fst-italic text-center"><?= e($booking['title'] ?? '') ?></h2>
                 <p class=" text-center mt-4">
-                    <?= $booking['description'] ?? ''; ?>
+                    <?= e($booking['description'] ?? '') ?>
                 </p>
                 <picture class="d-flex title-decor justify-content-center align-items-center">
                     <img src="<?= IMAGES_URI; ?>title-decor-black.png" alt="Decor">
@@ -63,7 +63,7 @@
                             <div class="form-row col-lg-12 d-flex flex-column flex-lg-row w-100">
                                 <!-- Start Input Date -->
                                 <div class="form-group col-lg-4 d-flex-column">
-                                    <label for="inputDate"><?= $booking['fields']['date'] ?? ''; ?></label>
+                                    <label for="inputDate"><?= e($booking['fields']['date'] ?? '') ?></label>
                                     <input type="date" class="form-control" id="inputDate" name="date" required/>
                                     <small class="form-text text-muted">Please choose date and time for meeting.</small>
                                 </div>
@@ -71,7 +71,7 @@
 
                                 <!-- Start Input Start Time -->
                                 <div class="form-group col-lg-4 d-flex-column">
-                                    <label><?= $booking['fields']['time'] ?? ''; ?></label>
+                                    <label><?= e($booking['fields']['time'] ?? '') ?></label>
                                     <div class="d-flex flex-row justify-content-between align-items-center">
                                         <select class="form-control mr-1" id="inputStartTimeHour" name="startHour"
                                                 required>
@@ -96,7 +96,7 @@
                                 </div>
                                 <!-- End Input Start Time -->
                                 <div class="form-group col-lg-4 d-flex-column">
-                                    <label for="inputDate"><?= $booking['fields']['people'] ?? ''; ?></label>
+                                    <label for="inputDate"><?= e($booking['fields']['people'] ?? '') ?></label>
                                     <input type="number" class="form-control" id="inputPeople" name="number" required/>
                                     <small class="form-text text-muted">Please choose how much people will be .</small>
                                 </div>
@@ -109,7 +109,7 @@
 
                             <!-- Start Submit Button -->
                             <button class="btn btn-primary btn-block col-lg-2 m-auto mt-4"
-                                    type="submit"><?= $booking['button'] ?? ''; ?></button>
+                                    type="submit"><?= e($booking['button'] ?? '') ?></button>
                             <!-- End Submit Button -->
                         </form>
                         <!-- End Form -->
@@ -130,8 +130,8 @@
                         <div class="col-md-4 mt-3 col-lg-4">
                             <picture>
                                 <?php showImageSrc($row['image_type'], $row['source']) ?>
-                                <img src="<?= IMAGES_URI . $row['source']['mobile']; ?>" class="img-fluid"
-                                     alt="<?= $row['alt'] ?? ''; ?>>">
+                                <img src="<?= e(IMAGES_URI . $row['source']['mobile']) ?>" class="img-fluid"
+                                     alt="<?= e($row['alt'] ?? '') ?>>">
                             </picture>
                         </div>
                     <?php endif;
@@ -139,8 +139,8 @@
                         <div class="col-md-4 mt-3 col-lg-6">
                             <picture>
                                 <?php showImageSrc($row['image_type'], $row['source']) ?>
-                                <img src="<?= IMAGES_URI . $row['source']['mobile']; ?>" class="img-fluid"
-                                     alt="<?= $row['alt'] ?? ''; ?>>">
+                                <img src="<?= e(IMAGES_URI . $row['source']['mobile']) ?>" class="img-fluid"
+                                     alt="<?= e($row['alt'] ?? '') ?>>">
                             </picture>
                         </div>
                     <?php endif;
@@ -148,8 +148,8 @@
                         <div class="col-md-4 mt-3 col-lg-3">
                             <picture>
                                 <?php showImageSrc($row['image_type'], $row['source']) ?>
-                                <img src="<?= IMAGES_URI . $row['source']['mobile']; ?>" class="img-fluid"
-                                     alt="<?= $row['alt'] ?? ''; ?>>">
+                                <img src="<?= e(IMAGES_URI . $row['source']['mobile']) ?>" class="img-fluid"
+                                     alt="<?= e($row['alt'] ?? '') ?>>">
                             </picture>
                         </div>
                     <?php endif;

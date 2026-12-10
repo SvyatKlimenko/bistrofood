@@ -28,16 +28,16 @@ switch (getUrl()) {
         conditionRedirect(!isAdmin());
         require ADMIN_PAGE_DIR . '/content/index.php';
         break;
-    case (bool)preg_match('/admin\/content\/edit\/(\d+)/', getUrl(), $match):
+    case (bool) preg_match('#^admin/content/edit/(\d+)$#', getUrl(), $match):
         conditionRedirect(!isAdmin());
 
-        $id = end($match);
+        $id = (int) end($match);
         $block = dbFind(Tables::Content, $id);
         conditionRedirect(!$block, '/admin/content');
-        $file = ADMIN_PAGE_DIR . "/content/blocks/${block['name']}.php";
+        $file = ADMIN_PAGE_DIR . '/content/blocks/' . basename($block['name']) . '.php';
 
         if (!file_exists($file)) {
-            notify("View [${block['name']}] for editing this block doesnot exists", "warning");
+            notify("There is no editor for the block '{$block['name']}' yet.", 'warning');
             redirect('/admin/content');
         }
 
@@ -58,18 +58,18 @@ switch (getUrl()) {
     case 'account/orders':
         conditionRedirect(!isAuth());
         $userId = userId();
-        $orders = dbSelect(Tables::Orders,condition: " user_id = {$userId}");
+        $orders = dbSelect(Tables::Orders, condition: 'user_id = :user_id', order: 'id DESC', params: ['user_id' => $userId]);
         $userInfo = getUserById($userId);
         require PAGE_DIR . '/account/orders/index.php';
         break;
-    case (bool)preg_match('/account\/orders\/(\d+)/', getUrl(), $match):
+    case (bool) preg_match('#^account/orders/(\d+)$#', getUrl(), $match):
         conditionRedirect(!isAuth());
 
-        $id = end($match);
+        $id = (int) end($match);
         $order = dbFind(Tables::Orders, $id);
-        conditionRedirect(!$order,'/account/orders');
-        if ($order['user_id'] !== userId()){
-            notify("You are not allowed to see this page", "danger");
+        conditionRedirect(!$order, '/account/orders');
+        if ((int) $order['user_id'] !== userId()) {
+            notify('You are not allowed to see this page', 'danger');
             redirect('/account/orders');
         }
 
@@ -77,6 +77,6 @@ switch (getUrl()) {
 
         require PAGE_DIR . '/account/orders/show.php';
         break;
-    default :
-        dd(getUrl() . ' - Not Found');
+    default:
+        notFound();
 }

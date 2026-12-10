@@ -5,33 +5,33 @@ $date = [
     'links' => [
         [
             'title' => 'Home',
-            'hash' => '#banner'
+            'hash' => '#banner',
         ],
         [
             'title' => 'Our Story',
-            'hash' => '#about-us'
+            'hash' => '#about-us',
         ],
         [
             'title' => 'Catalog',
-            'hash' => '#catalog'
+            'hash' => '#catalog',
         ],
         [
             'title' => 'Team',
-            'hash' => '#gallery'
+            'hash' => '#gallery',
         ],
         [
             'title' => 'Reviews',
-            'hash' => '#reviews'
+            'hash' => '#reviews',
         ],
         [
             'title' => 'Contact Us',
-            'hash' => '#contact-us'
+            'hash' => '#contact-us',
         ],
         [
             'title' => 'Gallery',
-            'hash' => '#gallery'
+            'hash' => '#gallery',
         ],
-    ]
+    ],
 ];
 
 $social_links = [
@@ -39,25 +39,25 @@ $social_links = [
     'social_links' => [
         [
             'icon' => SVG_URI . '/twitter-svgrepo-com.svg',
-            'url' => 'https://twitter.com/'
+            'url' => 'https://twitter.com/',
         ],
         [
             'icon' => SVG_URI . '/facebook-svgrepo-com.svg',
-            'url' => 'https://www.facebook.com/'
+            'url' => 'https://www.facebook.com/',
         ],
         [
             'icon' => SVG_URI . '/google-plus-svgrepo-com.svg',
-            'url' => 'https://myaccount.google.com/'
+            'url' => 'https://myaccount.google.com/',
         ],
         [
             'icon' => SVG_URI . '/pinterest-svgrepo-com.svg',
-            'url' => 'https://www.pinterest.com/'
+            'url' => 'https://www.pinterest.com/',
         ],
         [
             'icon' => SVG_URI . '/instagram-svgrepo-com.svg',
-            'url' => 'https://www.instagram.com/'
+            'url' => 'https://www.instagram.com/',
         ],
-    ]
+    ],
 ];
 
 $banner = [
@@ -72,15 +72,15 @@ $banner = [
                     'mobile' => IMG_DIR . '/avocado-first-screen-mobile.jpg',
                 ],
                 'image_type' => 'image/jpg',
-                'alt' => 'Avocado'
+                'alt' => 'Avocado',
             ],
             'subtitle' => 'Nothing brings together like',
             'title' => 'Bistro Cafe',
             'description' => 'Aenean sollicitudin, lorem quis bibendum auctor, nisi conse quat ipsum, nec sagittis semnibh idelituis sed odio sit amet.',
             'button' => [
                 'name' => 'Find Out More',
-                'url' => '#'
-            ]
+                'url' => '#',
+            ],
         ],
         'slide_1' => [
             'image' => [
@@ -92,15 +92,15 @@ $banner = [
                     'mobile' => IMG_DIR . '/burger-mobile.jpg',
                 ],
                 'image_type' => 'image/jpg',
-                'alt' => 'Burger'
+                'alt' => 'Burger',
             ],
             'title' => 'Bistro Cafe',
             'subtitle' => 'Nothing brings together like',
             'description' => 'Aenean sollicitudin, lorem quis bibendum auctor, nisi conse quat ipsum, nec sagittis semnibh idelituis sed odio sit amet.',
             'button' => [
                 'name' => 'Find Out More',
-                'url' => '#'
-            ]
+                'url' => '#',
+            ],
         ],
         'slide_2' => [
             'image' => [
@@ -112,16 +112,16 @@ $banner = [
                     'mobile' => IMG_DIR . '/steak-mobile.jpg',
                 ],
                 'image_type' => 'image/jpg',
-                'alt' => 'Steak'
+                'alt' => 'Steak',
             ],
             'title' => 'Bistro Cafe',
             'description' => 'Aenean sollicitudin, lorem quis bibendum auctor, nisi conse quat ipsum, nec sagittis semnibh idelituis sed odio sit amet.',
             'button' => [
                 'name' => 'Find Out More',
-                'url' => '#'
-            ]
+                'url' => '#',
+            ],
         ],
-    ]
+    ],
 ];
 
 $about = [
@@ -130,13 +130,13 @@ $about = [
     'description' => 'Aenean sollicitudin, lorem quis bibendum auctor, nisi conse quat ipsum, nec sagittis sem nibh id elituis sed odio sit amet. Aenean sollicitudin, lorem quis bibendum auctor, nisi conse quat ipsum, nec sagittis sem nibh id elituis sed odio sit amet.',
     'button' => [
         'url' => '#',
-        'text' => 'Find Out More'
+        'text' => 'Find Out More',
     ],
     'image' => [
         'url' => IMG_DIR . '/eggs.png',
         'alt' => 'White background',
         'image_type' => 'image/png',
-    ]
+    ],
 ];
 
 $products = [
@@ -151,7 +151,7 @@ $products = [
             'image' => [
                 'url' => IMG_DIR . '/choco-cake.jpg',
                 'image_type' => 'image/jpg',
-            ]
+            ],
         ],
         'product_2' => [
             'title' => 'Capo Steak',
@@ -161,7 +161,7 @@ $products = [
             'image' => [
                 'url' => IMG_DIR . '/steak-capo.jpg',
                 'image_type' => 'image/jpg',
-            ]
+            ],
         ],
         'product_3' => [
             'title' => 'King Burger',
@@ -171,7 +171,7 @@ $products = [
             'image' => [
                 'url' => IMG_DIR . '/king-burger.jpg',
                 'image_type' => 'image/jpg',
-            ]
+            ],
         ],
         'product_4' => [
             'title' => 'Mexican Burger',
@@ -181,12 +181,12 @@ $products = [
             'image' => [
                 'url' => IMG_DIR . '/mexican-burger.jpg',
                 'image_type' => 'image/jpg',
-            ]
-        ]
+            ],
+        ],
     ],
     'button' => [
         'url' => '#',
-        'text' => 'View Complete Menu'
+        'text' => 'View Complete Menu',
     ],
 ];
 
@@ -200,13 +200,13 @@ $team = [
     'signature' => [
         'url' => IMG_DIR . '/signature.png',
         'image_type' => 'image/png',
-        'alt' => 'Chef signature'
+        'alt' => 'Chef signature',
     ],
     'chef_image' => [
         'url' => IMG_DIR . '/Chef.png',
         'image_type' => 'image/png',
-        'alt' => 'Chefs photo'
-    ]
+        'alt' => 'Chefs photo',
+    ],
 
 ];
 
@@ -218,21 +218,21 @@ $testimonials = [
             'text' => '“Duis diam eros, dignissim sed condimentum ac, vehicula nec nisl. Suspendisse condimentum libero tempus, accumsan augue et, varius dui. Morbi justo tortor, tincidunt ornare magna ut, molestie mattis enim. Cras ac justo et augue ”',
             'thumbnails_url' => IMG_DIR . '/testimonial-1.png',
             'name' => 'Rick Thompson',
-            'position' => 'CEO of Delightetn'
+            'position' => 'CEO of Delightetn',
         ],
         'person_1' => [
             'text' => '“Duis diam eros, dignissim sed condimentum ac, vehicula nec nisl. Suspendisse condimentum libero tempus, accumsan augue et, varius dui. Morbi justo tortor, tincidunt ornare magna ut, molestie mattis enim. Cras ac justo et augue ”',
             'thumbnails_url' => IMG_DIR . '/testimonial-2.png',
             'name' => 'Mark Simpson',
-            'position' => 'CEO of Brandcook'
+            'position' => 'CEO of Brandcook',
         ],
         'person_2' => [
             'text' => '“Duis diam eros, dignissim sed condimentum ac, vehicula nec nisl. Suspendisse condimentum libero tempus, accumsan augue et, varius dui. Morbi justo tortor, tincidunt ornare magna ut, molestie mattis enim. Cras ac justo et augue ”',
             'thumbnails_url' => IMG_DIR . '/testimonial-1.png',
             'name' => 'Charles Nickelson',
-            'position' => 'Brand Chef of Seriously Fishman'
-        ]
-    ]
+            'position' => 'Brand Chef of Seriously Fishman',
+        ],
+    ],
 ];
 
 $booking = [
@@ -257,21 +257,21 @@ $footer = [
         'contacts' => [
             'title' => 'Contact Location',
             'address' => '3784 Patterson Road, #8 New York, CA 69000',
-            'phone' => '(201) 256 - 3689'
+            'phone' => '(201) 256 - 3689',
         ],
         'working_hours' => [
             'title' => 'Working Hours',
             'hours_0' => [
                 'name' => 'Monday - Friday',
-                'hours' => '09:00 AM - 10:00 PM'
+                'hours' => '09:00 AM - 10:00 PM',
             ],
             'hours_1' => [
                 'name' => 'Saturday - Sunday',
-                'hours' => '09:00 AM - 11:00 PM'
-            ]
+                'hours' => '09:00 AM - 11:00 PM',
+            ],
         ],
-        'copyright' => 'Copyright © 2021 Bistro Cafe. All rights reserved.'
-    ]
+        'copyright' => 'Copyright © 2021 Bistro Cafe. All rights reserved.',
+    ],
 ];
 
 $gallery = [
@@ -281,7 +281,7 @@ $gallery = [
                'mobile' => 'photo01-430.png',
             ],
             'image_type' => 'image/png',
-            'alt' => 'image 1'
+            'alt' => 'image 1',
     ],
     'image_2' => [
         'source' => [
@@ -289,7 +289,7 @@ $gallery = [
             'mobile' => 'photo02-430.png',
         ],
         'image_type' => 'image/png',
-        'alt' => 'image 2'
+        'alt' => 'image 2',
     ],
     'image_3' => [
         'source' => [
@@ -297,7 +297,7 @@ $gallery = [
             'mobile' => 'photo03-430.png',
         ],
         'image_type' => 'image/png',
-        'alt' => 'image 3'
+        'alt' => 'image 3',
     ],
     'image_4' => [
         'source' => [
@@ -305,7 +305,7 @@ $gallery = [
             'mobile' => 'photo04-430.png',
         ],
         'image_type' => 'image/png',
-        'alt' => 'image 4'
+        'alt' => 'image 4',
     ],
     'image_5' => [
         'source' => [
@@ -313,7 +313,7 @@ $gallery = [
             'mobile' => 'photo05-430.png',
         ],
         'image_type' => 'image/png',
-        'alt' => 'image 5'
+        'alt' => 'image 5',
     ],
     'image_6' => [
         'source' => [
@@ -321,7 +321,7 @@ $gallery = [
             'mobile' => 'photo06-430.png',
         ],
         'image_type' => 'image/png',
-        'alt' => 'image 6'
+        'alt' => 'image 6',
     ],
     'image_7' => [
         'source' => [
@@ -329,7 +329,7 @@ $gallery = [
             'mobile' => 'photo07-430.png',
         ],
         'image_type' => 'image/png',
-        'alt' => 'image 7'
+        'alt' => 'image 7',
     ],
     'image_8' => [
         'source' => [
@@ -337,7 +337,7 @@ $gallery = [
             'mobile' => 'photo08-430.png',
         ],
         'image_type' => 'image/png',
-        'alt' => 'image 8'
+        'alt' => 'image 8',
     ],
     'image_9' => [
         'source' => [
@@ -345,6 +345,6 @@ $gallery = [
             'mobile' => 'photo09-430.png',
         ],
         'image_type' => 'image/png',
-        'alt' => 'image 9'
-    ]
+        'alt' => 'image 9',
+    ],
 ];
