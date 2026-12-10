@@ -16,10 +16,10 @@ switch (getUrl()) {
         require PAGE_DIR . '/auth/login.php';
         break;
     case 'logout':
-        conditionRedirect(!isAuth());
-        removeUser();
+        // Logging out needs a POST form now (see logoutForm()).
         redirect();
         break;
+    case 'admin':
     case 'admin/dashboard':
         conditionRedirect(!isAdmin());
         require ADMIN_PAGE_DIR . '/dashboard.php';

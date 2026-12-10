@@ -39,22 +39,43 @@ function addOrCombineProduct(array $cartItems, array $addedProduct): array
 
 function checkProductAvailability(array $cartItems, array $addedProduct): array
 {
-    $dbProduct = dbFind(Tables::Products, (int) $addedProduct['product_id']);
-    if (!$dbProduct || (int) $addedProduct['quantity'] < 1) {
+    $addedProduct['product_id'] = (int) $addedProduct['product_id'];
+    $addedProduct['quantity'] = min(99, (int) $addedProduct['quantity']);
+    $dbProduct = dbFind(Tables::Products, $addedProduct['product_id']);
+    if (!$dbProduct || $addedProduct['quantity'] < 1 || !$dbProduct['is_main']) {
         notify('This product is not available.', 'danger');
         redirect();
     }
     $quantity = array_reduce(
         $cartItems,
-        fn ($sum, $item) => $item['product_id'] === $addedProduct['product_id'] ? $sum + $item['quantity'] : 0,
+        fn ($sum, $item) => $item['product_id'] === $addedProduct['product_id'] ? $sum + $item['quantity'] : $sum,
         0
     );
     $sum = $quantity + $addedProduct['quantity'];
     $addedProduct['quantity'] = $dbProduct['quantity'] < $sum ? ($dbProduct['quantity'] - $quantity) : $addedProduct['quantity'];
 
     if ($addedProduct['quantity'] < 1) {
-        notify("The sum of '{$dbProduct['name']}' in the cart more than in stock", 'danger');
+        notify("There is no more '{$dbProduct['name']}' in stock.", 'danger');
         redirect();
+    }
+
+    // Extras: only real side products, 1 to 99 each, and never more than in stock.
+    if (!empty($addedProduct['additions'])) {
+        $additions = [];
+        $additionsQty = [];
+        foreach ($addedProduct['additions'] as $index => $additionId) {
+            $additionId = (int) $additionId;
+            $qty = min(99, max(1, (int) ($addedProduct['additions_qty'][$index] ?? 1)));
+            $extra = dbFind(Tables::Products, $additionId);
+            if (!$extra || $extra['is_main'] || $extra['quantity'] < $qty) {
+                notify('One of the extras is not available in this amount.', 'danger');
+                redirect();
+            }
+            $additions[] = $additionId;
+            $additionsQty[] = $qty;
+        }
+        $addedProduct['additions'] = $additions;
+        $addedProduct['additions_qty'] = $additionsQty;
     }
 
     return $addedProduct;
@@ -98,6 +119,16 @@ function calcTotal($cart): float
 
 function prepareCartItems(array $cart, array $dbProducts): array
 {
+    // Drop lines whose product (or one of its extras) was deleted meanwhile.
+    $cart = array_values(array_filter($cart, function ($item) use ($dbProducts) {
+        foreach ([$item['product_id'], ...($item['additions'] ?? [])] as $id) {
+            if (!getProductDataFromDbArray($dbProducts, (int) $id)) {
+                return false;
+            }
+        }
+        return true;
+    }));
+
     return array_map(function ($item) use ($dbProducts) {
         $product = getProductDataFromDbArray($dbProducts, $item['product_id']);
         $item = array_merge($item, [
@@ -198,8 +229,15 @@ function removeCartItem(array $fields)
 {
     $cart = readCardFromCookie();
 
-    if (isset($fields['parent_key'])) {
-        extract($fields);
+    $productKey = (int) ($fields['product_key'] ?? -1);
+    $parentKey = isset($fields['parent_key']) ? (int) $fields['parent_key'] : null;
+
+    if ($parentKey !== null) {
+        if (!isset($cart[$parentKey]['additions'][$productKey])) {
+            redirect('/cart');
+        }
+        $parent_key = $parentKey;
+        $product_key = $productKey;
         unset($cart[$parent_key]['additions'][$product_key]);
         unset($cart[$parent_key]['additions_qty'][$product_key]);
 
@@ -215,7 +253,7 @@ function removeCartItem(array $fields)
             );
         }
     } else {
-        unset($cart[$fields['product_key']]);
+        unset($cart[$productKey]);
     }
     updateCart($cart);
     redirect('/cart');

@@ -11,6 +11,11 @@ export default function content() {
         removeBtnWrapper = document.querySelector(selectors.nav.removeBtnWrapper),
         addLink = document.querySelector(selectors.nav.addLink);
 
+    // The admin bundle loads on every admin and account page; the link editor exists on one.
+    if (!wrapper || !addLink) {
+        return;
+    }
+
     deleteitem();
 
     addLink.addEventListener('click', function (ev) {

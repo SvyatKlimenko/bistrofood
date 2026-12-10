@@ -12,7 +12,7 @@ function createProduct(array $fields): void
 
     $sql = 'INSERT INTO ' . Tables::Products->value . ' (name, description, quantity, price, is_main, image_url)
             VALUES (:name, :description, :quantity, :price, :is_main, :image_url)';
-    DB::connect()->prepare($sql)->execute(productColumns($fields));
+    saveProductOrFail($sql, productColumns($fields), 'create_product', '/admin/products/create', $fields['image_url']);
 
     unset($_SESSION['create_product']);
     notify("Product '{$fields['name']}' was created.");
@@ -35,11 +35,31 @@ function editProduct(array $fields): void
             SET name = :name, description = :description, quantity = :quantity, price = :price,
                 is_main = :is_main, image_url = :image_url
             WHERE id = :id';
-    DB::connect()->prepare($sql)->execute(productColumns($fields) + ['id' => $id]);
+    $newImage = $fields['image_url'] !== $product['image_url'] ? $fields['image_url'] : null;
+    saveProductOrFail($sql, productColumns($fields) + ['id' => $id], 'edit_product', $backUrl, $newImage);
 
     unset($_SESSION['edit_product']);
     notify("Product '{$fields['name']}' was updated.");
     redirect('/admin/products');
+}
+
+/**
+ * Run the insert/update; a duplicate name becomes a form error instead of a 500 page.
+ */
+function saveProductOrFail(string $sql, array $params, string $key, string $backUrl, ?string $newImage): void
+{
+    try {
+        DB::connect()->prepare($sql)->execute($params);
+    } catch (PDOException $exception) {
+        if ($newImage && is_file(UPLOADS_DIR . basename($newImage))) {
+            unlink(UPLOADS_DIR . basename($newImage));
+        }
+        if ($exception->getCode() !== '23000') {
+            throw $exception;
+        }
+        $_SESSION[$key]['errors']['name'] = 'A product with this name already exists.';
+        redirect($backUrl);
+    }
 }
 
 function productColumns(array $fields): array
@@ -61,6 +81,10 @@ function createProductValidation(array $fields, string $key, string $backUrl): v
     unset($fields['id'], $fields['description'], $fields['is_main'], $fields['image_url']);
 
     $isEmptyFields = emptyFields($fields, $key);
+    if (mb_strlen((string) ($fields['name'] ?? '')) > 75) {
+        $_SESSION[$key]['errors']['name'] = 'The name can be at most 75 characters long.';
+        $isEmptyFields = true;
+    }
     $isNegativeValues = validateOnNegativeValues((float) $fields['price'], (int) $fields['quantity'], $key);
     conditionRedirect(($isEmptyFields || $isNegativeValues), $backUrl);
 }
@@ -122,7 +146,13 @@ function removeProduct(int $id)
     $query = 'DELETE FROM ' . Tables::Products->value . ' WHERE id = :id';
     $query = DB::connect()->prepare($query);
     $query->bindParam('id', $id, PDO::PARAM_INT);
-    $query->execute();
+    try {
+        $query->execute();
+    } catch (PDOException $exception) {
+        // Past orders keep their lines (ON DELETE RESTRICT), so such products cannot be deleted.
+        notify('This product is part of past orders. Set its quantity to 0 to hide it instead.', 'warning');
+        redirect('/admin/products');
+    }
     notify('Product was removed!');
     redirect('/admin/products');
 }

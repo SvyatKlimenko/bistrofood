@@ -47,6 +47,7 @@ const SVG_DIR = ASSETS_DIR . '/img/svg/';
 const UPLOADS_DIR = IMAGES_DIR . 'uploads/';
 const UPLOADS_URI = IMAGES_URI . 'uploads/';
 const MAX_UPLOAD_BYTES = 2 * 1024 * 1024;
+const DEMO_START_BALANCE = 500;
 
 const IMAGE_BREAKPOINTS = [
     'mobile' => '300px',

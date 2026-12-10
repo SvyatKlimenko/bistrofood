@@ -23,7 +23,7 @@ if (getUrl() === 'admin/products/edit') {
 <?= csrfField() ?>
                             <input type="hidden" name="type"
                                    value="<?= $editMode ? 'edit_product' : 'create_product'; ?>">
-                            <input name="MAX_FILE_SIZE" value="1048576" type="hidden"/>
+                            <input name="MAX_FILE_SIZE" value="<?= MAX_UPLOAD_BYTES ?>" type="hidden"/>
                             <?php if ($editMode) : ?>
                                 <input name="id" value="<?= (int)$id ?>" type="hidden"/>
                             <?php endif; ?>
@@ -52,7 +52,7 @@ if (getUrl() === 'admin/products/edit') {
                                 <label for="quantity" class="form-label">Quantity</label>
                                 <input type="number" min="0" step="1" name="quantity" class="form-control"
                                        id="quantity"
-                                       value="<?= $fields['quantity'] ?? 1 ?>"
+                                       value="<?= e($fields['quantity'] ?? 1) ?>"
                                 />
                             </div>
                             <?= formError($errors['quantity'] ?? null) ?>
@@ -61,7 +61,7 @@ if (getUrl() === 'admin/products/edit') {
                                 <label for="price" class="form-label">Price</label>
                                 <input type="number" min="0.1" step="0.1" name="price" class="form-control"
                                        id="price"
-                                       value="<?= $fields['price'] ?? 0.1 ?>"
+                                       value="<?= e($fields['price'] ?? 0.1) ?>"
                                 />
                             </div>
                             <?= formError($errors['price'] ?? null) ?>

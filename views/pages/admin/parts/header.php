@@ -5,9 +5,10 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport"
-          content="width=device-width, user-scalable=no, initial-scale=1.0, maximum-scale=1.0, minimum-scale=1.0">
+          content="width=device-width, initial-scale=1.0">
     <meta http-equiv="X-UA-Compatible" content="ie=edge">
-    <title>Bistro Food website</title>
+    <title>Bistro Food · Dashboard</title>
+    <meta name="robots" content="noindex">
     <link rel="stylesheet" href="<?= ASSETS_URI ?>/vendor/bootstrap/bootstrap.min.css">
     <link rel="stylesheet" href="<?= ASSETS_URI ?>/css/styles.min.css">
 </head>
@@ -15,7 +16,7 @@
 <div class="main-wrapper">
     <?php include PARTS_DIR . '/notification.php' ?>
     <header class="header fixed-top">
-        <nav class="navbar navbar-dark" aria-label="First navbar example">
+        <nav class="navbar navbar-dark" aria-label="Dashboard">
             <div class="container d-flex col-12">
 
                 <?php if (!empty($mainFields['navigation']['logo'])): ?>
@@ -31,7 +32,7 @@
                     <a class="nav-link " href="<?= BASE_PATH ?>/admin/products/create">Create Product</a>
                 </div>
                 <div class="d-flex col-1">
-                    <a class="nav-link " href="<?= BASE_PATH ?>/logout">Log Out</a>
+                    <?= logoutForm('nav-link', 'Log Out') ?>
                 </div>
             </div>
         </nav>

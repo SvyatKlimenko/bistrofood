@@ -2,134 +2,116 @@
 $nav = $mainFields['navigation'];
 $socials = $mainFields['social'];
 $cartIcon = svgIcon('cart.svg');
-
+$isHomePage = getUrl() === '';
+$cartCount = 0;
+try {
+    foreach (getCartItems() as $cartItem) {
+        if (is_array($cartItem)) {
+            $cartCount++;
+        }
+    }
+} catch (Throwable) {
+    // The cart badge is optional; never break the page header over it.
+}
+// Short, readable nav: the home page sections people actually look for.
+$navLinks = array_values(array_filter(
+    $nav['links'] ?? [],
+    static fn($link) => ($link['hash'] ?? '') !== '#home'
+));
+$navHref = static fn(string $hash): string => getUrl() === '' ? $hash : BASE_PATH . '/' . $hash;
 ?>
 <!doctype html>
 <html lang="en">
 <head>
     <meta charset="UTF-8">
-    <meta name="viewport"
-          content="width=device-width, user-scalable=no, initial-scale=1.0, maximum-scale=1.0, minimum-scale=1.0">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <meta http-equiv="X-UA-Compatible" content="ie=edge">
-    <title>Bistro Food website</title>
+    <title><?= e(isset($pageTitle) ? $pageTitle . ' · Bistro Food' : 'Bistro Food · Seasonal plates, made to order') ?></title>
+    <meta name="description" content="<?= e($pageDescription ?? 'Bistro Food is a demo restaurant site in plain PHP: a seasonal menu, a cart with extras, orders and an admin panel.') ?>">
+    <link rel="canonical" href="<?= e(DOMAIN . '/' . getUrl()) ?>">
+    <?php if (!empty($noIndex)) : ?>
+        <meta name="robots" content="noindex">
+    <?php endif; ?>
+    <meta property="og:type" content="website">
+    <meta property="og:title" content="<?= e($pageTitle ?? 'Bistro Food') ?>">
+    <meta property="og:description" content="<?= e($pageDescription ?? 'Seasonal plates, made to order. A demo restaurant site in plain PHP.') ?>">
+    <meta property="og:image" content="<?= e(IMAGES_URI . 'og-image.jpg') ?>">
+    <meta name="theme-color" content="#3d4a2a">
+    <link rel="icon" href="<?= e(ASSETS_URI . '/img/favicon.svg') ?>" type="image/svg+xml">
     <link rel="stylesheet" href="<?= ASSETS_URI ?>/vendor/bootstrap/bootstrap.min.css">
     <link rel="stylesheet" href="<?= ASSETS_URI ?>/css/styles.min.css">
 </head>
-<body class="<?= getUrl() === "" ? 'home' : '' ?>">
+<body class="<?= $isHomePage ? 'home' : 'inner' ?>">
+<a class="skip-link" href="#main">Skip to content</a>
 <?php include PARTS_DIR . '/notification.php' ?>
-<header class="header fixed-top">
-    <nav class="navbar navbar-dark" aria-label="First navbar example">
-        <div class="container-fluid ms-5 me-5">
-            <div class="col-2 btn-burger">
-                <button class="navbar-toggler header__navbar-btn collapsed" type="button" data-bs-toggle="offcanvas"
-                        data-bs-target="#offcanvasExample" aria-controls="offcanvasExample">
-                    <span class="navbar-toggler-icon"></span>
-                </button>
-            </div>
+<header class="site-header">
+    <div class="container site-header__inner">
+        <a class="brand" href="<?= BASE_PATH ?>/" aria-label="Bistro Food, home">
+            <svg class="brand__mark" viewBox="0 0 32 32" aria-hidden="true">
+                <path d="M16 9c0-4 2-6 5-7" fill="none" stroke="#5f6b3a" stroke-width="2" stroke-linecap="round"/>
+                <path d="M17 6c3-2 7-1 8 2-3 1-6 0-8-2z" fill="#5f6b3a"/>
+                <circle cx="11" cy="20" r="7" fill="#c8412b"/>
+                <circle cx="21" cy="22" r="6" fill="#a8321f"/>
+            </svg>
+            <span class="brand__name">Bistro Food</span>
+        </a>
 
-            <?php if (!empty($mainFields['navigation']['logo'])): ?>
-                <a class="navbar-brand custom-logo-link col-4" href="<?= BASE_PATH ?>/">
-                    <img src="<?= e(logoUrl($mainFields['navigation']['logo'])) ?>" alt="logo">
-                </a>
+        <?php if (!empty($navLinks)): ?>
+            <nav class="site-nav d-none d-lg-block" aria-label="Main">
+                <ul class="site-nav__list">
+                    <?php foreach ($navLinks as $link): ?>
+                        <li><a class="site-nav__link" href="<?= e($navHref($link['hash'])) ?>"><?= e($link['title']) ?></a></li>
+                    <?php endforeach; ?>
+                </ul>
+            </nav>
+        <?php endif; ?>
+
+        <div class="site-header__actions">
+            <?php if (isAdmin()) : ?>
+                <a class="pill pill--ghost d-none d-lg-inline-flex" href="<?= BASE_PATH ?>/admin/dashboard">Dashboard</a>
+            <?php endif;
+            if (!isAuth()): ?>
+                <a class="pill pill--ghost d-none d-md-inline-flex" href="<?= BASE_PATH ?>/login">Sign in</a>
+            <?php else: ?>
+                <a class="pill pill--ghost d-none d-lg-inline-flex" href="<?= BASE_PATH ?>/account/orders">My orders</a>
+                <span class="d-none d-md-inline-flex"><?= logoutForm('pill pill--ghost') ?></span>
             <?php endif; ?>
-
-            <div class="navbar__inner d-none d-lg-flex">
-                <a href="<?= url('/cart') ?>"
-                   class="cart-link js-cart-icon d-flex align-items-center nav-link">
-                    <span class="me-2">Cart</span> <?= $cartIcon; ?>
-                </a>
-                <?php if (isAdmin()) : ?>
-                    <div class="admin d-flex align-items-center mb-0 me-2">
-                        <a class="nav-link h5 mb-0" href="admin/dashboard">Dashboard</a>
-                    </div>
-                <?php endif;
-                if (!isAuth()): ?>
-                    <div class="login d-flex align-items-center mb-0 me-2">
-                        <a class="nav-link h5 mb-0" href="<?= BASE_PATH ?>/login">Sign In</a>
-                        <span class="text-white"> | </span>
-                        <a class="nav-link h5 mb-0" href="<?= BASE_PATH ?>/registration">Sign Up</a>
-                    </div>
-                <?php else: ?>
-                    <div class="d-flex align-items-center mb-0 me-2">
-                        <a class="nav-link " href="<?= BASE_PATH ?>/account/orders">My Orders</a>
-                    </div>
-                    <div class="logout d-flex align-items-center mb-0 me-2">
-                        <a class="nav-link h5 mb-0" href="<?= BASE_PATH ?>/logout">Log Out</a>
-                    </div>
-
-                <?php endif;
-                if (!empty($socials)) : ?>
-                    <div class="col-md-3 d-none d-lg-flex header__socials">
-                        <ul class="social-network d-flex align-items-center gap-3">
-                            <?php if (!empty($socials['social_links'])) {
-                                foreach ($socials['social_links'] as $link) : ?>
-                                    <li class="d-flex">
-                                        <a href="<?= e($link['url']) ?>" class="social-network__icon" title="Twitter">
-                                            <?= svgIcon($link['icon']) ?>
-                                        </a>
-                                    </li>
-                                <?php endforeach;
-                            } ?>
-                        </ul>
-                    </div>
-                <?php endif; ?>
-            </div>
+            <a href="<?= url('/cart') ?>" class="pill pill--cart js-cart-icon">
+                <span class="pill__icon"><?= $cartIcon ?></span>
+                <span>Cart<?= $cartCount ? ' (' . e($cartCount) . ')' : '' ?></span>
+            </a>
+            <button class="menu-toggle d-lg-none" type="button" data-bs-toggle="offcanvas"
+                    data-bs-target="#siteMenu" aria-controls="siteMenu" aria-label="Open menu">
+                <span></span><span></span><span></span>
+            </button>
         </div>
-    </nav>
+    </div>
 </header>
-<div class="offcanvas offcanvas-start" tabindex="-1" id="offcanvasExample" aria-labelledby="offcanvasExampleLabel">
-    <div class="offcanvas-header d-flex justify-content-end">
+
+<div class="offcanvas offcanvas-end site-menu" tabindex="-1" id="siteMenu" aria-labelledby="siteMenuLabel">
+    <div class="offcanvas-header">
+        <span class="brand__name" id="siteMenuLabel">Menu</span>
         <button type="button" class="btn-close" data-bs-dismiss="offcanvas" aria-label="Close"></button>
     </div>
-    <div class="offcanvas-body pt-after-header">
-        <?php if (!empty($mainFields['navigation']['links'])): ?>
-            <ul class="me-auto mb-2 flex-column gap-3 justify-content-center ">
-                <?php
-                $isHome = !empty(getUrl());
-                $ariaCurrent = '';
-                $template = '';
-                if (!$isHome) {
-                    $template = '
-                                <li class="nav-item col">
-                                    <a class="nav-link active h3" href="%s">%s</a>
-                                </li>';
-                } else {
-                    $template = '
-                                <li class="nav-item col">
-                                    <a class="nav-link active h3" href="' . BASE_PATH . '/%s">%s</a>
-                                </li>';
-                }
-
-                foreach ($mainFields['navigation']['links'] as $link) {
-                    echo sprintf($template, e($link['hash']), e($link['title']));
-                } ?>
-                <li class="nav-item col d-lg-none">
-                    <a href="<?= url('/cart') ?>"
-                       class="cart-link cart-link-mobile js-cart-icon d-flex align-items-center nav-link">
-                        <span class="me-2  black h3">Cart</span> <?= $cartIcon; ?></a>
-                </li>
-                <?php if (isAdmin()) : ?>
-                <li class="nav-item col d-lg-none">
-                    <a class="nav-link mb-0 black h3" href="admin/dashboard">Dashboard</a>
-                </li>
-                <?php endif;
-                if (!isAuth()): ?>
-                    <li class="login d-flex mb-0 me-2 d-lg-none">
-                        <a class="nav-link black h3 mb-0" href="<?= BASE_PATH ?>/login">Sign In</a>
-                        <span class=""> | </span>
-                        <a class="nav-link black h3 mb-0" href="<?= BASE_PATH ?>/registration">Sign Up</a>
-                    </li>
-                <?php else: ?>
-                    <li class="d-flex align-items-center mb-0 me-2 d-lg-none">
-                        <a class="nav-link black h3 " href="<?= BASE_PATH ?>/account/orders">My Orders</a>
-                    </li>
-                    <li class="logout d-flex align-items-center mb-0 me-2 d-lg-none">
-                        <a class="nav-link black h3 mb-0" href="<?= BASE_PATH ?>/logout">Log Out</a>
-                    </li>
-
-                <?php endif; ?>
-            </ul>
-        <?php endif; ?>
+    <div class="offcanvas-body">
+        <ul class="site-menu__list">
+            <?php foreach ($navLinks as $link): ?>
+                <li><a class="site-menu__link" href="<?= e($navHref($link['hash'])) ?>" data-bs-dismiss="offcanvas"><?= e($link['title']) ?></a></li>
+            <?php endforeach; ?>
+        </ul>
+        <div class="site-menu__account">
+            <a class="site-menu__link" href="<?= url('/cart') ?>">Cart</a>
+            <?php if (isAdmin()) : ?>
+                <a class="site-menu__link" href="<?= BASE_PATH ?>/admin/dashboard">Dashboard</a>
+            <?php endif;
+            if (!isAuth()): ?>
+                <a class="site-menu__link" href="<?= BASE_PATH ?>/login">Sign in</a>
+                <a class="site-menu__link" href="<?= BASE_PATH ?>/registration">Create account</a>
+            <?php else: ?>
+                <a class="site-menu__link" href="<?= BASE_PATH ?>/account/orders">My orders</a>
+                <?= logoutForm('site-menu__link') ?>
+            <?php endif; ?>
+        </div>
     </div>
 </div>
-<main>
+<main id="main">

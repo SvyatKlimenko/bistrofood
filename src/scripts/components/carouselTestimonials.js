@@ -1,5 +1,5 @@
-import Swiper,{Pagination,Navigation}  from 'swiper';
-Swiper.use([ Pagination,Navigation]);
+import Swiper, {A11y, Navigation, Pagination} from 'swiper';
+Swiper.use([A11y, Navigation, Pagination]);
 class Carousel {
     constructor(container, pagination) {
         this.container = container;
@@ -18,7 +18,11 @@ class Carousel {
                 prevEl: `${this.container} .swiper-button-prev`,
             },
             grabCursor: true,
-            parallax: true,
+            slidesPerView: 1,
+            spaceBetween: 24,
+            breakpoints: {
+                768: { slidesPerView: 2 },
+            },
             speed: 600,
         });
     }

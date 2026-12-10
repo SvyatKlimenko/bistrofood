@@ -1,9 +1,18 @@
 <?php
 
+/** An error whose message is safe to show to the customer. */
+class UserFacingException extends RuntimeException
+{
+}
+
 function createOrder()
 {
     $cart = getCartItems();
-    $total = $cart['total'];
+    if (empty($cart) || empty($cart['total'])) {
+        notify('Your cart is empty.', 'warning');
+        redirect('/cart');
+    }
+    $total = (float) $cart['total'];
     unset($cart['total']);
 
     try {
@@ -19,9 +28,16 @@ function createOrder()
         updateCart([]);
         notify('Your order was created!');
         redirect();
-    } catch (PDOException|Exception $exception) {
-        DB::connect()->rollBack();
-        notify($exception->getMessage(), 'danger');
+    } catch (Throwable $exception) {
+        if (DB::connect()->inTransaction()) {
+            DB::connect()->rollBack();
+        }
+        error_log('Order failed: ' . $exception->getMessage());
+        // Only our own, user-facing messages are shown; database errors stay in the log.
+        $message = $exception instanceof UserFacingException
+            ? $exception->getMessage()
+            : 'Sorry, the order could not be placed. Please check the cart and try again.';
+        notify($message, 'danger');
         redirect('/cart');
     }
 
@@ -59,10 +75,12 @@ function setProductsToOrder(int $orderId, array $cart)
 
 function minusProductQty(int $id, int $quantity): void
 {
-    $query = 'UPDATE ' . Tables::Products->value . ' SET quantity = (quantity - :quantity) WHERE id = :id';
+    // Conditional update: never sells more than is in stock, even with two orders at once.
+    $query = 'UPDATE ' . Tables::Products->value . ' SET quantity = (quantity - :quantity) WHERE id = :id AND quantity >= :min_quantity';
     $query = DB::connect()->prepare($query);
-    if (!$query->execute(compact('id', 'quantity'))) {
-        throw new Exception("Error while updating product quantity with product id = {$id} and quantity = ${quantity}");
+    $query->execute(['id' => $id, 'quantity' => $quantity, 'min_quantity' => $quantity]);
+    if ($query->rowCount() !== 1) {
+        throw new UserFacingException('Some items in your cart are no longer in stock.');
     }
 }
 

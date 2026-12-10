@@ -7,8 +7,13 @@ error_reporting($debug ? E_ALL : E_ALL & ~E_DEPRECATED & ~E_NOTICE);
 
 const ROOT_DIR = __DIR__;
 
+require_once ROOT_DIR . '/configs/constants.php';
+
 if (!session_id()) {
+    // Own cookie name and path, so the session is not shared with other apps on the same host.
+    session_name('bistro_sid');
     session_start([
+        'cookie_path' => (BASE_PATH ?: '') . '/',
         'cookie_httponly' => true,
         'cookie_samesite' => 'Lax',
         'cookie_secure' => ($_SERVER['HTTPS'] ?? '') === 'on' || ($_SERVER['HTTP_X_FORWARDED_PROTO'] ?? '') === 'https',
@@ -16,7 +21,6 @@ if (!session_id()) {
     ]);
 }
 
-require_once ROOT_DIR . '/configs/constants.php';
 require_once APP_DIR . '/helpers.php';
 
 try {

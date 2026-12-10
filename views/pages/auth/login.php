@@ -1,14 +1,17 @@
-<?php require PARTS_DIR . '/header.php';
+<?php
+$pageTitle = 'Sign in';
+$noIndex = true;
+require PARTS_DIR . '/header.php';
 extract(formSessionData('login'));
 ?>
     <section class="login">
         <div class="wrapper pt-after-header container">
             <div class="card col-md-10 flex-column flex-sm-row">
                 <div class="login__img d-flex  col-sm-4">
-                    <img src="<?= IMAGES_URI; ?>login-decor.jpg" alt="Image">
+                    <img src="<?= IMAGES_URI; ?>login-decor.jpg" alt="">
                 </div>
                 <div class="card-body login__card col-md-6">
-                    <h2 class="title ps-3">Sign in</h2>
+                    <h1 class="title ps-3 h2">Sign in</h1>
                     <form class="form" action="<?= url('/') ?>" method="POST">
 <?= csrfField() ?>
                         <input class="input" type="hidden" name="type" value="login">

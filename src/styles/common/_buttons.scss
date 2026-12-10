@@ -1,38 +1,93 @@
 .btn {
-  border: 1px solid transparent;
-  color: $white;
-  transition: background-color 0.3s ease, border-color 0.3s ease;
-  cursor: pointer;
-  white-space: nowrap;
-  position: relative;
-  z-index: 1;
+  --bs-btn-focus-shadow-rgb: 200, 65, 43;
+  display: inline-flex;
   align-items: center;
-  width: fit-content;
-  padding: 14px 27px;
-  display: flex;
   justify-content: center;
-  border-radius: 25px;
-  background-color: $orange;
-  @media (hover: hover) {
-    &:hover {
-      background-color: $orange-hover;
-      color: $white;}
-  }
-  &.btn-primary,&.btn-secondary{
-    &:hover{
-      border-color: transparent;
-    }
-  }
-}
-[type=button]:not(:disabled), [type=reset]:not(:disabled), [type=submit]:not(:disabled), button:not(:disabled),a{
-  &:active, &:focus, :focus-visible {
-    outline: none;
-    box-shadow: none;
-  }
-  @media (hover: hover) {
-    &:hover {
-      box-shadow: none;
-    }
-  }
-}
+  gap: 8px;
+  width: fit-content;
+  padding: 13px 24px;
+  border: 1.5px solid transparent;
+  border-radius: 8px;
+  background-color: $olive;
+  color: $white;
+  font-family: $lato;
+  font-size: 15px;
+  font-weight: 700;
+  line-height: 1;
+  white-space: nowrap;
+  cursor: pointer;
+  transition: background-color 0.2s ease, border-color 0.2s ease, color 0.2s ease, transform 0.2s ease;
 
+  @media (hover: hover) {
+    &:hover {
+      background-color: $olive-dark;
+      color: $white;
+    }
+  }
+
+  &:focus-visible {
+    outline: 2px solid $tomato;
+    outline-offset: 3px;
+  }
+
+  &--primary,
+  &.btn-primary {
+    background-color: $olive;
+    border-color: $olive;
+    color: $white;
+
+    @media (hover: hover) {
+      &:hover {
+        background-color: $olive-dark;
+        border-color: $olive-dark;
+      }
+    }
+  }
+
+  &--outline {
+    background-color: transparent;
+    border-color: $tomato;
+    color: $tomato;
+
+    @media (hover: hover) {
+      &:hover {
+        background-color: $tomato;
+        color: $white;
+      }
+    }
+  }
+
+  &--accent {
+    background-color: $tomato;
+    border-color: $tomato;
+    color: $white;
+
+    @media (hover: hover) {
+      &:hover {
+        background-color: $tomato-hover;
+        border-color: $tomato-hover;
+      }
+    }
+  }
+
+  &--sm {
+    padding: 9px 14px;
+    font-size: 14px;
+    border-radius: 7px;
+  }
+
+  &.btn-outline-danger {
+    background-color: transparent;
+    border-color: rgba($tomato, 0.5);
+    color: $tomato;
+    padding: 8px 14px;
+    font-size: 14px;
+
+    @media (hover: hover) {
+      &:hover {
+        background-color: $tomato;
+        color: $white;
+      }
+    }
+  }
+}

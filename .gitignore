@@ -4,3 +4,4 @@
 /composer.lock
 .env
 *.zip
+.php-cs-fixer.cache

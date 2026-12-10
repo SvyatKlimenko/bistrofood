@@ -1,4 +1,4 @@
-// Импорт пакетов
+// Front-end build: SCSS -> assets/css, JS (webpack) -> assets/js
 const gulp = require('gulp'),
     sass = require('gulp-sass')(require('sass')),
     rename = require('gulp-rename'),
@@ -18,7 +18,8 @@ const paths = {
         src: ['layout/index.html'],
     },
     styles: {
-        src: ['src/styles/**/*.scss', 'src/styles/**/*.css'],
+        src: ['src/styles/styles.scss'],
+        watch: ['src/styles/**/*.scss'],
         dest: 'assets/css/'
     },
     scripts: {
@@ -84,18 +85,18 @@ function scriptsProd() {
 }
 
 function watch() {
-    gulp.watch(paths.styles.src, styles)
+    gulp.watch(paths.styles.watch, styles)
     gulp.watch(paths.scripts.src, scripts)
     // gulp.watch(paths.html.folder, includeHtml)
 }
 
-// Таски для ручного запуска с помощью gulp clean, gulp html и т.д.
+// Tasks you can run by name: gulp clean, gulp styles, gulp scripts, gulp watch
 exports.clean = clean
 // exports.html = includeHtml
 exports.styles = styles
 exports.scripts = scripts
 exports.watch = watch
 
-// Таск, который выполняется по команде gulp
+// `gulp` builds and watches; `gulp prod` (npm run build) makes the minified build
 exports.default = gulp.series(clean, gulp.parallel(styles, scripts), watch)
 exports.prod = gulp.series(clean, gulp.parallel(styles, scriptsProd))

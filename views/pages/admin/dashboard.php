@@ -5,7 +5,7 @@ $order = dbSelect(Tables::Orders, order: 'id DESC');
         <div class="container">
             <div class="row ">
                 <div class="offset-md-2 col-md-8">
-                    <h2 class="pb-2">Welcome to Admin Panel</h2>
+                    <h1 class="pb-2">Welcome to Admin Panel</h1>
                     <h3 class="pb-2">Latest orders</h3>
                     <div class="d-flex ">
                         <p class="col-2">#</p>
@@ -23,8 +23,8 @@ $order = dbSelect(Tables::Orders, order: 'id DESC');
                         <div class="d-flex ">
                             <div class="col-2"><?= $number + 1 ?></div>
                             <div class="col-2"><?= e($item['id']) ?></div>
-                            <div class="col-2"><?= e($user['name']) ?></div>
-                            <div class="col-2"><?= e($item['total']) ?></div>
+                            <div class="col-2"><?= e($user['name'] ?? 'Deleted user') ?></div>
+                            <div class="col-2">$<?= e(number_format((float) $item['total'], 2)) ?></div>
                             <div class="col-2"><?= e($item['created_at']) ?></div>
                             <div class="col-2"><a class="btn btn-primary" data-bs-toggle="collapse" href="#order-<?= (int) $item['id'] ?>"
                                                   role="button" aria-expanded="false" aria-controls="order-<?= (int) $item['id'] ?>">
