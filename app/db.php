@@ -69,18 +69,17 @@ function productsByOrder(int $orderId): array
 }
 
 /**
- * @throws Exception when the balance is too low
+ * @throws UserFacingException when the balance is too low
  */
 function updateUserBalance(int $userId, float $total): void
 {
-    $user = dbFind(Tables::Users, $userId);
-
-    if (!$user || $user['balance'] < $total) {
-        throw new Exception('Not enough money on your balance');
-    }
-
-    $query = DB::connect()->prepare('UPDATE ' . Tables::Users->value . ' SET balance = balance - :total WHERE id = :id');
+    // One conditional update, so two orders at once cannot overdraw the balance.
+    $query = DB::connect()->prepare('UPDATE ' . Tables::Users->value . ' SET balance = balance - :total WHERE id = :id AND balance >= :min_balance');
     $query->bindValue('total', $total);
+    $query->bindValue('min_balance', $total);
     $query->bindValue('id', $userId, PDO::PARAM_INT);
     $query->execute();
+    if ($query->rowCount() !== 1) {
+        throw new UserFacingException('Not enough money on your balance.');
+    }
 }

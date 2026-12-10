@@ -1,20 +1,26 @@
-import Swiper,{Pagination}  from 'swiper';
-Swiper.use([ Pagination]);
+import Swiper, {A11y, Keyboard, Pagination} from 'swiper';
+
+Swiper.use([A11y, Keyboard, Pagination]);
+
 class Carousel {
-    constructor(container, pagination) {
+    constructor(container) {
         this.container = container;
-        this.pagination = pagination;
     }
 
     init() {
-        const swiper = new Swiper(this.container, {
+        if (!document.querySelector(this.container)) {
+            return;
+        }
+        // eslint-disable-next-line no-new
+        new Swiper(this.container, {
             pagination: {
-                el: '.swiper-pagination',
+                el: `${this.container} .swiper-pagination`,
+                clickable: true,
             },
+            keyboard: {enabled: true, onlyInViewport: true},
+            a11y: {enabled: true},
             grabCursor: true,
-            paginationClickable: true,
-            parallax: true,
-            speed: 600,
+            speed: window.matchMedia('(prefers-reduced-motion: reduce)').matches ? 0 : 600,
         });
     }
 }

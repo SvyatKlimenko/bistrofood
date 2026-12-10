@@ -4,7 +4,8 @@ function createUserHandler(array $fields)
 {
     createUserValidation($fields);
 
-    $query = 'INSERT INTO ' . Tables::Users->value . '(name,surname,email,password) VALUES (:name,:surname,:email,:password)';
+    // New accounts get demo credit, so anyone can try the full order flow.
+    $query = 'INSERT INTO ' . Tables::Users->value . '(name,surname,email,password,balance) VALUES (:name,:surname,:email,:password,' . DEMO_START_BALANCE . ')';
     $query = DB::connect()->prepare($query);
 
     $fields['password'] = password_hash($fields['password'], PASSWORD_BCRYPT);
@@ -12,6 +13,7 @@ function createUserHandler(array $fields)
 
     $query->execute($fields);
     unset($_SESSION['registration']);
+    notify('Your account is ready. Please sign in.');
     redirect('/login');
 }
 
@@ -19,9 +21,22 @@ function createUserValidation(array $fields)
 {
     updateSessionFields('registration', $fields);
 
-    if (emptyFields($fields, 'registration') || !emailValidation($fields['email'])  || !passwordValidation($fields['password'], $fields['password_confirmation'])) {
+    if (emptyFields($fields, 'registration') || !lengthValidation($fields) || !emailValidation($fields['email']) || !passwordValidation($fields['password'], $fields['password_confirmation'])) {
         redirect('/registration');
     }
+}
+
+function lengthValidation(array $fields): bool
+{
+    $limits = ['name' => 50, 'surname' => 50, 'email' => 150, 'password' => 200];
+    foreach ($limits as $field => $max) {
+        if (mb_strlen((string) $fields[$field]) > $max) {
+            $_SESSION['registration']['errors'][$field] = "This field can be at most {$max} characters long.";
+            return false;
+        }
+    }
+
+    return true;
 }
 
 function passwordValidation(string $password, string $passwordConfirmation): bool
@@ -39,8 +54,6 @@ function passwordValidation(string $password, string $passwordConfirmation): boo
     return true;
 }
 
-;
-
 function emailValidation(string $email): bool
 {
     if (getUserByEmail($email)) {
@@ -49,4 +62,4 @@ function emailValidation(string $email): bool
     }
 
     return true;
-};
+}

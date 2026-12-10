@@ -4,9 +4,13 @@ function updateNavigationBlock(int $id, array $fields)
 {
     $block = dbFind(Tables::Content, $id);
     $dbContent = json_decode($block['content'], true);
+    // Only in-page anchors (#about) or site paths (/cart): never javascript: or other schemes.
     $links = array_values(array_filter(
         is_array($fields['links'] ?? null) ? $fields['links'] : [],
         fn ($link) => is_array($link)
+            && is_string($link['title'] ?? null)
+            && is_string($link['hash'] ?? null)
+            && preg_match('~^(#[\w-]*|/[\w\-/]*)$~', $link['hash'])
     ));
     $content = json_encode([
         'logo' => uploadSiteLogo($dbContent['logo'], $id),

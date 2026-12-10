@@ -26,6 +26,7 @@ match ($type) {
     'add_to_cart' => addToCart(addToCartParams()),
     'remove_cart_item' => removeCartItem(removeCartItemParams()),
     'create_order' => createOrder(),
+    'logout' => logoutHandler(),
     'create_product' => createProduct(createProductParams()),
     'edit_product' => editProduct(updateProductParams()),
     'remove_product' => removeProduct((int) idProductParams()),

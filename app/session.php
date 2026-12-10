@@ -17,6 +17,8 @@ function userId(): int
 function updateSessionFields(string $key, array $fields): void
 {
     unset($_SESSION[$key]);
+    // Never keep passwords in the session, only what is needed to refill the form.
+    unset($fields['password'], $fields['password_confirmation']);
     $_SESSION[$key]['fields'] = $fields;
 }
 

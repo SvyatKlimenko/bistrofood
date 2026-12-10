@@ -26,7 +26,18 @@ $navHref = static fn(string $hash): string => getUrl() === '' ? $hash : BASE_PAT
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <meta http-equiv="X-UA-Compatible" content="ie=edge">
-    <title>Bistro Food</title>
+    <title><?= e(isset($pageTitle) ? $pageTitle . ' · Bistro Food' : 'Bistro Food · Seasonal plates, made to order') ?></title>
+    <meta name="description" content="<?= e($pageDescription ?? 'Bistro Food is a demo restaurant site in plain PHP: a seasonal menu, a cart with extras, orders and an admin panel.') ?>">
+    <link rel="canonical" href="<?= e(DOMAIN . '/' . getUrl()) ?>">
+    <?php if (!empty($noIndex)) : ?>
+        <meta name="robots" content="noindex">
+    <?php endif; ?>
+    <meta property="og:type" content="website">
+    <meta property="og:title" content="<?= e($pageTitle ?? 'Bistro Food') ?>">
+    <meta property="og:description" content="<?= e($pageDescription ?? 'Seasonal plates, made to order. A demo restaurant site in plain PHP.') ?>">
+    <meta property="og:image" content="<?= e(IMAGES_URI . 'og-image.jpg') ?>">
+    <meta name="theme-color" content="#3d4a2a">
+    <link rel="icon" href="<?= e(ASSETS_URI . '/img/favicon.svg') ?>" type="image/svg+xml">
     <link rel="stylesheet" href="<?= ASSETS_URI ?>/vendor/bootstrap/bootstrap.min.css">
     <link rel="stylesheet" href="<?= ASSETS_URI ?>/css/styles.min.css">
 </head>
@@ -63,7 +74,7 @@ $navHref = static fn(string $hash): string => getUrl() === '' ? $hash : BASE_PAT
                 <a class="pill pill--ghost d-none d-md-inline-flex" href="<?= BASE_PATH ?>/login">Sign in</a>
             <?php else: ?>
                 <a class="pill pill--ghost d-none d-lg-inline-flex" href="<?= BASE_PATH ?>/account/orders">My orders</a>
-                <a class="pill pill--ghost d-none d-md-inline-flex" href="<?= BASE_PATH ?>/logout">Log out</a>
+                <span class="d-none d-md-inline-flex"><?= logoutForm('pill pill--ghost') ?></span>
             <?php endif; ?>
             <a href="<?= url('/cart') ?>" class="pill pill--cart js-cart-icon">
                 <span class="pill__icon"><?= $cartIcon ?></span>
@@ -98,7 +109,7 @@ $navHref = static fn(string $hash): string => getUrl() === '' ? $hash : BASE_PAT
                 <a class="site-menu__link" href="<?= BASE_PATH ?>/registration">Create account</a>
             <?php else: ?>
                 <a class="site-menu__link" href="<?= BASE_PATH ?>/account/orders">My orders</a>
-                <a class="site-menu__link" href="<?= BASE_PATH ?>/logout">Log out</a>
+                <?= logoutForm('site-menu__link') ?>
             <?php endif; ?>
         </div>
     </div>

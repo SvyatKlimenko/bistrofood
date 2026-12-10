@@ -54,7 +54,7 @@ require_once ADMIN_PARTS_DIR . '/header.php'; ?>
                                                        name="links[<?= e($order) ?>][hash]"
                                                        class="form-control"
                                                        id="link_<?= e($order) ?>"
-                                                       value="<?= $link['hash'] ?? '/'?>"
+                                                       value="<?= e($link['hash'] ?? '/') ?>"
                                                 />
                                             </div>
                                             <div class="btn-group d-flex justify-content-start col-2 mt-4 js-btn-delete-wrapper ">

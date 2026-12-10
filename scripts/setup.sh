@@ -6,6 +6,10 @@ cd "$(dirname "$0")/.."
 [ -f .env ] || { echo "Create .env from .env.example first"; exit 1; }
 set -a; . ./.env; set +a
 
+if [ -z "${ADMIN_PASSWORD:-}" ] || { [ "$ADMIN_PASSWORD" = "change-me" ] && [ -z "${CI:-}" ]; }; then
+  echo "Set ADMIN_PASSWORD in .env to your own password first"; exit 1
+fi
+
 docker compose up -d --build
 HASH=$(docker compose exec -T -e P="$ADMIN_PASSWORD" app php -r 'echo password_hash(getenv("P"), PASSWORD_BCRYPT);')
 docker compose exec -T db mariadb -u"$DB_USER" -p"$DB_PASSWORD" "$DB_NAME" \

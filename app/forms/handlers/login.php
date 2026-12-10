@@ -1,45 +1,35 @@
 <?php
 
+// Logout is a POST with the CSRF token, so other sites cannot sign people out.
+function logoutHandler(): void
+{
+    if (isAuth()) {
+        removeUser();
+    }
+    redirect();
+}
+
 function authUserHandler(array $fields): void
 {
-    authUserValidation($fields);
-    $user = getUserByEmail($fields['email']);
-    conditionRedirect(!$user, '/login');
-    conditionRedirect(!password_verify($fields['password'], $user['password']), '/login');
+    $email = is_string($fields['email'] ?? null) ? $fields['email'] : '';
+    $password = is_string($fields['password'] ?? null) ? $fields['password'] : '';
+    updateSessionFields('login', ['email' => $email]);
+
+    if ($email === '' || $password === '') {
+        $_SESSION['login']['errors']['email'] = 'Please enter your email and password.';
+        redirect('/login');
+    }
+
+    $user = getUserByEmail($email);
+    // One message for both cases, so the form does not reveal which emails are registered.
+    if (!$user || !password_verify($password, $user['password'])) {
+        $_SESSION['login']['errors']['password'] = 'The email or password is not correct.';
+        redirect('/login');
+    }
+
     authUser((int) $user['id'], (bool) $user['is_admin']);
     unset($_SESSION['login']);
 
     conditionRedirect(isAdmin(), '/admin/dashboard');
     redirect();
-}
-
-function authUserValidation(array $fields)
-{
-    $user = getUserByEmail($fields['email']);
-    updateSessionFields('login', $fields);
-    authUserEmailValidation($user);
-    authUserPasswordValidation($fields['password'], $user['password']);
-    conditionRedirect(emptyFields($fields, 'login'), '/login');
-    conditionRedirect(!$user, '/login');
-    conditionRedirect(!password_verify($fields['password'], $user['password']), '/login');
-}
-
-function authUserEmailValidation(bool|array $email): bool
-{
-    if (!$email) {
-        $_SESSION['login']['errors']['email'] = 'Sorry, this user is not registered.';
-        return false;
-    }
-
-    return true;
-}
-
-function authUserPasswordValidation(string $fieldsPassword, $userPassword): bool
-{
-    if (!password_verify($fieldsPassword, $userPassword)) {
-        $_SESSION['login']['errors']['password'] = 'The password is not correct.';
-        return false;
-    }
-
-    return true;
 }

@@ -107,12 +107,12 @@ function getContentBlocks(array $names): array
 
 function showImageSrc(string $imgType = '', array $srcArr = []): void
 {
-    foreach ($srcArr as $key => $source) {
-        $imgSrc = e(IMAGES_URI . $source);
-        foreach (IMAGE_BREAKPOINTS as $point => $breakpoint) {
-            if ($point === $key) {
-                echo "<source media='(min-width:{$breakpoint})' srcset='{$imgSrc}' type='" . e($imgType) . "'>";
-            }
+    // The browser takes the first <source> that matches, so list the widest breakpoint first.
+    $imgType = $imgType === 'image/jpg' ? 'image/jpeg' : $imgType;
+    foreach (array_reverse(IMAGE_BREAKPOINTS, true) as $point => $breakpoint) {
+        if (!empty($srcArr[$point])) {
+            $imgSrc = e(IMAGES_URI . $srcArr[$point]);
+            echo "<source media='(min-width:{$breakpoint})' srcset='{$imgSrc}' type='" . e($imgType) . "'>";
         }
     }
 }
@@ -152,6 +152,16 @@ function formError(?string $message = null): string
                  </div>';
 
     return $message ? sprintf($template, e($message)) : '';
+}
+
+/**
+ * Small POST form that signs the user out.
+ */
+function logoutForm(string $buttonClass, string $label = 'Log out'): string
+{
+    return '<form class="logout-form" action="' . e(url('/')) . '" method="POST">' . csrfField()
+        . '<input type="hidden" name="type" value="logout">'
+        . '<button type="submit" class="' . e($buttonClass) . '">' . e($label) . '</button></form>';
 }
 
 function conditionRedirect(bool $condition = false, string $path = '/'): void

@@ -41,7 +41,7 @@ section {
   font-weight: 700;
   letter-spacing: 0.14em;
   text-transform: uppercase;
-  color: $tomato;
+  color: $tomato-text;
 }
 
 .section {
@@ -954,6 +954,98 @@ section {
 
   .title {
     padding-left: 12px;
+  }
+}
+
+.hero__controls {
+  position: relative;
+  min-height: 24px;
+  margin-top: 24px;
+
+  .swiper-pagination {
+    position: static;
+  }
+
+  .swiper-pagination-bullet {
+    // Bigger hit area for the clickable bullets.
+    margin: 10px 6px 10px 0 !important;
+  }
+}
+
+.page-title {
+  margin-bottom: 32px;
+  font-family: $play-fair;
+  font-size: clamp(32px, 5vw, 48px);
+  font-weight: 400;
+  color: $olive-dark;
+}
+
+.container--narrow {
+  max-width: 960px;
+}
+
+.cart {
+  &__extra td {
+    color: $muted;
+    font-size: 15px;
+  }
+
+  &__extra td:nth-child(2) {
+    padding-left: 24px;
+  }
+
+  &__summary {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: flex-end;
+    gap: 16px 32px;
+    margin-top: 24px;
+    padding: 24px;
+    border: 1px solid $line;
+    border-radius: 12px;
+    background: $paper;
+
+    p {
+      margin: 0;
+    }
+  }
+
+  &__total {
+    font-size: 20px;
+
+    strong {
+      margin-left: 8px;
+      font-family: $play-fair;
+      font-size: 28px;
+      font-weight: 400;
+      color: $olive-dark;
+    }
+  }
+
+  &__balance {
+    color: $muted;
+  }
+
+  &__empty {
+    padding: 48px 0;
+    color: $muted;
+  }
+}
+
+.logout-form {
+  display: inline;
+  margin: 0;
+
+  button {
+    font: inherit;
+    cursor: pointer;
+  }
+
+  .site-menu__link,
+  .nav-link {
+    border: 0;
+    background: none;
   }
 }
 

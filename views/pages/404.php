@@ -1,6 +1,8 @@
 <?php
 // $mainFields may be missing if the request failed early; the header needs it.
 $mainFields ??= getContentBlocks(['navigation', 'footer', 'social']);
+$pageTitle = 'Page not found';
+$noIndex = true;
 require PARTS_DIR . '/header.php';
 ?>
     <section class="pt-after-header">

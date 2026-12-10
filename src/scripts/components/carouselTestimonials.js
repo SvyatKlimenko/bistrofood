@@ -1,5 +1,5 @@
-import Swiper,{Pagination,Navigation}  from 'swiper';
-Swiper.use([ Pagination,Navigation]);
+import Swiper, {A11y, Navigation, Pagination} from 'swiper';
+Swiper.use([A11y, Navigation, Pagination]);
 class Carousel {
     constructor(container, pagination) {
         this.container = container;

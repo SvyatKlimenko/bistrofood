@@ -1,153 +1,75 @@
-import Cookies from 'js-cookie'
-
+// Order modal: fills in the chosen dish and keeps the totals in sync.
+const money = (value) => (Number.isFinite(value) ? value : 0).toFixed(2);
+const priceHtml = (value) => `$<span class="price">${money(value)}</span>`;
 
 const buyProduct = () => {
-    const selectors = {
-        modal: {
-            form: '#buyForm',
-            productId: '#productIdField',
-            product: {
-                name: '.js-product-name',
-                price: '.js-product-price',
-                quantity: '.js-product-quantity',
-                total: '.js-product-total',
-            },
-            additions: {
-                item: '.additional-item',
-                toggle: '.additional-toggle',
-                price: '.additional-price',
-                qty: '.additional-qty',
-                total: '.additional-total',
-            }
-        },
-        catalogItem: '.product',
-        finalPrice: '#buyForm .final-price'
+    const form = document.querySelector('#buyForm');
+    if (!form) {
+        return;
     }
 
-    const products = document.querySelectorAll(selectors.catalogItem),
-        form = document.querySelector(selectors.modal.form),
-        id = form.querySelector(selectors.modal.productId),
-        quantity = form.querySelector(selectors.modal.product.quantity),
-        name = form.querySelector(selectors.modal.product.name),
-        price = form.querySelector(selectors.modal.product.price),
-        total = form.querySelector(selectors.modal.product.total),
-        additionalToggleFields = form.querySelectorAll(selectors.modal.additions.toggle),
-        additionalQuantityFields = form.querySelectorAll(selectors.modal.additions.qty);
+    const id = form.querySelector('#productIdField'),
+        quantity = form.querySelector('.js-product-quantity'),
+        name = form.querySelector('.js-product-name'),
+        price = form.querySelector('.js-product-price'),
+        total = form.querySelector('.js-product-total'),
+        finalPrice = form.querySelector('.final-price'),
+        extras = form.querySelectorAll('.additional-item');
 
-    products.forEach((el, i) => {
-        el.addEventListener('click', function () {
-            const itemData = this.dataset;
-            quantity.setAttribute('max', itemData.qty);
-            quantity.value = 1;
-            name.innerHTML = itemData.name;
-            price.innerHTML = renderPrice(itemData.price);
-            total.innerHTML = renderPrice(itemData.price);
-            id.value = itemData.id
-            changeTotalPrice(itemData.price);
-            calculateFinalPrice();
-        })
-    })
-    additionalToggleFields.forEach((el) => {
-        el.addEventListener('change', function () {
-            const parentWrapper = this.closest(selectors.modal.additions.item),
-                additionalQuantity = parentWrapper.querySelector(selectors.modal.additions.qty),
-                additionalTotal = parentWrapper.querySelector(selectors.modal.additions.total),
-                additionalPrice = parentWrapper.querySelector(selectors.modal.additions.price);
-            if (this.checked) {
-                additionalQuantity.disabled = false;
-                additionalQuantity.value = '1';
-                additionalTotal.innerHTML = renderPrice(parseFloat(additionalPrice.textContent));
-                calculateFinalPrice();
+    let unitPrice = 0;
 
-            } else {
-                additionalQuantity.disabled = true;
-                additionalQuantity.value = '';
-                additionalTotal.innerHTML = -renderPrice(parseFloat(additionalPrice.textContent));
-                calculateFinalPrice();
-                additionalTotal.innerHTML = '';
-            }
+    const extraTotal = (item) => {
+        const toggle = item.querySelector('.additional-toggle'),
+            qty = parseInt(item.querySelector('.additional-qty').value, 10) || 0,
+            single = parseFloat(item.querySelector('.additional-price').textContent) || 0;
+        return toggle.checked ? qty * single : 0;
+    };
+
+    const recalc = () => {
+        const mainQty = parseInt(quantity.value, 10) || 0;
+        const mainTotal = mainQty * unitPrice;
+        total.innerHTML = priceHtml(mainTotal);
+
+        let sum = mainTotal;
+        extras.forEach((item) => {
+            const value = extraTotal(item);
+            item.querySelector('.additional-total').innerHTML = value ? priceHtml(value) : '';
+            sum += value;
         });
-    });
-    additionalQuantityFields.forEach((el) => {
-        const parentWrapper = el.closest(selectors.modal.additions.item);
+        finalPrice.textContent = money(sum);
+    };
 
-        el.addEventListener('change', function () {
-            const additionalQuantity = parseInt(this.value) ?? 0,
-                additionalTotal = parentWrapper.querySelector(selectors.modal.additions.total),
-                additionalPrice = parentWrapper.querySelector(selectors.modal.additions.price).textContent * additionalQuantity;
-            additionalTotal.innerHTML = renderPrice(additionalPrice.toFixed(1));
-            calculateFinalPrice();
+    document.querySelectorAll('.product').forEach((button) => {
+        button.addEventListener('click', () => {
+            const data = button.dataset;
+            unitPrice = parseFloat(data.price) || 0;
+            id.value = data.id;
+            name.textContent = data.name;
+            price.innerHTML = priceHtml(unitPrice);
+            quantity.max = String(Math.min(99, parseInt(data.qty, 10) || 1));
+            quantity.value = '1';
+            extras.forEach((item) => {
+                item.querySelector('.additional-toggle').checked = false;
+                const qty = item.querySelector('.additional-qty');
+                qty.disabled = true;
+                qty.value = '';
+            });
+            recalc();
         });
     });
 
-    updateAdditionsQuantityFields();
+    quantity.addEventListener('input', recalc);
 
-    function changeTotalPrice(price) {
-        quantity.addEventListener('change', function () {
-            const qty = this.value;
-            total.innerHTML = renderPrice(qty * price);
-            calculateFinalPrice();
+    extras.forEach((item) => {
+        const toggle = item.querySelector('.additional-toggle'),
+            qty = item.querySelector('.additional-qty');
+        toggle.addEventListener('change', () => {
+            qty.disabled = !toggle.checked;
+            qty.value = toggle.checked ? '1' : '';
+            recalc();
         });
-    }
+        qty.addEventListener('input', recalc);
+    });
+};
 
-    function renderPrice(price) {
-        return `<span class="price">${parseFloat(price).toFixed(1)}</span>$`;
-    }
-
-    function calculateFinalPrice() {
-        let productTotal = parseFloat(form.querySelector(`${selectors.modal.product.total} .price`).textContent);
-        const additions = [...form.querySelectorAll(selectors.modal.additions.toggle + ':checked')],
-            finalPriceElement = document.querySelector(selectors.finalPrice);
-        if (additions.length > 0) {
-            additions.map((el) => {
-                const parent = el.closest(selectors.modal.additions.item),
-                    total = parseFloat(parent.querySelector(`${selectors.modal.additions.total} .price`).textContent);
-
-                productTotal += total;
-            })
-        }
-        finalPriceElement.innerHTML = productTotal.toFixed(1);
-    }
-
-    function updateAdditionsQuantityFields() {
-        let cart = [];
-        try {
-            cart = JSON.parse(Cookies.get('cart') || '[]') ?? [];
-        } catch (e) {
-            cart = [];
-        }
-        if (cart.length > 0) {
-            let additions = [];
-
-            cart.reduce(function (items, cartItem) {
-                if (cartItem.additions) {
-                    for (let i = 0; i < cartItem.additions.length; i++) {
-                        const key = cartItem.additions[i],
-                            qty = cartItem.additions_qty[i];
-
-                        items[key] = items[key] ? (items[key] + qty) : qty;
-                    }
-                }
-                return items
-            }, additions);
-
-            if (Object.keys(additions).length > 0) {
-                for (let key in additions) {
-                    const additionQty = [...document.querySelectorAll(`.additional-qty-id-${key}`)],
-                        max = additionQty.map((item) => item.getAttribute('max')),
-                        newMax = max.map((item) => item - additions[key]);
-
-                    if (newMax <= 0) {
-                        additionQty.map((item) => item.closest(selectors.modal.additions.item).remove());
-                    } else {
-                        additionQty.forEach((item) => item.setAttribute('max',newMax));
-
-                    }
-
-                }
-            }
-        }
-    }
-
-}
 export default buyProduct;

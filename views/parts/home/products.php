@@ -1,5 +1,5 @@
 <?php
-$productsDB = dbSelect(Tables::Products, condition: "is_main = TRUE");
+$productsDB = dbSelect(Tables::Products, condition: "is_main = TRUE AND quantity > 0");
 ?>
 <section id="catalog" class="section menu">
     <div class="container">
@@ -10,12 +10,6 @@ $productsDB = dbSelect(Tables::Products, condition: "is_main = TRUE");
                     <p class="section-lead"><?= e($products['description']) ?></p>
                 <?php endif; ?>
             </div>
-        </div>
-        <div class="menu__tabs" aria-hidden="true">
-            <span class="menu__tab is-active">Mains</span>
-            <span class="menu__tab">Salads</span>
-            <span class="menu__tab">Desserts</span>
-            <span class="menu__tab">Drinks</span>
         </div>
 
         <?php if (!empty($productsDB)): ?>

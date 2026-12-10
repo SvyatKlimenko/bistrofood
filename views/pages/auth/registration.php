@@ -1,15 +1,17 @@
-<?php require PARTS_DIR . '/header.php';
+<?php
+$pageTitle = 'Create an account';
+$noIndex = true;
+require PARTS_DIR . '/header.php';
 extract(formSessionData('registration'));
-var_dump($errors);
 ?>
     <section class="registration">
         <div class="wrapper wrapper--w680 pt-after-header container">
             <div class="card col-md-11 flex-column flex-sm-row">
                 <div class="login__img d-flex col-md-5">
-                    <img src="<?= IMAGES_URI; ?>login-decor.jpg" alt="Image">
+                    <img src="<?= IMAGES_URI; ?>login-decor.jpg" alt="">
                 </div>
                 <div class="card-body registration__card col-md-6">
-                    <h2 class="title  ps-3">Registration Form</h2>
+                    <h1 class="title ps-3 h2">Create an account</h1>
                     <form class="form" action="<?= url('/') ?>" method="POST">
 <?= csrfField() ?>
                         <input class="input" type="hidden" name="type" value="registration">

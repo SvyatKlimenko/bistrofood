@@ -7,18 +7,18 @@
                     <h2 class="section-title"><?= e($booking['title'] ?? 'Book a table') ?></h2>
                     <p class="section-lead"><?= e($booking['description'] ?? '') ?></p>
                 </div>
-                <form id="bookingForm" class="booking__form js-demo-form" novalidate autocomplete="off">
+                <form id="bookingForm" class="booking__form js-demo-form" novalidate>
                     <div class="field">
                         <label for="inputName">Name</label>
-                        <input type="text" class="form-control" id="inputName" name="name" placeholder="Your name" required>
+                        <input type="text" class="form-control" id="inputName" name="name" placeholder="Your name" autocomplete="name" required>
                     </div>
                     <div class="field">
                         <label for="inputEmail">Email</label>
-                        <input type="email" class="form-control" id="inputEmail" name="email" placeholder="you@example.com" required>
+                        <input type="email" class="form-control" id="inputEmail" name="email" placeholder="you@example.com" autocomplete="email" required>
                     </div>
                     <div class="field">
                         <label for="inputPhone">Phone</label>
-                        <input type="tel" class="form-control" id="inputPhone" name="phone" placeholder="0991234567" pattern="\d{10}" required>
+                        <input type="tel" class="form-control" id="inputPhone" name="phone" placeholder="+1 555 0142" pattern="[0-9 +()\-]{7,20}" autocomplete="tel" required>
                     </div>
                     <div class="field">
                         <label for="inputDate"><?= e($booking['fields']['date'] ?? 'Date') ?></label>

@@ -3,7 +3,7 @@ $additions = dbSelect(Tables::Products, columns: 'id, name, quantity, price', co
 ?>
 
 
-<div class="modal fade" id="buyProduct" tabindex="-1" aria-labelledby="exampleModalLabel" aria-hidden="true">
+<div class="modal fade" id="buyProduct" tabindex="-1" aria-labelledby="buyProductTitle" aria-hidden="true">
     <div class="modal-dialog">
         <div class="modal-content">
             <form action="<?= url('/') ?>" method="POST" id="buyForm">
@@ -11,7 +11,7 @@ $additions = dbSelect(Tables::Products, columns: 'id, name, quantity, price', co
                 <input type="hidden" name="type" value="add_to_cart">
                 <input type="hidden" name="product_id" id="productIdField">
                 <div class="modal-header">
-                    <h1 class="modal-title fs-5" id="exampleModalLabel">Add to order</h1>
+                    <h2 class="modal-title fs-5" id="buyProductTitle">Add to order</h2>
                     <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close"></button>
                 </div>
                 <div class="modal-body">
@@ -28,12 +28,12 @@ $additions = dbSelect(Tables::Products, columns: 'id, name, quantity, price', co
                             <div class="col-6 col-md-3 d-flex align-items-center js-product-price"></div>
                             <div class="col-6 col-md-3 d-flex align-items-center ">
                                 <input type="number" name="quantity"
-                                       class="js-product-quantity quantity-field form-control" min="1" value="1">
+                                       class="js-product-quantity quantity-field form-control" min="1" max="99" value="1" aria-label="Quantity">
                             </div>
                             <div class="col-6 col-md-2 d-flex align-items-center js-product-total"></div>
                         </div>
                         <div class="row pt-3 flex-column flex-md-row">
-                            <h4>Extras</h4>
+                            <h3 class="h6 mb-3">Extras</h3>
                             <?php foreach ($additions as $product) : ?>
                                 <div class="additional-item col-md-4">
                                     <div class="form-check form-switch">
@@ -52,10 +52,10 @@ $additions = dbSelect(Tables::Products, columns: 'id, name, quantity, price', co
                                     <div class="input-group mb-3">
 
                                         <div class="input-group-text">
-                                            <span class="additional-price"><?= e($product['price']) ?></span>$
+                                            $<span class="additional-price"><?= e(number_format((float) $product['price'], 2)) ?></span>
                                         </div>
                                         <input type="number" disabled class="form-control additional-qty additional-qty-id-<?= e($product['id']) ?>"
-                                               aria-label="Amount(to the nearest dollar)" name="additions_qty[]" min="1"
+                                               aria-label="Quantity of <?= e($product['name']) ?>" name="additions_qty[]" min="1"
                                                value=""
                                                max="<?= e($product['quantity']) ?>">
                                         <span class="input-group-text additional-total"></span>
@@ -66,8 +66,8 @@ $additions = dbSelect(Tables::Products, columns: 'id, name, quantity, price', co
                     </div>
                 </div>
                 <div class="modal-footer d-flex flex-column align-items-end">
-                    <h4 class="mb-2">Total: <span class="final-price">0</span>$</h4>
-                    <button type="submit" class="btn btn-primary" data-bs-dismiss="modal">Buy</button>
+                    <p class="h5 mb-2" aria-live="polite">Total: $<span class="final-price">0.00</span></p>
+                    <button type="submit" class="btn btn--primary">Add to cart</button>
                 </div>
             </form>
         </div>
