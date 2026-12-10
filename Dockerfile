@@ -1,7 +1,7 @@
 FROM composer:2 AS vendor
 WORKDIR /app
 COPY composer.json ./
-RUN composer install --no-dev --no-interaction --no-progress --ignore-platform-reqs --no-autoloader \
+RUN composer install --no-dev --no-interaction --no-progress --no-autoloader \
  && mkdir -p src
 COPY src ./src
 RUN composer dump-autoload --optimize
