@@ -110,8 +110,12 @@ const buyProduct = () => {
     }
 
     function updateAdditionsQuantityFields() {
-        let cart = Cookies.get('cart');
-        cart = JSON.parse(cart) ?? [];
+        let cart = [];
+        try {
+            cart = JSON.parse(Cookies.get('cart') || '[]') ?? [];
+        } catch (e) {
+            cart = [];
+        }
         if (cart.length > 0) {
             let additions = [];
 

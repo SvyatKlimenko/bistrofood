@@ -7,12 +7,6 @@
 @import './common/forms';
 
 @import './components/header';
-@import './components/footer';
-@import './components/intro';
-@import './components/about';
-@import './components/products';
-@import './components/team';
-@import './components/testmonials';
 @import './components/blog';
 @import './components/modals';
 @import './components/account';
@@ -22,5 +16,4 @@
 
 @import './admin/admin-panel';
 
-
-
+@import './theme/site';

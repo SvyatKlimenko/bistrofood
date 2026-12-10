@@ -1,18 +1,32 @@
 //Fonts:
-$lato : 'Lato', sans-serif;
-$play-fair : 'Playfair Display', sans-serif;
-//Colors:
+$lato : 'Lato', system-ui, -apple-system, 'Segoe UI', sans-serif;
+$play-fair : 'Playfair Display', Georgia, 'Times New Roman', serif;
+
+// Redesign 2026 palette: cream, olive, tomato.
+$cream: #f6f1e7;
+$cream-deep: #ede5d6;
+$paper: #fffdf8;
+$olive: #3d4a2a;
+$olive-soft: #5f6b3a;
+$olive-dark: #2b341d;
+$tomato: #c8412b;
+$tomato-hover: #a8321f;
+$ink: #23251f;
+$muted: #6b6a60;
+$line: #e2d9c7;
+
+//Colors (legacy names, now mapped to the new palette):
 $white: #fff;
-$black: #101820;
-$content: #545454;
-$dark-black: #1B222A;
-$violet : #2C3173;
-$violet-hover : #595fc0;
-$dark-grey: #2D343B;
-$gray: #C9C9C9;
-$orange: #fe7634;
-$orange-hover: #fe661b;
-$pink: #FAECEC;
-$beige: #FFF3E4;
-$beige-hover: #ffe8cc;
-$yellow: #f2df7c;
+$black: $ink;
+$content: $muted;
+$dark-black: $olive-dark;
+$violet : $olive;
+$violet-hover : $olive-soft;
+$dark-grey: #3a3d33;
+$gray: #c9c3b4;
+$orange: $tomato;
+$orange-hover: $tomato-hover;
+$pink: #f7e6df;
+$beige: $cream;
+$beige-hover: $cream-deep;
+$yellow: #e7c873;

@@ -62,6 +62,20 @@ npx webpack --mode=development --watch
 - PHP logic follows PSR-12, checked with PHP-CS-Fixer (`php-cs-fixer fix --dry-run`).
 - GitHub Actions run a PHP syntax check, the style check and a Docker smoke test on every push.
 
+## Redesign (December 2026)
+
+The public site got a new look: a light cream layout with olive and tomato accents,
+serif headings (Playfair Display) and Lato for text, in place of the old dark wood theme.
+
+- New header with inline navigation, a cart button that shows the item count, and a mobile menu.
+- Split hero slider with "Order online" and "Book a table" actions.
+- Menu as a grid of dish cards with an "Add to order" button that opens the existing order modal.
+- Calmer about, chef, reviews (two cards per view on desktop), booking and gallery sections.
+- The booking and newsletter forms have no back end, so they now validate in the browser
+  and say that nothing is sent, instead of reloading the page.
+- Cart, sign-in, registration and the order modal use the same palette.
+- Fixed a console error when no cart cookie exists yet.
+
 ## What was improved (December 2026)
 
 The project was first written in 2023 as a learning project. In December 2026 it was reviewed and hardened:

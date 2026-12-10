@@ -11,7 +11,7 @@ $additions = dbSelect(Tables::Products, columns: 'id, name, quantity, price', co
                 <input type="hidden" name="type" value="add_to_cart">
                 <input type="hidden" name="product_id" id="productIdField">
                 <div class="modal-header">
-                    <h1 class="modal-title fs-5" id="exampleModalLabel">Modal title</h1>
+                    <h1 class="modal-title fs-5" id="exampleModalLabel">Add to order</h1>
                     <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close"></button>
                 </div>
                 <div class="modal-body">
@@ -33,7 +33,7 @@ $additions = dbSelect(Tables::Products, columns: 'id, name, quantity, price', co
                             <div class="col-6 col-md-2 d-flex align-items-center js-product-total"></div>
                         </div>
                         <div class="row pt-3 flex-column flex-md-row">
-                            <h4>Additional products :</h4>
+                            <h4>Extras</h4>
                             <?php foreach ($additions as $product) : ?>
                                 <div class="additional-item col-md-4">
                                     <div class="form-check form-switch">
@@ -66,7 +66,7 @@ $additions = dbSelect(Tables::Products, columns: 'id, name, quantity, price', co
                     </div>
                 </div>
                 <div class="modal-footer d-flex flex-column align-items-end">
-                    <h4 class="mb-2"> Total :  <span class="final-price">0</span>$</h4>
+                    <h4 class="mb-2">Total: <span class="final-price">0</span>$</h4>
                     <button type="submit" class="btn btn-primary" data-bs-dismiss="modal">Buy</button>
                 </div>
             </form>

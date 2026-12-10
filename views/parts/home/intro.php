@@ -1,47 +1,37 @@
-<section id="banner" class="intro vh-100 vw-100">
-    <div class="swiper-container js-intro-slider h-100 w-100">
-        <!--            https://codepen.io/simranthapa/pen/eYmjYYw-->
-        <div class="swiper-wrapper">
-            <?php foreach ($banner['banner_slider'] as $row) : ?>
-                <div class="swiper-slide d-flex-column justify-content-center h-100">
-                    <div class="container intro__slide__content d-flex-column-center text-center">
-                        <?php if (!empty($row['subtitle'])): ?>
-                            <h3 class="intro__slide__subtitle fst-italic text-white"><?= e($row['subtitle']) ?></h3>
+<section id="home" class="hero">
+    <div class="container">
+        <div class="swiper-container js-intro-slider hero__slider">
+            <div class="swiper-wrapper">
+                <?php foreach ($banner['banner_slider'] as $row) : ?>
+                    <div class="swiper-slide hero__slide">
+                        <div class="hero__text">
+                            <?php if (!empty($row['subtitle'])): ?>
+                                <p class="eyebrow"><?= e($row['subtitle']) ?></p>
+                            <?php endif; ?>
+                            <?php if (!empty($row['title'])): ?>
+                                <h1 class="hero__title"><?= e($row['title']) ?></h1>
+                            <?php endif; ?>
+                            <?php if (!empty($row['description'])): ?>
+                                <p class="hero__lead"><?= e($row['description']) ?></p>
+                            <?php endif; ?>
+                            <div class="hero__actions">
+                                <a href="#catalog" class="btn btn--primary">Order online</a>
+                                <a href="#contact-us" class="btn btn--outline">Book a table</a>
+                            </div>
+                        </div>
+                        <?php if (!empty($row['image']['source'])): ?>
+                            <div class="hero__media">
+                                <picture>
+                                    <?php showImageSrc($row['image']['image_type'], $row['image']['source']); ?>
+                                    <img src="<?= e(IMAGES_URI . $row['image']['source']['mobile']) ?>"
+                                         alt="<?= e($row['image']['alt']) ?>">
+                                </picture>
+                            </div>
                         <?php endif; ?>
-                        <?php if (!empty($row['title']) && $row['description']): ?>
-                            <h2 class="h1 intro__slide__title text-white"><?= e($row['title']) ?></h2>
-                            <p class="text-white w-75 intro__slide__text mb-5">
-                                <?= e($row['description']) ?>
-                            </p>
-                        <?php endif; ?>
-                        <!--   // Тут я не зрозумів чому саме ми створюємо banner-action , усе одно ми її виводимо тілки у цьому блоці за допомогою foreach-->
-                        <?php if (!empty($row['button'])): ?>
-                            <a href="<?= e($row['button']['url']) ?>" class="btn"><?= e($row['button']['name']) ?></a>
-                        <?php endif; ?>
-                        <!--                    //-->
                     </div>
-                    <?php if (!empty($row['image'] && $row['image']['source'])): ?>
-                        <picture class="intro__slide__image">
-                            <?php showImageSrc($row['image']['image_type'], $row['image']['source']); ?>
-                            <img src="<?= e(IMAGES_URI . $row['image']['source']['mobile']) ?>"
-                                 alt="<?= e($row['image']['alt']) ?>">
-                        </picture>
-                    <?php endif; ?>
-                </div>
-            <?php endforeach; ?>
+                <?php endforeach; ?>
+            </div>
+            <div class="swiper-pagination hero__pagination"></div>
         </div>
-        <!-- Add Pagination -->
-        <div class="swiper-pagination"></div>
     </div>
-    <div class="decor-bottom">
-        <picture>
-            <source media="(min-width:1921px)" srcset="<?= IMAGES_URI; ?>intro-decor-2560.png" type="image/png">
-            <source media="(min-width:1441px)" srcset="<?= IMAGES_URI; ?>intro-decor-1920.png" type="image/png">
-            <source media="(min-width:840px)" srcset="<?= IMAGES_URI; ?>intro-decor-1440.png" type="image/png">
-            <source media="(min-width:480px)" srcset="<?= IMAGES_URI; ?>intro-decor-1024.png" type="image/png">
-            <source media="(min-width:300px)" srcset="<?= IMAGES_URI; ?>intro-decor-mob.png" type="image/png">
-            <img src="<?= IMAGES_URI; ?>intro-decor-mob.png" alt="Decor">
-        </picture>
-    </div>
-
 </section>

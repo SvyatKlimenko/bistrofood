@@ -18,7 +18,11 @@ class Carousel {
                 prevEl: `${this.container} .swiper-button-prev`,
             },
             grabCursor: true,
-            parallax: true,
+            slidesPerView: 1,
+            spaceBetween: 24,
+            breakpoints: {
+                768: { slidesPerView: 2 },
+            },
             speed: 600,
         });
     }
