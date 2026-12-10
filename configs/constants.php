@@ -1,4 +1,5 @@
 <?php
+
 // Database settings come from the environment (see .env.example).
 define('DB_HOST', getenv('DB_HOST') ?: 'localhost');
 define('DATABASE', getenv('DB_NAME') ?: 'bistro_food');
@@ -48,11 +49,11 @@ const UPLOADS_URI = IMAGES_URI . 'uploads/';
 const MAX_UPLOAD_BYTES = 2 * 1024 * 1024;
 
 const IMAGE_BREAKPOINTS = [
-    "mobile" => "300px",
-    "tablet" => "480px",
-    "laptop" => "840px",
-    "desktop" => "1441px",
-    "widescreen" => "1921px",
+    'mobile' => '300px',
+    'tablet' => '480px',
+    'laptop' => '840px',
+    'desktop' => '1441px',
+    'widescreen' => '1921px',
 ];
 
 const ADMIN_PRODUCTS_PER_PAGE = 2;

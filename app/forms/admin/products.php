@@ -1,4 +1,5 @@
 <?php
+
 function createProduct(array $fields): void
 {
     createProductValidation($fields, 'create_product', '/admin/products/create');
@@ -70,7 +71,7 @@ function validateOnNegativeValues(float $price, int $quantity, string $sessionKe
 
     foreach (compact('price', 'quantity') as $key => $value) {
         if ($value <= 0) {
-            $_SESSION[$sessionKey]['errors'][$key] = "Value should be more than 0";
+            $_SESSION[$sessionKey]['errors'][$key] = 'Value should be more than 0';
             $result = true;
         }
     }
@@ -80,9 +81,9 @@ function validateOnNegativeValues(float $price, int $quantity, string $sessionKe
 
 function showMainProductsTable()
 {
-//    $products = getProducts(page: $_GET['page'] ?? null);
-//    $count = getProducts(isCount: true)['count'];
-//    includeTable($products, $count);
+    //    $products = getProducts(page: $_GET['page'] ?? null);
+    //    $count = getProducts(isCount: true)['count'];
+    //    includeTable($products, $count);
     includeTable(getProducts());
 }
 
@@ -94,7 +95,7 @@ function showAdditionalProductsTable()
 function includeTable(array $products = [], int $count = 0)
 {
     if (empty($products)) {
-        echo "<h5>There are not products in this category</h5>";
+        echo '<h5>There are not products in this category</h5>';
     } else {
         include ADMIN_PAGE_DIR . '/products/parts/table.php';
     }
@@ -103,7 +104,7 @@ function includeTable(array $products = [], int $count = 0)
 function getProducts(bool $isMain = true, ?int $page = null, bool $isCount = false)
 {
     $offset = null;
-    $condition = "is_main = " . ((int)$isMain);
+    $condition = 'is_main = ' . ((int)$isMain);
 
     if ($page) {
         $start = $page === 1 ? 0 : ($page * ADMIN_PRODUCTS_PER_PAGE - 1);
@@ -118,11 +119,11 @@ function getProducts(bool $isMain = true, ?int $page = null, bool $isCount = fal
 
 function removeProduct(int $id)
 {
-    $query = "DELETE FROM " . Tables::Products->value . " WHERE id = :id";
+    $query = 'DELETE FROM ' . Tables::Products->value . ' WHERE id = :id';
     $query = DB::connect()->prepare($query);
     $query->bindParam('id', $id, PDO::PARAM_INT);
     $query->execute();
-    notify("Product was removed!");
+    notify('Product was removed!');
     redirect('/admin/products');
 }
 

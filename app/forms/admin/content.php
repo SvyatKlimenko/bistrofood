@@ -19,11 +19,10 @@ function editContent()
 function uploadContentImage(string $tmp_name, string $path, int $id)
 {
     if (!move_uploaded_file($tmp_name, $path)) {
-        notify("We can not Upload this file", "danger");
+        notify('We can not Upload this file', 'danger');
         redirect("/admin/content/edit/{$id}");
     }
 }
-
 
 function runContentQuery(PDOStatement $query, int $id)
 {

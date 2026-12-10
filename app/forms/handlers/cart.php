@@ -1,4 +1,5 @@
 <?php
+
 function addToCart(array $productData): void
 {
     $productData['additions'] = !empty($productData['additions']) ? array_values($productData['additions']) : null;
@@ -20,13 +21,13 @@ function addOrCombineProduct(array $cartItems, array $addedProduct): array
 {
     $sameItem = array_filter(
         $cartItems,
-        fn($item) => $item['product_id'] === $addedProduct['product_id'] && empty($item['additions'])
+        fn ($item) => $item['product_id'] === $addedProduct['product_id'] && empty($item['additions'])
     );
 
     if (!empty($addedProduct['additions']) || empty($sameItem)) {
         $cartItems[] = $addedProduct;
     } else {
-        array_walk($cartItems, function(&$item, $key, $product) {
+        array_walk($cartItems, function (&$item, $key, $product) {
             if ($item['product_id'] === $product['product_id'] && empty($item['additions'])) {
                 $item['quantity'] += $product['quantity'];
             }
@@ -45,14 +46,14 @@ function checkProductAvailability(array $cartItems, array $addedProduct): array
     }
     $quantity = array_reduce(
         $cartItems,
-        fn($sum, $item) => $item['product_id'] === $addedProduct['product_id'] ? $sum + $item['quantity'] : 0,
+        fn ($sum, $item) => $item['product_id'] === $addedProduct['product_id'] ? $sum + $item['quantity'] : 0,
         0
     );
     $sum = $quantity + $addedProduct['quantity'];
     $addedProduct['quantity'] = $dbProduct['quantity'] < $sum ? ($dbProduct['quantity'] - $quantity) : $addedProduct['quantity'];
 
     if ($addedProduct['quantity'] < 1) {
-        notify("The sum of '{$dbProduct['name']}' in the cart more than in stock" , 'danger');
+        notify("The sum of '{$dbProduct['name']}' in the cart more than in stock", 'danger');
         redirect();
     }
 
@@ -102,7 +103,7 @@ function prepareCartItems(array $cart, array $dbProducts): array
         $item = array_merge($item, [
             'name' => $product['name'],
             'price' => $product['price'],
-            'total' => $product['price'] * $item['quantity']
+            'total' => $product['price'] * $item['quantity'],
         ]);
         if (!empty($item['additions'])) {
             $item['additions'] = buildAdditionItem(
@@ -136,7 +137,7 @@ function buildAdditionItem(array $additions, array $additionsQty, array $dbProdu
 
 function getProductDataFromDbArray(array $dbProducts, int $productId): array|null
 {
-    $result = array_filter($dbProducts, fn($dbItem) => $dbItem['id'] === $productId);
+    $result = array_filter($dbProducts, fn ($dbItem) => $dbItem['id'] === $productId);
 
     return array_shift($result);
 }
@@ -161,8 +162,8 @@ function readCardFromCookie(): array
         return [];
     }
 
-    $isQty = fn($value) => is_int($value) && $value >= 1 && $value <= 99;
-    $isId = fn($value) => is_int($value) && $value > 0;
+    $isQty = fn ($value) => is_int($value) && $value >= 1 && $value <= 99;
+    $isId = fn ($value) => is_int($value) && $value > 0;
     $items = [];
 
     foreach ($raw as $item) {
@@ -205,7 +206,7 @@ function removeCartItem(array $fields)
         if (!empty($cart[$parent_key]['additions'])) {
             $cart[$parent_key]['additions'] = array_values($cart[$parent_key]['additions']);
             $cart[$parent_key]['additions_qty'] = array_values($cart[$parent_key]['additions_qty']);
-        }else{
+        } else {
             $item = $cart[$parent_key];
             unset($cart[$parent_key]);
             $cart = addOrCombineProduct(

@@ -1,4 +1,5 @@
 <?php
+
 $debug = getenv('APP_DEBUG') === '1';
 ini_set('display_errors', $debug ? '1' : '0');
 ini_set('display_startup_errors', $debug ? '1' : '0');
@@ -17,7 +18,6 @@ if (!session_id()) {
 
 require_once ROOT_DIR . '/configs/constants.php';
 require_once APP_DIR . '/helpers.php';
-
 
 try {
     require_once ROOT_DIR . '/configs/DB.php';

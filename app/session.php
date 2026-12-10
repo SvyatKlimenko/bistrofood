@@ -1,4 +1,5 @@
 <?php
+
 function formSessionData(string $key)
 {
     $fields = $_SESSION[$key]['fields'] ?? [];
@@ -8,7 +9,8 @@ function formSessionData(string $key)
     return compact('fields', 'errors');
 }
 
-function userId():int {
+function userId(): int
+{
     return (int) $_SESSION['user']['id'];
 }
 
@@ -41,7 +43,7 @@ function isAuth(): bool
     return !empty($_SESSION['user']);
 }
 
-function notify(string $text, string $class = "success"): void
+function notify(string $text, string $class = 'success'): void
 {
     $_SESSION['notify'] = compact('text', 'class');
 }

@@ -6,20 +6,20 @@ function updateNavigationBlock(int $id, array $fields)
     $dbContent = json_decode($block['content'], true);
     $links = array_values(array_filter(
         is_array($fields['links'] ?? null) ? $fields['links'] : [],
-        fn($link) => is_array($link)
+        fn ($link) => is_array($link)
     ));
     $content = json_encode([
         'logo' => uploadSiteLogo($dbContent['logo'], $id),
         'links' => $links,
     ]);
 
-    $query = "UPDATE " . Tables::Content->value . " SET content = :content WHERE id = :id ";
+    $query = 'UPDATE ' . Tables::Content->value . ' SET content = :content WHERE id = :id ';
     $query = DB::connect()->prepare($query);
 
     $query->bindParam('content', $content);
     $query->bindParam('id', $id, PDO::PARAM_INT);
 
-    runContentQuery($query,$id);
+    runContentQuery($query, $id);
 
 }
 

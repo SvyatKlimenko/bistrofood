@@ -69,7 +69,7 @@ switch (getUrl()) {
         $order = dbFind(Tables::Orders, $id);
         conditionRedirect(!$order, '/account/orders');
         if ((int) $order['user_id'] !== userId()) {
-            notify("You are not allowed to see this page", "danger");
+            notify('You are not allowed to see this page', 'danger');
             redirect('/account/orders');
         }
 

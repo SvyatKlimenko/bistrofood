@@ -5,20 +5,20 @@ function createUserParams(): array
     $options = [
         'name' => [
             'flags' => FILTER_CALLBACK,
-            'filter' => 'is_string'
+            'filter' => 'is_string',
         ],
         'surname' => [
             'flags' => FILTER_CALLBACK,
-            'filter' => 'is_string'
+            'filter' => 'is_string',
         ],
         'email' => FILTER_VALIDATE_EMAIL,
         'password' => [
             'flags' => FILTER_CALLBACK,
-            'filter' => 'is_string'
+            'filter' => 'is_string',
         ],
         'password_confirmation' => [
             'flags' => FILTER_CALLBACK,
-            'filter' => 'is_string'
+            'filter' => 'is_string',
         ],
     ];
 
@@ -31,7 +31,7 @@ function loginUserParams(): array
         'email' => FILTER_VALIDATE_EMAIL,
         'password' => [
             'flags' => FILTER_CALLBACK,
-            'filter' => 'is_string'
+            'filter' => 'is_string',
         ],
     ];
 
@@ -45,11 +45,11 @@ function addToCartParams(): array
         'quantity' => FILTER_VALIDATE_INT,
         'additions' => [
             'flags' => FILTER_REQUIRE_ARRAY,
-            'filter' => FILTER_VALIDATE_INT
+            'filter' => FILTER_VALIDATE_INT,
         ],
         'additions_qty' => [
             'flags' => FILTER_REQUIRE_ARRAY,
-            'filter' => FILTER_VALIDATE_INT
+            'filter' => FILTER_VALIDATE_INT,
         ],
     ];
 

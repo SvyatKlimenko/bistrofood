@@ -1,4 +1,5 @@
 <?php
+
 function authUserHandler(array $fields): void
 {
     authUserValidation($fields);
