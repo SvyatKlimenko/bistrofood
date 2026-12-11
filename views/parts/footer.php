@@ -8,18 +8,19 @@ $newsletter = $mainFields['footer']['newsletter'] ?? [];
     <footer class="site-footer">
         <div class="container">
             <?php if (!empty($newsletter)) : ?>
-                <section class="newsletter" aria-labelledby="newsletterTitle">
+                <section class="newsletter" id="newsletter" aria-labelledby="newsletterTitle">
                     <div>
                         <h2 class="newsletter__title" id="newsletterTitle"><?= e($newsletter['title']) ?></h2>
                         <p class="newsletter__text"><?= e($newsletter['subtitle']) ?></p>
                     </div>
-                    <form class="newsletter__form js-demo-form" novalidate>
+                    <form class="newsletter__form" action="<?= url('/') ?>" method="POST">
+                        <?= csrfField() ?>
+                        <input type="hidden" name="type" value="subscribe">
                         <label class="visually-hidden" for="email-field">Email</label>
-                        <input type="email" id="email-field" required
+                        <input type="email" id="email-field" name="email" required autocomplete="email"
                                placeholder="<?= e($newsletter['field_placeholder']) ?>"
                                class="form-control">
                         <button type="submit" class="btn btn--accent"><?= e($newsletter['button_text']) ?></button>
-                        <p class="form-note js-demo-note" role="status" hidden>Demo only: nothing is sent.</p>
                     </form>
                 </section>
             <?php endif; ?>
@@ -50,16 +51,13 @@ $newsletter = $mainFields['footer']['newsletter'] ?? [];
                         </dl>
                     </div>
                 <?php endif;
-                if (!empty($socials['social_links'])) : ?>
+                if (!empty($socials['links'])) : ?>
                     <div>
                         <h3 class="site-footer__heading"><?= e($socials['title']) ?></h3>
-                        <ul class="socials">
-                            <?php foreach ($socials['social_links'] as $link) :
-                                $label = ucfirst(strtok(basename($link['icon']), '-')); ?>
+                        <ul class="footer-links">
+                            <?php foreach ($socials['links'] as $link) : ?>
                                 <li>
-                                    <a href="<?= e($link['url']) ?>" class="socials__link" aria-label="<?= e($label) ?>" rel="noopener" target="_blank">
-                                        <?= svgIcon($link['icon']) ?>
-                                    </a>
+                                    <a href="<?= e($link['url']) ?>" rel="noopener" target="_blank"><?= e($link['label']) ?></a>
                                 </li>
                             <?php endforeach; ?>
                         </ul>

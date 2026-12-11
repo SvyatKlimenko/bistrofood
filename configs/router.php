@@ -36,12 +36,11 @@ switch (getUrl()) {
         conditionRedirect(!$block, '/admin/content');
         $file = ADMIN_PAGE_DIR . '/content/blocks/' . basename($block['name']) . '.php';
 
-        if (!file_exists($file)) {
-            notify("There is no editor for the block '{$block['name']}' yet.", 'warning');
-            redirect('/admin/content');
-        }
-
-        require $file;
+        require file_exists($file) ? $file : ADMIN_PAGE_DIR . '/content/blocks/_texts.php';
+        break;
+    case 'admin/reservations':
+        conditionRedirect(!isAdmin());
+        require ADMIN_PAGE_DIR . '/reservations.php';
         break;
     case 'admin/products':
         conditionRedirect(!isAdmin());

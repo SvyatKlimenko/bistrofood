@@ -7,11 +7,10 @@ A restaurant website with an online menu, cart, customer accounts and an admin p
 - Menu and products loaded from MySQL/MariaDB, with optional add-ons (sauces, sides) per dish
 - Cart stored in a cookie, validated on the server; checkout creates an order and charges the account balance
 - Registration and sign-in with bcrypt password hashes; new accounts get $500 of demo credit to try checkout
-- Customer area with order history
-- Admin panel: orders dashboard, products (create, edit, delete, image upload) and the navigation editor (other content blocks are seeded from `seed/database.sql`)
+- Table booking and newsletter sign-up are stored in the database; staff see and confirm bookings in the dashboard (no emails are sent in the demo)
+- Customer area with balance and order history, each order as a receipt
+- Staff dashboard: key numbers, latest orders with their items, upcoming bookings, the menu (create, edit, delete with confirmation, photo upload with preview), a header-menu editor and an editor for every text on the home page
 - Runs locally or on a server with one Docker Compose command, also from a sub-folder behind a reverse proxy
-
-The table booking and newsletter forms on the home page are front-end only: they are not connected to a back end.
 
 ## Tech stack
 
@@ -62,6 +61,14 @@ npm run build    # production build into assets/ (commit the result; CI checks i
 
 - PHP logic follows PSR-12, checked with PHP-CS-Fixer (`php-cs-fixer fix --dry-run`).
 - GitHub Actions run on pushes and pull requests: PHP syntax check, style check, a Docker smoke test (pages, headers) and a check that the compiled assets match the sources.
+
+## Finishing pass (December 2026)
+
+- **Staff dashboard and customer account** rebuilt in the site's style: one shared shell with a sticky top bar, key-number cards, readable tables that turn into cards on phones, status badges and toast notifications. The old “Bistro Cafe” logo and the Bootstrap admin look are gone.
+- **Bookings and newsletter work end to end**: validated on the server (date within six months, opening hours, 1–20 guests), saved in new `reservations` and `subscribers` tables and listed in `/admin/reservations`, where staff confirm or cancel a booking. Tables come from `seed/migrations/`, which `scripts/setup.sh` applies on every run.
+- **Site texts editor**: every content block now has an editor. Text values get a field each; image paths and other technical values stay untouched, so the block keeps its structure.
+- Delete actions ask for confirmation (CSP-safe, no inline handlers). The photo field shows a preview and can be cleared.
+- Footer links to the source code and the portfolio instead of placeholder social icons; seed comments translated to English; phone and link patterns fixed for current browsers (`v`-flag regex).
 
 ## Redesign (December 2026)
 

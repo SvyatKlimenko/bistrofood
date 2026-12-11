@@ -1,36 +1,34 @@
+// Show the chosen photo before the dish is saved, with a way to clear it.
 const createProductImagePreview = () => {
-    const input = document.getElementById("formFile")
-    const output = document.querySelector("output")
-    let imagesArray = []
+    const input = document.getElementById('formFile');
+    const output = document.querySelector('.js-image-preview');
+    if (!input || !output) return;
 
-    function displayImages() {
-        let images = ""
-        imagesArray.forEach((image, index) => {
-            images += `<div class="image d-flex align-items-center ">
-                <img src="${URL.createObjectURL(image)}" alt="image" class="img-thumbnail">
-                <button type="button" class="btn btn-danger ms-3 btn-delete" data-index="${index}" > Delete image </button>
-              </div>`
-        })
-        output.innerHTML = images
-        if (document.querySelector('.btn-delete')) {
-            document.querySelector('.btn-delete').addEventListener('click', function (ev) {
-                deleteImage(ev.target.dataset.index);
-            })
-        }
-    }
+    let objectUrl = null;
+    const render = () => {
+        if (objectUrl) URL.revokeObjectURL(objectUrl);
+        objectUrl = null;
+        output.replaceChildren();
+        const file = input.files[0];
+        if (!file) return;
 
-    function deleteImage(index) {
-        imagesArray.splice(index, 1)
-        displayImages()
-    }
-    if (input) {
-        input.addEventListener("change", function () {
-            const file = input.files
-            if (file.length > 0) {
-                imagesArray.push(file[0])
-                displayImages()
-            }
-        })
-    }
-}
+        objectUrl = URL.createObjectURL(file);
+        const img = document.createElement('img');
+        img.src = objectUrl;
+        img.alt = 'Preview of the new photo';
+        const clear = document.createElement('button');
+        clear.type = 'button';
+        clear.className = 'chip-button';
+        clear.textContent = 'Remove';
+        clear.addEventListener('click', () => {
+            input.value = '';
+            render();
+            input.focus();
+        });
+        output.append(img, clear);
+    };
+
+    input.addEventListener('change', render);
+};
+
 export default createProductImagePreview;

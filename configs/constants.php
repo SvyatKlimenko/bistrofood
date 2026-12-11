@@ -16,6 +16,8 @@ enum Tables: string
     case Products = 'products';
     case Orders = 'orders';
     case OrderProducts = 'order_products';
+    case Reservations = 'reservations';
+    case Subscribers = 'subscribers';
 
 }
 

@@ -105,9 +105,6 @@ function validateOnNegativeValues(float $price, int $quantity, string $sessionKe
 
 function showMainProductsTable()
 {
-    //    $products = getProducts(page: $_GET['page'] ?? null);
-    //    $count = getProducts(isCount: true)['count'];
-    //    includeTable($products, $count);
     includeTable(getProducts());
 }
 
@@ -116,10 +113,10 @@ function showAdditionalProductsTable()
     includeTable(getProducts(false));
 }
 
-function includeTable(array $products = [], int $count = 0)
+function includeTable(array $products = [])
 {
     if (empty($products)) {
-        echo '<h5>There are not products in this category</h5>';
+        echo '<p class="panel-empty">Nothing here yet.</p>';
     } else {
         include ADMIN_PAGE_DIR . '/products/parts/table.php';
     }

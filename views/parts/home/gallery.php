@@ -7,7 +7,9 @@
                     <h2 class="section-title"><?= e($booking['title'] ?? 'Book a table') ?></h2>
                     <p class="section-lead"><?= e($booking['description'] ?? '') ?></p>
                 </div>
-                <form id="bookingForm" class="booking__form js-demo-form" novalidate>
+                <form id="bookingForm" class="booking__form" action="<?= url('/') ?>" method="POST">
+                    <?= csrfField() ?>
+                    <input type="hidden" name="type" value="create_reservation">
                     <div class="field">
                         <label for="inputName">Name</label>
                         <input type="text" class="form-control" id="inputName" name="name" placeholder="Your name" autocomplete="name" required>
@@ -18,11 +20,12 @@
                     </div>
                     <div class="field">
                         <label for="inputPhone">Phone</label>
-                        <input type="tel" class="form-control" id="inputPhone" name="phone" placeholder="+1 555 0142" pattern="[0-9 +()\-]{7,20}" autocomplete="tel" required>
+                        <input type="tel" class="form-control" id="inputPhone" name="phone" placeholder="+1 555 0142" pattern="[0-9 +\(\)\-]{7,20}" autocomplete="tel" required>
                     </div>
                     <div class="field">
                         <label for="inputDate"><?= e($booking['fields']['date'] ?? 'Date') ?></label>
-                        <input type="date" class="form-control" id="inputDate" name="date" required>
+                        <input type="date" class="form-control" id="inputDate" name="date" required
+                               min="<?= date('Y-m-d') ?>" max="<?= date('Y-m-d', strtotime('+6 months')) ?>">
                     </div>
                     <div class="field">
                         <label for="inputStartTimeHour"><?= e($booking['fields']['time'] ?? 'Time') ?></label>
@@ -47,7 +50,7 @@
                     </div>
                     <div class="booking__submit">
                         <button class="btn btn--primary" type="submit"><?= e($booking['button'] ?? 'Book a table') ?></button>
-                        <p class="form-note js-demo-note" role="status" hidden>Demo only: the request is checked but not sent anywhere.</p>
+                        <p class="form-note">Requests appear in the staff dashboard. Demo site: no email is sent.</p>
                     </div>
                 </form>
             </div>

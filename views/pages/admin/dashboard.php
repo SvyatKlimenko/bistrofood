@@ -1,76 +1,116 @@
-<?php require_once ADMIN_PARTS_DIR . '/header.php';
-$order = dbSelect(Tables::Orders, order: 'id DESC');
+<?php
+$panelTitle = 'Overview';
+require_once ADMIN_PARTS_DIR . '/header.php';
+$stats = adminStats();
+$orders = latestOrders(8);
+$upcoming = reservationsList(true, 5);
 ?>
-    <section class="d-flex-column " style="padding: 10rem 0">
-        <div class="container">
-            <div class="row ">
-                <div class="offset-md-2 col-md-8">
-                    <h1 class="pb-2">Welcome to Admin Panel</h1>
-                    <h3 class="pb-2">Latest orders</h3>
-                    <div class="d-flex ">
-                        <p class="col-2">#</p>
-                        <p class="col-2">Order ID</p>
-                        <p class="col-2">User</p>
-                        <p class="col-2">Total</p>
-                        <p class="col-2">Created Date</p>
-                        <p class="col-2">More Info</p>
-                    </div>
-                    <?php foreach ($order as $number => $item):
-                        $user = getUserById($item['user_id']);
-                        $order_product = dbSelect(Tables::OrderProducts, columns: 'product_id, quantity, single_price, additions', condition: 'order_id = :order_id', order: 'single_price', params: ['order_id' => $item['id']]);
-                        ?>
-                        <hr>
-                        <div class="d-flex ">
-                            <div class="col-2"><?= $number + 1 ?></div>
-                            <div class="col-2"><?= e($item['id']) ?></div>
-                            <div class="col-2"><?= e($user['name'] ?? 'Deleted user') ?></div>
-                            <div class="col-2">$<?= e(number_format((float) $item['total'], 2)) ?></div>
-                            <div class="col-2"><?= e($item['created_at']) ?></div>
-                            <div class="col-2"><a class="btn btn-primary" data-bs-toggle="collapse" href="#order-<?= (int) $item['id'] ?>"
-                                                  role="button" aria-expanded="false" aria-controls="order-<?= (int) $item['id'] ?>">
-                                    Details
-                                </a></div>
-                        </div>
-                        <div class="collapse" id="order-<?= (int) $item['id'] ?>">
-                            <?php foreach ($order_product as $product_order) :
-                                $product = getProductById($product_order['product_id']);
-                            $additions = json_decode($product_order['additions']);
-                            ?>
-                                <div class="card card-body d-flex flex-wrap flex-row">
-                                    <table class="table table-striped">
-                                        <thead>
-                                        <tr>
-                                            <th>Name:</th>
-                                            <th>ID:</th>
-                                            <th>Quantity:</th>
-                                            <th>Single Price:</th>
-                                        </tr>
-                                        </thead>
-                                        <tbody>
-                                        <tr>
-                                            <td>Main Product: <?= e($product['name']) ?></td>
-                                            <td><?= e($product_order['product_id']) ?></td>
-                                            <td><?= e($product_order['quantity']) ?></td>
-                                            <td><?= e($product_order['single_price']) ?></td>
-                                        </tr>
-                                        <?php foreach ($additions as $addition) :?>
-                                            <tr>
-                                                <td>Additional: <?= e($addition->name) ?></td>
-                                                <td><?= e($addition->product_id) ?></td>
-                                                <td><?= e($addition->quantity) ?></td>
-                                                <td><?= e($addition->price) ?></td>
-                                            </tr>
-                                        <?php endforeach; ?>
-                                        </tbody>
-                                    </table>
-                                </div>
-                            <?php endforeach; ?>
-                        </div>
-
-                    <?php endforeach; ?>
-                </div>
-            </div>
+    <div class="panel-head">
+        <div>
+            <p class="eyebrow">Staff</p>
+            <h1 class="panel-title">Good to see you, <?= e(getUserById(userId())['name'] ?? 'chef') ?></h1>
         </div>
-    </section>
+        <a class="btn btn--primary" href="<?= BASE_PATH ?>/admin/products/create">Add a dish</a>
+    </div>
 
-<?php require_once ADMIN_PARTS_DIR . '/footer.php'; ?>
+    <ul class="stats" aria-label="Key numbers">
+        <li class="stat">
+            <span class="stat__label">Orders</span>
+            <strong class="stat__value"><?= $stats['orders'] ?></strong>
+        </li>
+        <li class="stat">
+            <span class="stat__label">Revenue</span>
+            <strong class="stat__value">$<?= e(number_format($stats['revenue'], 2)) ?></strong>
+        </li>
+        <li class="stat">
+            <span class="stat__label">Upcoming bookings</span>
+            <strong class="stat__value"><?= $stats['upcoming'] ?></strong>
+        </li>
+        <li class="stat">
+            <span class="stat__label">Newsletter</span>
+            <strong class="stat__value"><?= $stats['subscribers'] ?></strong>
+        </li>
+    </ul>
+
+    <div class="panel-grid">
+        <section class="panel-card" aria-labelledby="orders-title">
+            <div class="panel-card__head">
+                <h2 class="panel-card__title" id="orders-title">Latest orders</h2>
+            </div>
+            <?php if (!$orders) : ?>
+                <p class="panel-empty">No orders yet.</p>
+            <?php else : ?>
+                <div class="table-wrap">
+                    <table class="panel-table">
+                        <thead>
+                        <tr>
+                            <th scope="col">Order</th>
+                            <th scope="col">Customer</th>
+                            <th scope="col" class="hide-sm">Placed</th>
+                            <th scope="col" class="num">Total</th>
+                            <th scope="col"><span class="visually-hidden">Details</span></th>
+                        </tr>
+                        </thead>
+                        <tbody>
+                        <?php foreach ($orders as $item) :
+                            $id = (int) $item['id'];
+                            $lines = productsByOrder($id); ?>
+                            <tr>
+                                <td>#<?= $id ?></td>
+                                <td><?= e(trim(($item['name'] ?? '') . ' ' . ($item['surname'] ?? '')) ?: 'Deleted user') ?></td>
+                                <td class="hide-sm"><?= e(date('j M Y, H:i', strtotime($item['created_at']))) ?></td>
+                                <td class="num">$<?= e(number_format((float) $item['total'], 2)) ?></td>
+                                <td class="num">
+                                    <button class="link-button" type="button" data-bs-toggle="collapse"
+                                            data-bs-target="#order-<?= $id ?>" aria-expanded="false" aria-controls="order-<?= $id ?>">
+                                        Items
+                                    </button>
+                                </td>
+                            </tr>
+                            <tr class="collapse panel-table__detail" id="order-<?= $id ?>">
+                                <td colspan="5">
+                                    <ul class="order-lines">
+                                        <?php foreach ($lines as $line) : ?>
+                                            <li>
+                                                <span><?= (int) $line['quantity'] ?> × <?= e($line['name'] ?? 'Removed dish') ?></span>
+                                                <span>$<?= e(number_format((float) $line['single_price'] * (int) $line['quantity'], 2)) ?></span>
+                                            </li>
+                                            <?php foreach (json_decode((string) $line['additions'], true) ?: [] as $addition) : ?>
+                                                <li class="order-lines__extra">
+                                                    <span>+ <?= (int) $addition['quantity'] ?> × <?= e($addition['name']) ?></span>
+                                                    <span>$<?= e(number_format((float) $addition['total'], 2)) ?></span>
+                                                </li>
+                                            <?php endforeach;
+                                        endforeach; ?>
+                                    </ul>
+                                </td>
+                            </tr>
+                        <?php endforeach; ?>
+                        </tbody>
+                    </table>
+                </div>
+            <?php endif; ?>
+        </section>
+
+        <section class="panel-card" aria-labelledby="bookings-title">
+            <div class="panel-card__head">
+                <h2 class="panel-card__title" id="bookings-title">Next bookings</h2>
+                <a href="<?= BASE_PATH ?>/admin/reservations">All</a>
+            </div>
+            <?php if (!$upcoming) : ?>
+                <p class="panel-empty">No upcoming bookings. Requests from the “Book a table” form appear here.</p>
+            <?php else : ?>
+                <ul class="booking-list">
+                    <?php foreach ($upcoming as $r) : ?>
+                        <li>
+                            <span class="booking-list__when"><?= e(date('D j M', strtotime($r['reserved_for']))) ?>
+                                <strong><?= e(date('H:i', strtotime($r['reserved_for']))) ?></strong></span>
+                            <span><?= e($r['name']) ?> · <?= (int) $r['guests'] ?> guests</span>
+                            <span class="badge-status badge-status--<?= e($r['status']) ?>"><?= e(ucfirst($r['status'])) ?></span>
+                        </li>
+                    <?php endforeach; ?>
+                </ul>
+            <?php endif; ?>
+        </section>
+    </div>
+<?php require_once ADMIN_PARTS_DIR . '/footer.php';

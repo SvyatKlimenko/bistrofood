@@ -1,16 +1,20 @@
 <?php
+$panelTitle = 'Menu';
 require_once ADMIN_PARTS_DIR . '/header.php'; ?>
-    <section class="d-flex-column " style="padding: 10rem 0">
-        <div class="container">
-            <div class="row ">
-                <div class="offset-md-2 col-md-8">
-                    <h3>Main products</h3>
-                    <?php showMainProductsTable(); ?>
-<!--                    <hr class="mt-3 mb-3">-->
-                    <h3>Additional Products</h3>
-                    <?php showAdditionalProductsTable(); ?>
-                </div>
-            </div>
+    <div class="panel-head">
+        <div>
+            <p class="eyebrow">Kitchen</p>
+            <h1 class="panel-title">Menu</h1>
+            <p class="panel-lead">Dishes on the home page and the extras guests can add to them.</p>
         </div>
+        <a class="btn btn--primary" href="<?= BASE_PATH ?>/admin/products/create">Add a dish</a>
+    </div>
+    <section class="panel-card" aria-labelledby="mains-title">
+        <h2 class="panel-card__title" id="mains-title">Dishes</h2>
+        <?php showMainProductsTable(); ?>
+    </section>
+    <section class="panel-card" aria-labelledby="extras-title">
+        <h2 class="panel-card__title" id="extras-title">Extras</h2>
+        <?php showAdditionalProductsTable(); ?>
     </section>
 <?php require_once ADMIN_PARTS_DIR . '/footer.php';

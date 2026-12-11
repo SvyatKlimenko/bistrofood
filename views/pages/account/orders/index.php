@@ -1,32 +1,51 @@
-<?php require_once ACCOUNT_PARTS_DIR . '/header.php';
+<?php
+$panelTitle = 'My orders';
+require_once ACCOUNT_PARTS_DIR . '/header.php';
 ?>
-<section class="d-flex-column " style="padding: 10rem 0">
-    <div class="container">
-        <div class="row ">
-            <div class="offset-md-2 col-md-8">
-                <h1 class="h3">My balance: $<?= e(number_format((float) $userInfo['balance'], 2)) ?></h1>
-                <h3>My orders</h3>
-                <table class="table table-string-columns admin-table">
+    <div class="panel-head">
+        <div>
+            <p class="eyebrow">Your account</p>
+            <h1 class="panel-title">Hello, <?= e($userInfo['name'] ?? '') ?></h1>
+        </div>
+        <a class="btn btn--primary" href="<?= BASE_PATH ?>/#catalog">Order more</a>
+    </div>
+
+    <ul class="stats" aria-label="Account">
+        <li class="stat">
+            <span class="stat__label">Demo balance</span>
+            <strong class="stat__value">$<?= e(number_format((float) $userInfo['balance'], 2)) ?></strong>
+        </li>
+        <li class="stat">
+            <span class="stat__label">Orders</span>
+            <strong class="stat__value"><?= count($orders) ?></strong>
+        </li>
+    </ul>
+
+    <section class="panel-card" aria-labelledby="orders-title">
+        <h2 class="panel-card__title" id="orders-title">Order history</h2>
+        <?php if (!$orders) : ?>
+            <p class="panel-empty">No orders yet. Pick something from the <a href="<?= BASE_PATH ?>/#catalog">menu</a>.</p>
+        <?php else : ?>
+            <div class="table-wrap">
+                <table class="panel-table">
                     <thead>
                     <tr>
-                        <th>#</th>
-                        <th>Created At</th>
+                        <th scope="col">Order</th>
+                        <th scope="col">Placed</th>
+                        <th scope="col" class="num">Total</th>
                     </tr>
                     </thead>
                     <tbody>
                     <?php foreach ($orders as $order) : ?>
                         <tr>
-                            <td>
-                                <a href="<?= BASE_PATH ?>/account/orders/<?= e($order['id']) ?>"> Order #<?= e($order['id']) ?></a>
-                            </td>
-                            <td><?= e($order['created_at']) ?></td>
-
+                            <td><a href="<?= BASE_PATH ?>/account/orders/<?= (int) $order['id'] ?>">Order #<?= (int) $order['id'] ?></a></td>
+                            <td><?= e(date('j M Y, H:i', strtotime($order['created_at']))) ?></td>
+                            <td class="num">$<?= e(number_format((float) $order['total'], 2)) ?></td>
                         </tr>
                     <?php endforeach; ?>
                     </tbody>
                 </table>
             </div>
-        </div>
-    </div>
-</section>
-<?php require_once ACCOUNT_PARTS_DIR . '/footer.php'; ?>
+        <?php endif; ?>
+    </section>
+<?php require_once ACCOUNT_PARTS_DIR . '/footer.php';
