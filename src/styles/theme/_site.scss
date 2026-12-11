@@ -246,7 +246,10 @@ section {
 
   &__slider {
     overflow: hidden;
-    padding-bottom: 40px;
+    // Room for the photo's shadow, so it is not cut at the slider edge;
+    // the negative margin keeps text and photo on the container lines.
+    margin: 0 -32px;
+    padding: 8px 32px 0;
   }
 
   &__slide {
@@ -287,27 +290,42 @@ section {
     }
   }
 
-  .swiper-pagination {
-    bottom: 0;
-    text-align: left;
-  }
-
-  .swiper-pagination-bullet {
+  // Pagination: olive pills; the active one fills up while autoplay waits.
+  .hero__pagination .swiper-pagination-bullet {
+    position: relative;
     width: 28px;
-    height: 4px;
-    border-radius: 2px;
-    background: $olive;
-    opacity: 0.35;
-    transition: opacity 0.2s ease, width 0.2s ease;
+    height: 6px;
+    margin: 10px 8px 10px 0 !important;
+    border: 0;
+    border-radius: 3px;
+    background: rgba($olive, 0.2);
+    opacity: 1;
+    overflow: hidden;
+    transition: width 0.3s ease, background-color 0.2s ease;
 
     &:hover {
-      opacity: 0.6;
+      background: rgba($olive, 0.4);
     }
   }
 
-  .swiper-pagination-bullet-active {
-    width: 44px;
-    opacity: 1;
+  .hero__pagination .swiper-pagination-bullet-active {
+    width: 56px;
+    background: rgba($olive, 0.2);
+
+    &::after {
+      content: '';
+      position: absolute;
+      inset: 0;
+      border-radius: inherit;
+      background: $olive;
+      transform-origin: left;
+      animation: hero-progress var(--hero-delay, 6s) linear forwards;
+    }
+  }
+
+  .hero__slider.is-paused .swiper-pagination-bullet-active::after,
+  .hero__slider.is-static .swiper-pagination-bullet-active::after {
+    animation: none;
   }
 
   @media (max-width: 991px) {
@@ -426,7 +444,14 @@ section {
     gap: 28px;
     margin-bottom: 32px;
     border-bottom: 1px solid $line;
+    // Scroll sideways on phones without a visible scrollbar (it showed as a dark bar).
     overflow-x: auto;
+    overflow-y: hidden;
+    scrollbar-width: none;
+
+    &::-webkit-scrollbar {
+      display: none;
+    }
   }
 
   &__tab {
@@ -573,7 +598,18 @@ section {
   }
 }
 
+.reviews .swiper-wrapper {
+  align-items: stretch;
+}
+
+.reviews .swiper-slide {
+  height: auto;
+}
+
+// Every review card is as tall as the tallest one, author pinned to the bottom.
 .review {
+  display: flex;
+  flex-direction: column;
   height: 100%;
   margin: 0;
   padding: 32px;
@@ -602,6 +638,7 @@ section {
     display: flex;
     align-items: center;
     gap: 14px;
+    margin-top: auto;
   }
 
   &__avatar {
@@ -959,11 +996,15 @@ section {
 
 .hero__controls {
   position: relative;
+  display: flex;
+  align-items: center;
+  gap: 12px;
   min-height: 24px;
-  margin-top: 24px;
+  margin-top: 28px;
 
   .swiper-pagination {
     position: static;
+    width: auto;
   }
 
   .swiper-pagination-bullet {
@@ -1190,5 +1231,40 @@ section {
     img {
       transition: none;
     }
+  }
+}
+
+@keyframes hero-progress {
+  from {
+    transform: scaleX(0);
+  }
+
+  to {
+    transform: scaleX(1);
+  }
+}
+
+.hero__arrow {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 42px;
+  height: 42px;
+  border: 1px solid $line;
+  border-radius: 50%;
+  background: $paper;
+  color: $olive;
+  cursor: pointer;
+  transition: background-color 0.2s ease, color 0.2s ease, border-color 0.2s ease;
+
+  &:hover {
+    border-color: $olive;
+    background: $olive;
+    color: $white;
+  }
+
+  &:focus-visible {
+    outline: 2px solid $tomato;
+    outline-offset: 3px;
   }
 }

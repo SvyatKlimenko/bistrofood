@@ -10,7 +10,6 @@ class Carousel {
         const swiper = new Swiper(this.container, {
             pagination: {
                 el: `${this.container} .swiper-pagination`,
-                dynamicBullets: true,
                 clickable: true
             },
             navigation: {

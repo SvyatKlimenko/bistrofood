@@ -38,7 +38,13 @@
                 endforeach; ?>
             </div>
             <div class="hero__controls">
+                <button type="button" class="hero__arrow hero__arrow--prev" aria-label="Previous slide">
+                    <svg viewBox="0 0 24 24" width="18" height="18" aria-hidden="true"><path d="M15 6l-6 6 6 6" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>
+                </button>
                 <div class="swiper-pagination hero__pagination"></div>
+                <button type="button" class="hero__arrow hero__arrow--next" aria-label="Next slide">
+                    <svg viewBox="0 0 24 24" width="18" height="18" aria-hidden="true"><path d="M9 6l6 6-6 6" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>
+                </button>
             </div>
         </div>
     </div>
