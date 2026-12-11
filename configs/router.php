@@ -38,6 +38,10 @@ switch (getUrl()) {
 
         require file_exists($file) ? $file : ADMIN_PAGE_DIR . '/content/blocks/_texts.php';
         break;
+    case 'admin/orders':
+        conditionRedirect(!isAdmin());
+        require ADMIN_PAGE_DIR . '/orders.php';
+        break;
     case 'admin/reservations':
         conditionRedirect(!isAdmin());
         require ADMIN_PAGE_DIR . '/reservations.php';

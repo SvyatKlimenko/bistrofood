@@ -32,6 +32,7 @@ require_once ACCOUNT_PARTS_DIR . '/header.php';
                     <tr>
                         <th scope="col">Order</th>
                         <th scope="col">Placed</th>
+                        <th scope="col">Status</th>
                         <th scope="col" class="num">Total</th>
                     </tr>
                     </thead>
@@ -40,6 +41,7 @@ require_once ACCOUNT_PARTS_DIR . '/header.php';
                         <tr>
                             <td><a href="<?= BASE_PATH ?>/account/orders/<?= (int) $order['id'] ?>">Order #<?= (int) $order['id'] ?></a></td>
                             <td><?= e(date('j M Y, H:i', strtotime($order['created_at']))) ?></td>
+                            <td><span class="badge-status badge-status--<?= e($order['status'] ?? 'new') ?>"><?= e(ORDER_STATUSES[$order['status'] ?? 'new'] ?? '') ?></span></td>
                             <td class="num">$<?= e(number_format((float) $order['total'], 2)) ?></td>
                         </tr>
                     <?php endforeach; ?>

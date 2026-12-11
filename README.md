@@ -9,7 +9,7 @@ A restaurant website with an online menu, cart, customer accounts and an admin p
 - Registration and sign-in with bcrypt password hashes; new accounts get $500 of demo credit to try checkout
 - Table booking and newsletter sign-up are stored in the database; staff see and confirm bookings in the dashboard (no emails are sent in the demo)
 - Customer area with balance and order history, each order as a receipt
-- Staff dashboard: key numbers, latest orders with their items, upcoming bookings, the menu (create, edit, delete with confirmation, photo upload with preview), a header-menu editor and an editor for every text on the home page
+- Staff dashboard: revenue and a 14-day sales chart, best sellers, a kitchen board with order statuses, latest orders with their items, upcoming bookings, the menu (create, edit, delete with confirmation, photo upload with preview), a header-menu editor and an editor for every text on the home page
 - Runs locally or on a server with one Docker Compose command, also from a sub-folder behind a reverse proxy
 
 ## Tech stack
@@ -61,6 +61,14 @@ npm run build    # production build into assets/ (commit the result; CI checks i
 
 - PHP logic follows PSR-12, checked with PHP-CS-Fixer (`php-cs-fixer fix --dry-run`).
 - GitHub Actions run on pushes and pull requests: PHP syntax check, style check, a Docker smoke test (pages, headers) and a check that the compiled assets match the sources.
+
+## Design and kitchen pass (December 2026)
+
+- **Kitchen board** at `/admin/orders`: every order has a status (new, preparing, ready, completed, cancelled), with tabs and counts per status and a one-click button that moves the order to the next step. Customers see the same status in their order history.
+- **Staff dashboard with real numbers**: revenue for the last 7 days with the change against the week before, open orders, upcoming bookings, newsletter size, a 14-day sales chart and the five best sellers of the month.
+- **Demo activity relative to today**: `seed/demo-activity.sql` adds fictional guests (example.com, they cannot sign in), 31 orders over the last two weeks, bookings for the coming days and newsletter sign-ups, so the dashboard never looks empty or stale. It runs once per database.
+- **Public site**: a row of four features under the hero, menu filter tabs (Steaks, Burgers, Desserts) with category labels on the dishes, a new dining-room photo for “Who we are”, clearer slider bullets and a soft zoom on gallery photos. Thin black borders were trimmed from the gallery and hero photos.
+- Menu categories and order statuses come from `seed/migrations/002_order_status_and_categories.sql`, which is safe to run more than once.
 
 ## Finishing pass (December 2026)
 

@@ -6,6 +6,7 @@ extract($content);
 if (!empty($banner)) {
     require PARTS_DIR . '/home/intro.php';
 }
+require PARTS_DIR . '/home/features.php';
 if (!empty($about)) {
     require PARTS_DIR . '/home/about.php';
 }

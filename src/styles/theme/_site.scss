@@ -297,8 +297,12 @@ section {
     height: 4px;
     border-radius: 2px;
     background: $olive;
-    opacity: 0.2;
+    opacity: 0.35;
     transition: opacity 0.2s ease, width 0.2s ease;
+
+    &:hover {
+      opacity: 0.6;
+    }
   }
 
   .swiper-pagination-bullet-active {
@@ -1063,5 +1067,125 @@ section {
     transition-duration: 0.01ms !important;
     animation-duration: 0.01ms !important;
     scroll-behavior: auto !important;
+  }
+}
+
+// Features strip under the hero.
+.features {
+  padding: 8px 0 72px;
+
+  &__list {
+    display: grid;
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+    gap: 24px;
+    margin: 0;
+    padding: 28px 0 0;
+    border-top: 1px solid $line;
+    list-style: none;
+
+    @media (max-width: 991px) {
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+
+    @media (max-width: 480px) {
+      grid-template-columns: 1fr;
+    }
+  }
+}
+
+.feature {
+  display: grid;
+  grid-template-columns: 40px 1fr;
+  column-gap: 14px;
+  align-items: start;
+
+  &__icon {
+    grid-row: span 2;
+    width: 40px;
+    height: 40px;
+    padding: 8px;
+    border-radius: 12px;
+    background: $cream-deep;
+    color: $olive;
+  }
+
+  strong {
+    font-size: 16px;
+  }
+
+  span {
+    font-size: 14px;
+    line-height: 1.5;
+    color: $muted;
+  }
+}
+
+// Category label on menu cards.
+.dish__media {
+  position: relative;
+}
+
+.dish__tag {
+  position: absolute;
+  top: 12px;
+  left: 12px;
+  z-index: 1;
+  padding: 4px 10px;
+  border-radius: 999px;
+  background: rgba($paper, 0.92);
+  font-size: 12px;
+  font-weight: 700;
+  letter-spacing: 0.04em;
+  color: $olive-dark;
+}
+
+.menu__tab {
+  border: 0;
+  border-bottom: 2px solid transparent;
+  background: none;
+  cursor: pointer;
+
+  &:hover {
+    color: $ink;
+  }
+
+  &:focus-visible {
+    outline: 2px solid $olive;
+    outline-offset: 4px;
+  }
+}
+
+.dish[hidden] {
+  display: none;
+}
+
+// About photo fills its frame.
+.about__media {
+  padding: 0;
+
+  img {
+    height: 100%;
+    object-fit: cover;
+  }
+}
+
+// Gallery: gentle zoom on hover.
+.gallery__item {
+  overflow: hidden;
+
+  img {
+    transition: transform 0.6s ease;
+  }
+
+  @media (hover: hover) {
+    &:hover img {
+      transform: scale(1.04);
+    }
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    img {
+      transition: none;
+    }
   }
 }

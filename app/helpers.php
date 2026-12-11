@@ -194,3 +194,24 @@ function isValidCsrf(): bool
 
     return is_string($token) && hash_equals(csrfToken(), $token);
 }
+
+/** "12 min ago", "Yesterday, 19:40" or "3 Dec, 13:05" for staff tables. */
+function relativeTime(string $datetime): string
+{
+    $time = strtotime($datetime);
+    $diff = time() - $time;
+    if ($diff < 60) {
+        return 'Just now';
+    }
+    if ($diff < 3600) {
+        return floor($diff / 60) . ' min ago';
+    }
+    if (date('Y-m-d', $time) === date('Y-m-d')) {
+        return 'Today, ' . date('H:i', $time);
+    }
+    if (date('Y-m-d', $time) === date('Y-m-d', strtotime('-1 day'))) {
+        return 'Yesterday, ' . date('H:i', $time);
+    }
+
+    return date('j M, H:i', $time);
+}
