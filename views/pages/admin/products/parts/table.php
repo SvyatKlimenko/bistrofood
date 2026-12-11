@@ -1,5 +1,5 @@
 <div class="table-wrap">
-    <table class="panel-table">
+    <table class="panel-table panel-table--products">
         <thead>
         <tr>
             <th scope="col"><span class="visually-hidden">Photo</span></th>

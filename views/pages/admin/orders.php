@@ -49,8 +49,10 @@ $nextLabel = ['new' => 'Start preparing', 'preparing' => 'Mark ready', 'ready' =
                         <tr>
                             <td data-label="Order"><strong>#<?= $id ?></strong></td>
                             <td data-label="Customer">
-                                <?= e(trim(($order['name'] ?? '') . ' ' . ($order['surname'] ?? '')) ?: 'Deleted user') ?>
-                                <small class="muted"><?= e($order['email'] ?? '') ?></small>
+                                <span class="cell-stack">
+                                    <?= e(trim(($order['name'] ?? '') . ' ' . ($order['surname'] ?? '')) ?: 'Deleted user') ?>
+                                    <small class="muted"><?= e($order['email'] ?? '') ?></small>
+                                </span>
                             </td>
                             <td data-label="Placed"><?= e(relativeTime($order['created_at'])) ?></td>
                             <td data-label="Items" class="num"><?= (int) $order['items'] ?></td>
