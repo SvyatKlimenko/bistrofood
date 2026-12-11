@@ -147,9 +147,7 @@ function emptyFields(array $fields, string $sessionKey): bool
 
 function formError(?string $message = null): string
 {
-    $template = '<div class="ms-3 mb-3">
-                    <span class="alert alert-danger">%s</span>
-                 </div>';
+    $template = '<p class="form-error" role="alert">%s</p>';
 
     return $message ? sprintf($template, e($message)) : '';
 }

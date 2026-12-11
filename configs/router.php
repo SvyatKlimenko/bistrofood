@@ -3,7 +3,21 @@
 #GET request URI
 # show page
 
-switch (getUrl()) {
+$route = getUrl();
+
+// Staff and account pages need a signed-in user: send guests to the login form
+// and bring them back to the page they asked for after signing in.
+if (!isAuth() && preg_match('#^(admin|account)(/|$)#', $route)) {
+    $_SESSION['after_login'] = '/' . $route;
+    notify('Please sign in to continue.', 'warning');
+    redirect('/login');
+}
+if (isAuth() && !isAdmin() && preg_match('#^admin(/|$)#', $route)) {
+    notify('The staff panel is only for restaurant staff.', 'danger');
+    redirect('/');
+}
+
+switch ($route) {
     case '':
         require PAGE_DIR . '/home.php';
         break;

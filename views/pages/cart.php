@@ -85,8 +85,11 @@ $money = static fn($value): string => '$' . number_format((float) $value, 2);
                     <?php endif; ?>
                 </div>
             <?php else : ?>
-                <p class="section-lead">Your cart is empty.</p>
-                <a class="btn btn--primary mt-4" href="<?= url('/#catalog') ?>">Browse the menu</a>
+                <div class="cart-empty">
+                    <p class="cart-empty__title">Your cart is empty.</p>
+                    <p class="cart-empty__text">Pick a dish from the menu and it will wait for you here.</p>
+                    <a class="btn btn--primary" href="<?= url('/#catalog') ?>">Browse the menu</a>
+                </div>
             <?php endif; ?>
         </div>
     </section>

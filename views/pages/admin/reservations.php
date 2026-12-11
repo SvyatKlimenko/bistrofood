@@ -33,8 +33,8 @@ $statuses = ['new' => 'New', 'confirmed' => 'Confirm', 'cancelled' => 'Cancel'];
                     <?php foreach ($reservations as $r) :
                         $past = strtotime($r['reserved_for']) < time(); ?>
                         <tr class="<?= $past ? 'is-past' : '' ?>">
-                            <td data-label="When"><?= e(date('D j M Y, H:i', strtotime($r['reserved_for']))) ?></td>
-                            <td data-label="Guest"><?= e($r['name']) ?></td>
+                            <td class="nowrap" data-label="When"><?= e(date('D j M Y, H:i', strtotime($r['reserved_for']))) ?></td>
+                            <td class="nowrap" data-label="Guest"><?= e($r['name']) ?></td>
                             <td data-label="Contact">
                                 <span><a href="mailto:<?= e($r['email']) ?>"><?= e($r['email']) ?></a><br>
                                 <span class="muted"><?= e($r['phone']) ?></span></span>

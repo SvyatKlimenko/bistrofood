@@ -55,7 +55,7 @@ $change = $stats['revenue_prev_week'] > 0 ? ($stats['revenue_week'] - $stats['re
                         <span class="bar-chart__bar" style="--h: <?= e(number_format($height, 1, '.', '')) ?>%">
                             <span class="bar-chart__tip">$<?= e(number_format($point['revenue'], 0)) ?> · <?= $point['orders'] ?> orders</span>
                         </span>
-                        <span class="bar-chart__label"><?= e(date('D', strtotime($day))[0] . ' ' . date('j', strtotime($day))) ?></span>
+                        <span class="bar-chart__label"><span><?= e(date('D', strtotime($day))[0]) ?></span><?= e(date('j', strtotime($day))) ?></span>
                         <span class="visually-hidden"><?= e(date('j M', strtotime($day))) ?>: $<?= e(number_format($point['revenue'], 2)) ?></span>
                     </li>
                 <?php endforeach; ?>
@@ -99,7 +99,7 @@ $change = $stats['revenue_prev_week'] > 0 ? ($stats['revenue_week'] - $stats['re
                             <th scope="col">Order</th>
                             <th scope="col">Customer</th>
                             <th scope="col" class="hide-sm">Placed</th>
-                            <th scope="col" class="num">Total</th>
+                            <th scope="col" class="num hide-sm">Total</th>
                             <th scope="col">Status</th>
                             <th scope="col"><span class="visually-hidden">Details</span></th>
                         </tr>
@@ -110,9 +110,9 @@ $change = $stats['revenue_prev_week'] > 0 ? ($stats['revenue_week'] - $stats['re
                             $lines = productsByOrder($id); ?>
                             <tr>
                                 <td>#<?= $id ?></td>
-                                <td><?= e(trim(($item['name'] ?? '') . ' ' . ($item['surname'] ?? '')) ?: 'Deleted user') ?></td>
+                                <td class="nowrap"><?= e(trim(($item['name'] ?? '') . ' ' . ($item['surname'] ?? '')) ?: 'Deleted user') ?></td>
                                 <td class="hide-sm"><?= e(relativeTime($item['created_at'])) ?></td>
-                                <td class="num">$<?= e(number_format((float) $item['total'], 2)) ?></td>
+                                <td class="num hide-sm">$<?= e(number_format((float) $item['total'], 2)) ?></td>
                                 <td><span class="badge-status badge-status--<?= e($item['status']) ?>"><?= e(ORDER_STATUSES[$item['status']] ?? $item['status']) ?></span></td>
                                 <td class="num">
                                     <button class="link-button" type="button" data-bs-toggle="collapse"

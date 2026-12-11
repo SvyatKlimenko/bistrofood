@@ -27,9 +27,15 @@ function authUserHandler(array $fields): void
         redirect('/login');
     }
 
+    $next = $_SESSION['after_login'] ?? '';
     authUser((int) $user['id'], (bool) $user['is_admin']);
-    unset($_SESSION['login']);
+    unset($_SESSION['login'], $_SESSION['after_login']);
 
+    // Only local paths from our own router are accepted, never a full URL.
+    if (is_string($next) && preg_match('#^/(account|admin)(/[a-z0-9/_-]*)?$#', $next)
+        && (isAdmin() || !str_starts_with($next, '/admin'))) {
+        redirect($next);
+    }
     conditionRedirect(isAdmin(), '/admin/dashboard');
     redirect();
 }
