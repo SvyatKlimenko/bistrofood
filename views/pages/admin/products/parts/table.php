@@ -1,44 +1,45 @@
-<table class="table table-string-columns admin-table">
-    <thead>
-    <tr>
-        <th>#</th>
-        <th>Name</th>
-        <th>Price</th>
-        <th>Quantity</th>
-        <th>Actions</th>
-        <th>Image</th>
-    </tr>
-    </thead>
-    <tbody>
-    <?php foreach ($products as $number => $product) : ?>
+<div class="table-wrap">
+    <table class="panel-table">
+        <thead>
         <tr>
-            <td><?= $number + 1 ?></td>
-            <td><?= e($product['name']) ?></td>
-            <td><?= e($product['price']) ?></td>
-            <td><?= e($product['quantity']) ?></td>
-            <td>
-                <form action="<?= url('/') ?>" method="POST">
-<?= csrfField() ?>
-                    <input type="hidden" name="type" value="remove_product">
-                    <input type="hidden" name="product_id" value="<?= e($product['id']) ?>">
-                    <div class="btn-group">
-                        <a class="btn admin-product-btn btn-info" href="<?= BASE_PATH ?>/admin/products/edit?id=<?= e($product['id']) ?>">
-                            <?= svgIcon('edit.svg') ?>
-                        </a>
-                        <button type="submit"
-                                class="btn admin-product-btn btn-danger"><?= svgIcon('delete.svg') ?></button>
-                    </div>
-                </form>
-            </td>
-            <?php
-            if (!empty($product['image_url']) && productImageExists($product['image_url'])):?>
-            <td>
-                <div class="text-center">
-                    <img src="<?= e(productImageUrl($product['image_url'])) ?>" class="rounded img-thumbnail" alt="Image" style="width: 150px;height: 150px">
-                </div>
-            </td>
-            <?php endif; ?>
+            <th scope="col"><span class="visually-hidden">Photo</span></th>
+            <th scope="col">Name</th>
+            <th scope="col" class="num">Price</th>
+            <th scope="col" class="num">In stock</th>
+            <th scope="col"><span class="visually-hidden">Actions</span></th>
         </tr>
-    <?php endforeach; ?>
-    </tbody>
-</table>
+        </thead>
+        <tbody>
+        <?php foreach ($products as $product) :
+            $hasImage = !empty($product['image_url']) && productImageExists($product['image_url']); ?>
+            <tr>
+                <td class="thumb-cell">
+                    <?php if ($hasImage) : ?>
+                        <img src="<?= e(productImageUrl($product['image_url'])) ?>" alt="" width="56" height="56" loading="lazy">
+                    <?php else : ?>
+                        <span class="thumb-placeholder" aria-hidden="true"></span>
+                    <?php endif; ?>
+                </td>
+                <td>
+                    <strong><?= e($product['name']) ?></strong>
+                    <?php if (!empty($product['description'])) : ?>
+                        <span class="muted d-block small hide-sm"><?= e(mb_strimwidth($product['description'], 0, 80, '…')) ?></span>
+                    <?php endif; ?>
+                </td>
+                <td class="num">$<?= e(number_format((float) $product['price'], 2)) ?></td>
+                <td class="num"><?= (int) $product['quantity'] ?></td>
+                <td class="num">
+                    <form class="inline-actions" action="<?= url('/') ?>" method="POST"
+                          data-confirm="Delete “<?= e($product['name']) ?>” from the menu?">
+                        <?= csrfField() ?>
+                        <input type="hidden" name="type" value="remove_product">
+                        <input type="hidden" name="product_id" value="<?= (int) $product['id'] ?>">
+                        <a class="chip-button" href="<?= BASE_PATH ?>/admin/products/edit?id=<?= (int) $product['id'] ?>">Edit</a>
+                        <button type="submit" class="chip-button chip-button--danger">Delete</button>
+                    </form>
+                </td>
+            </tr>
+        <?php endforeach; ?>
+        </tbody>
+    </table>
+</div>

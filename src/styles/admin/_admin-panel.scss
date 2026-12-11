@@ -1,70 +1,681 @@
-.admin-panel {
-  .admin-table form {
-    padding: 0;
+// Staff dashboard and customer account (2026): one shell, same palette as the site.
+
+.notification {
+  position: fixed;
+  top: 16px;
+  left: 50%;
+  z-index: 2000;
+  width: min(560px, calc(100% - 32px));
+  margin: 0;
+  padding: 14px 18px;
+  border: 0;
+  border-radius: 12px;
+  box-shadow: 0 18px 40px rgba($ink, 0.18);
+  font-size: 15px;
+  transform: translateX(-50%);
+  animation: notification-life 8s ease forwards;
+
+  &.alert-success {
+    background: $olive;
+    color: $white;
   }
- .admin-product-btn {
-    border-radius: 5px;
-    margin: 0 5px;
-    &.btn-danger{
-      background-color: #dd3c4c;
-      @media (hover:hover){
-        &:hover{
-          background-color: #ad1f2d;
-        }
-      }
-      &.remove-link{
-        padding: 10px 15px;
-        svg{
-          width: 18px;
-          height: 18px;
-          margin-left: 6px;
-          path{
-            fill: $white;
-          }
-        }
-      }
+
+  &.alert-danger {
+    background: $tomato-text;
+    color: $white;
+  }
+
+  &.alert-warning {
+    background: $yellow;
+    color: $ink;
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    animation-duration: 10s;
+    animation-name: notification-fade;
+  }
+}
+
+@keyframes notification-life {
+  0% { opacity: 0; transform: translate(-50%, -12px); }
+  5%, 85% { opacity: 1; transform: translate(-50%, 0); }
+  100% { opacity: 0; transform: translate(-50%, -12px); visibility: hidden; }
+}
+
+@keyframes notification-fade {
+  0%, 90% { opacity: 1; }
+  100% { opacity: 0; visibility: hidden; }
+}
+
+.panel-page {
+  background: $cream;
+  color: $ink;
+}
+
+.panel-shell {
+  min-height: 100vh;
+}
+
+.panel-bar {
+  position: sticky;
+  top: 0;
+  z-index: 100;
+  display: flex;
+  align-items: center;
+  gap: 8px 32px;
+  flex-wrap: wrap;
+  padding: 12px max(24px, calc((100% - 1152px) / 2));
+  background: $olive-dark;
+  color: $white;
+
+  &__brand {
+    display: inline-flex;
+    align-items: center;
+    gap: 10px;
+    font-family: $play-fair;
+    font-size: 20px;
+    color: $white;
+    text-decoration: none;
+
+    small {
+      margin-left: 4px;
+      padding: 2px 8px;
+      border-radius: 20px;
+      background: rgba($white, 0.12);
+      font-family: $lato;
+      font-size: 12px;
+      letter-spacing: 0.06em;
+      text-transform: uppercase;
+      vertical-align: 3px;
+    }
+
+    &:hover {
+      color: $white;
     }
   }
 
-  output{
-    margin-top: 15px;
-    width: 100%;
-    min-height: 150px;
+  &__end {
     display: flex;
-    justify-content: flex-start;
-    flex-wrap: wrap;
-    gap: 15px;
-    position: relative;
-    border-radius: 5px;
+    align-items: center;
+    gap: 4px;
+    margin-left: auto;
   }
 
-  output .image{
-    height: 150px;
-    border-radius: 5px;
-    box-shadow: 0 0 5px rgba(0, 0, 0, 0.15);
-    overflow: hidden;
-    position: relative;
+  .logout-form {
+    margin: 0;
+  }
+}
+
+.panel-nav {
+  display: flex;
+  gap: 4px;
+  overflow-x: auto;
+  scrollbar-width: none;
+
+  &__link {
+    display: inline-block;
+    padding: 8px 14px;
+    border: 0;
+    border-radius: 8px;
+    background: transparent;
+    color: rgba($white, 0.78);
+    font-size: 15px;
+    white-space: nowrap;
+    text-decoration: none;
+
+    &:hover {
+      background: rgba($white, 0.08);
+      color: $white;
+    }
+
+    &.is-active {
+      background: rgba($white, 0.14);
+      color: $white;
+    }
   }
 
-  output .image img{
-    height: 100%;
-    width: 100%;
-  }
-
-  output .image span {
-    position: absolute;
-    top: 0;
-    right: 13px;
+  &__button {
     cursor: pointer;
+  }
+}
+
+.panel-main {
+  padding: 48px 0 96px;
+
+  &:focus {
+    outline: none;
+  }
+}
+
+.panel-container {
+  max-width: 1200px;
+  margin: 0 auto;
+  padding: 0 24px;
+}
+
+.panel-head {
+  display: flex;
+  align-items: flex-end;
+  justify-content: space-between;
+  gap: 16px 32px;
+  flex-wrap: wrap;
+  margin-bottom: 32px;
+
+  .eyebrow a {
+    color: inherit;
+  }
+}
+
+.panel-title {
+  margin: 0;
+  font-size: clamp(30px, 4vw, 44px);
+}
+
+.panel-lead {
+  max-width: 62ch;
+  margin: 10px 0 0;
+  color: $muted;
+}
+
+.stats {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(150px, 1fr));
+  gap: 16px;
+  margin: 0 0 24px;
+  padding: 0;
+  list-style: none;
+}
+
+.stat {
+  padding: 20px 22px;
+  border: 1px solid $line;
+  border-radius: 16px;
+  background: $paper;
+
+  &__label {
+    display: block;
+    margin-bottom: 6px;
+    font-size: 13px;
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+    color: $muted;
+  }
+
+  &__value {
+    font-family: $play-fair;
+    font-size: 32px;
+    font-weight: 500;
+  }
+}
+
+.panel-grid {
+  display: grid;
+  grid-template-columns: minmax(0, 1.7fr) minmax(0, 1fr);
+  gap: 24px;
+  align-items: start;
+
+  @media (max-width: 991px) {
+    grid-template-columns: minmax(0, 1fr);
+  }
+}
+
+.panel-card {
+  margin-bottom: 24px;
+  padding: 24px;
+  border: 1px solid $line;
+  border-radius: 18px;
+  background: $paper;
+
+  &__head {
+    display: flex;
+    align-items: baseline;
+    justify-content: space-between;
+    gap: 12px;
+    margin-bottom: 12px;
+  }
+
+  &__title {
+    margin: 0 0 12px;
     font-size: 22px;
-    color: white;
   }
 
-  output .image span:hover {
-    opacity: 0.8;
+  &__head &__title {
+    margin: 0;
+  }
+}
+
+.panel-empty {
+  margin: 8px 0 0;
+  color: $muted;
+}
+
+.muted {
+  color: $muted;
+}
+
+.table-wrap {
+  overflow-x: auto;
+  margin: 0 -8px;
+}
+
+.panel-table {
+  width: 100%;
+  border-collapse: collapse;
+  font-size: 15px;
+
+  th {
+    padding: 10px 8px;
+    border-bottom: 1px solid $line;
+    font-size: 12px;
+    font-weight: 700;
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+    color: $muted;
+    white-space: nowrap;
   }
 
-  output .span--hidden{
-    visibility: hidden;
+  td {
+    padding: 12px 8px;
+    border-bottom: 1px solid rgba($line, 0.7);
+    vertical-align: middle;
+  }
+
+  tbody tr:last-child td {
+    border-bottom: 0;
+  }
+
+  .num {
+    text-align: right;
+    font-variant-numeric: tabular-nums;
+  }
+
+  tr.is-past td {
+    color: $muted;
+  }
+
+  &__detail td {
+    background: $cream;
+  }
+}
+
+.thumb-cell {
+  width: 72px;
+
+  img,
+  .thumb-placeholder {
+    display: block;
+    width: 56px;
+    height: 56px;
+    border-radius: 10px;
+    object-fit: cover;
+    background: $cream-deep;
+  }
+}
+
+.inline-actions {
+  display: inline-flex;
+  gap: 6px;
+  margin: 0;
+}
+
+.chip-button,
+.link-button {
+  display: inline-flex;
+  align-items: center;
+  padding: 6px 12px;
+  border: 1px solid $line;
+  border-radius: 999px;
+  background: $white;
+  color: $ink;
+  font-size: 14px;
+  line-height: 1.2;
+  text-decoration: none;
+  cursor: pointer;
+  white-space: nowrap;
+
+  &:hover {
+    border-color: $olive-soft;
+    color: $olive;
+  }
+}
+
+.chip-button--danger:hover {
+  border-color: $tomato;
+  color: $tomato-text;
+}
+
+.badge-status {
+  display: inline-block;
+  padding: 3px 10px;
+  border-radius: 999px;
+  font-size: 13px;
+  background: $cream-deep;
+
+  &--new {
+    background: #f6e7b8;
+    color: #5c4709;
+  }
+
+  &--confirmed {
+    background: #dfe8cf;
+    color: $olive-dark;
+  }
+
+  &--cancelled {
+    background: #f4dcd5;
+    color: $tomato-text;
+  }
+}
+
+.order-lines {
+  margin: 0;
+  padding: 4px 0;
+  list-style: none;
+
+  li {
+    display: flex;
+    justify-content: space-between;
+    gap: 16px;
+    padding: 4px 0;
+  }
+
+  &__extra {
+    padding-left: 16px !important;
+    color: $muted;
+    font-size: 14px;
+  }
+
+  &--large li {
+    padding: 10px 0;
+    border-bottom: 1px dashed $line;
+  }
+}
+
+.receipt__total {
+  display: flex;
+  justify-content: space-between;
+  margin: 16px 0 0;
+  font-size: 20px;
+
+  strong {
+    font-family: $play-fair;
+    font-size: 28px;
+    font-weight: 500;
+  }
+}
+
+.booking-list,
+.plain-list,
+.block-list {
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.booking-list li {
+  display: grid;
+  grid-template-columns: auto 1fr auto;
+  align-items: center;
+  gap: 12px;
+  padding: 12px 0;
+  border-bottom: 1px solid $line;
+
+  &:last-child {
+    border-bottom: 0;
+  }
+}
+
+.booking-list__when {
+  min-width: 96px;
+  color: $muted;
+  font-size: 14px;
+
+  strong {
+    display: block;
+    color: $ink;
+    font-size: 17px;
+  }
+}
+
+.plain-list li {
+  display: flex;
+  justify-content: space-between;
+  gap: 16px;
+  padding: 8px 0;
+  border-bottom: 1px solid rgba($line, 0.7);
+}
+
+.block-list {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(260px, 1fr));
+  gap: 12px;
+
+  a {
+    display: block;
+    height: 100%;
+    padding: 16px 18px;
+    border: 1px solid $line;
+    border-radius: 14px;
+    color: $ink;
+    text-decoration: none;
+    transition: border-color 0.2s ease, transform 0.2s ease;
+
+    strong {
+      display: block;
+      margin-bottom: 4px;
+      font-size: 17px;
+    }
+
+    span {
+      font-size: 14px;
+    }
+
+    &:hover {
+      border-color: $olive-soft;
+      transform: translateY(-2px);
+    }
+  }
+}
+
+.panel-form {
+  .field {
+    margin-bottom: 18px;
+  }
+
+  label,
+  .field__label {
+    display: block;
+    margin-bottom: 6px;
+    font-weight: 700;
+    font-size: 14px;
+  }
+
+  .form-check-label {
+    font-weight: 400;
+  }
+
+  &__grid {
+    display: grid;
+    grid-template-columns: minmax(0, 1.6fr) minmax(0, 1fr);
+    gap: 32px;
+
+    @media (max-width: 767px) {
+      grid-template-columns: minmax(0, 1fr);
+    }
+  }
+
+  &__row {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 16px;
+  }
+
+  &__current {
+    display: block;
+    width: 100%;
+    max-width: 280px;
+    margin-bottom: 12px;
+    border-radius: 14px;
+    aspect-ratio: 1;
+    object-fit: cover;
+  }
+
+  &__actions {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 12px;
+    margin-top: 12px;
+    padding-top: 20px;
+    border-top: 1px solid $line;
+  }
+
+  .alert {
+    display: block;
+    margin: 8px 0 0;
+    padding: 8px 12px;
+    font-size: 14px;
+  }
+
+  .ms-3 {
+    margin-left: 0 !important;
+  }
+}
+
+.upload {
+  display: flex !important;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 4px;
+  max-width: 280px;
+  min-height: 120px;
+  padding: 16px;
+  border: 1.5px dashed $gray;
+  border-radius: 14px;
+  background: $cream;
+  text-align: center;
+  cursor: pointer;
+
+  small {
+    font-weight: 400;
+    color: $muted;
+  }
+
+  &:hover {
+    border-color: $olive-soft;
+  }
+}
+
+#formFile:focus-visible + .image-preview,
+.upload:focus-within {
+  outline: 2px solid $tomato;
+}
+
+.image-preview {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  margin-top: 12px;
+
+  img {
+    width: 120px;
+    height: 120px;
+    border-radius: 12px;
+    object-fit: cover;
+  }
+}
+
+.link-rows {
+  display: grid;
+  gap: 12px;
+}
+
+.link-row {
+  display: grid;
+  grid-template-columns: 1fr 1fr auto;
+  align-items: end;
+  gap: 12px;
+  padding: 14px;
+  border: 1px solid $line;
+  border-radius: 14px;
+
+  .field {
+    margin: 0;
+  }
+
+  .chip-button {
+    margin-bottom: 4px;
+  }
+
+  @media (max-width: 575px) {
+    grid-template-columns: 1fr;
+  }
+}
+
+@media (max-width: 575px) {
+  .panel-bar {
+    padding: 10px 16px;
+  }
+
+  .panel-bar__end {
+    margin-left: 0;
+  }
+
+  .panel-main {
+    padding-top: 32px;
+  }
+
+  .panel-container {
+    padding: 0 16px;
+  }
+
+  .panel-card {
+    padding: 18px 16px;
+  }
+
+  .stat__value {
+    font-size: 26px;
+  }
+
+  .panel-form__row {
+    grid-template-columns: 1fr;
+  }
+}
+
+@media (max-width: 640px) {
+  .hide-sm {
+    display: none !important;
+  }
+
+  .panel-table--stack {
+    thead {
+      display: none;
+    }
+
+    tr {
+      display: block;
+      padding: 12px 8px;
+      border-bottom: 1px solid $line;
+    }
+
+    td {
+      display: flex;
+      justify-content: space-between;
+      gap: 16px;
+      padding: 4px 0;
+      border: 0;
+      text-align: right;
+
+      &[data-label]::before {
+        content: attr(data-label);
+        color: $muted;
+        font-size: 13px;
+        text-align: left;
+      }
+    }
+
+    .num {
+      text-align: right;
+    }
   }
 }
