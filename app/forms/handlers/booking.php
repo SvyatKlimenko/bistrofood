@@ -87,3 +87,17 @@ function setReservationStatus(): never
     }
     redirect('/admin/reservations');
 }
+
+function setOrderStatus(): never
+{
+    $id = filter_input(INPUT_POST, 'id', FILTER_VALIDATE_INT);
+    $status = filter_input(INPUT_POST, 'status');
+    if ($id && is_string($status) && array_key_exists($status, ORDER_STATUSES)) {
+        $query = DB::connect()->prepare('UPDATE ' . Tables::Orders->value . ' SET status = :status WHERE id = :id');
+        $query->execute(['status' => $status, 'id' => $id]);
+        notify('Order #' . $id . ' is now ' . strtolower(ORDER_STATUSES[$status]) . '.');
+    }
+    // Back to the page the form was on (orders board or overview), never to another site.
+    $back = filter_input(INPUT_POST, 'back') === 'dashboard' ? '/admin/dashboard' : '/admin/orders';
+    redirect($back);
+}

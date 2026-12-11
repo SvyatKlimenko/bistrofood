@@ -8,7 +8,7 @@ if (!isValidCsrf()) {
 
 $type = getRequestType();
 
-$adminActions = ['create_product', 'remove_product', 'edit_product', 'edit_content', 'reservation_status'];
+$adminActions = ['create_product', 'remove_product', 'edit_product', 'edit_content', 'reservation_status', 'order_status'];
 if (in_array($type, $adminActions, true) && !isAdmin()) {
     http_response_code(403);
     notify('You are not allowed to do this.', 'danger');
@@ -34,5 +34,6 @@ match ($type) {
     'create_reservation' => createReservation(),
     'subscribe' => subscribeToNewsletter(),
     'reservation_status' => setReservationStatus(),
+    'order_status' => setOrderStatus(),
     default => redirect(),
 };

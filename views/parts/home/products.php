@@ -1,5 +1,6 @@
 <?php
 $productsDB = dbSelect(Tables::Products, condition: "is_main = TRUE AND quantity > 0");
+$categories = array_values(array_unique(array_filter(array_column($productsDB ?: [], 'category'))));
 ?>
 <section id="catalog" class="section menu">
     <div class="container">
@@ -13,10 +14,21 @@ $productsDB = dbSelect(Tables::Products, condition: "is_main = TRUE AND quantity
         </div>
 
         <?php if (!empty($productsDB)): ?>
-            <div class="menu__grid">
+            <?php if (count($categories) > 1): ?>
+                <div class="menu__tabs js-menu-tabs" role="toolbar" aria-label="Filter the menu" hidden>
+                    <button type="button" class="menu__tab is-active" data-filter="" aria-pressed="true">All dishes</button>
+                    <?php foreach ($categories as $category): ?>
+                        <button type="button" class="menu__tab" data-filter="<?= e($category) ?>" aria-pressed="false"><?= e($category) ?></button>
+                    <?php endforeach; ?>
+                </div>
+            <?php endif; ?>
+            <div class="menu__grid js-menu-grid" aria-live="polite">
                 <?php foreach ($productsDB as $product) : ?>
-                    <article class="dish">
+                    <article class="dish" data-category="<?= e($product['category'] ?? '') ?>">
                         <div class="dish__media">
+                            <?php if (!empty($product['category'])): ?>
+                                <span class="dish__tag"><?= e($product['category']) ?></span>
+                            <?php endif; ?>
                             <img src="<?= e(productImageUrl($product['image_url'])) ?>"
                                  alt="<?= e($product['name'] ?? '') ?>" loading="lazy">
                         </div>
