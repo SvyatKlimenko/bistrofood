@@ -1,0 +1,15 @@
+version: 2
+updates:
+  - package-ecosystem: npm
+    directory: /
+    schedule:
+      interval: weekly
+    # Version-update PRs are off; Dependabot security updates still run
+    # and follow the ignore rules below.
+    open-pull-requests-limit: 0
+    ignore:
+      # gulp 5 + del 9 (ESM-only) break the Gulp build; migrate by hand.
+      - dependency-name: "gulp"
+        update-types: ["version-update:semver-major"]
+      - dependency-name: "del"
+        update-types: ["version-update:semver-major"]
