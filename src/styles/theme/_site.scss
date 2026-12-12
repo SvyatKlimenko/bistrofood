@@ -588,6 +588,12 @@ section {
       display: none;
     }
 
+    // Swiper 12 stretches any svg inside its nav buttons to 100%.
+    svg {
+      width: 20px;
+      height: 20px;
+    }
+
     &.swiper-button-disabled {
       opacity: 0.4;
     }
