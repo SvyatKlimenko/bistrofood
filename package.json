@@ -31,7 +31,7 @@
     "gulp-sourcemaps": "^3.0.0",
     "gulp-uglify": "^3.0.2",
     "sass": "^1.37.5",
-    "swiper": "^8.4.5",
+    "swiper": "^12.1.2",
     "webpack": "^5.73.0",
     "webpack-stream": "^7.0.0"
   },
